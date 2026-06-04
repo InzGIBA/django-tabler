@@ -17,7 +17,7 @@ from example.models import (
     Task,
 )
 
-from unfold.contrib.filters.admin import (
+from tabler.contrib.filters.admin import (
     RangeDateFilter,
     RangeDateTimeFilter,
     RangeNumericFilter,

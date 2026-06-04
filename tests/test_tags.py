@@ -16,11 +16,11 @@ from django.urls import reverse
 from example.admin import ProjectDataset, UserAdmin
 from example.models import User
 
-from unfold.components import BaseComponent, register_component
-from unfold.enums import ActionVariant
-from unfold.fields import UnfoldAdminField, UnfoldAdminReadonlyField
-from unfold.sites import UnfoldAdminSite
-from unfold.views import ChangeList
+from tabler.components import BaseComponent, register_component
+from tabler.enums import ActionVariant
+from tabler.fields import TablerAdminField, TablerAdminReadonlyField
+from tabler.sites import TablerAdminSite
+from tabler.views import ChangeList
 
 
 @pytest.mark.django_db
@@ -29,7 +29,7 @@ def test_tags_action_list(user_factory, rf):
     request = rf.get("/")
     request.user = user
 
-    response = Template("{% load unfold %} {% action_list %}").render(
+    response = Template("{% load tabler %} {% action_list %}").render(
         RequestContext(
             request,
             {
@@ -47,7 +47,7 @@ def test_tags_tab_list_page_id(user_factory, rf):
     request = rf.get("/")
     request.user = user
 
-    response = Template("{% load unfold %} {% tab_list 'sample' %}").render(
+    response = Template("{% load tabler %} {% tab_list 'sample' %}").render(
         RequestContext(
             request,
             {
@@ -75,7 +75,7 @@ def test_tags_tab_list_wrong_page_id(user_factory, rf):
     request = rf.get("/")
     request.user = user
 
-    response = Template("{% load unfold %} {% tab_list 'sample' %}").render(
+    response = Template("{% load tabler %} {% tab_list 'sample' %}").render(
         RequestContext(
             request,
             {
@@ -104,7 +104,7 @@ def test_tags_tab_list_no_models(user_factory, rf):
     request = rf.get("/")
     request.user = user
 
-    response = Template("{% load unfold %} {% tab_list 'changelist' %}").render(
+    response = Template("{% load tabler %} {% tab_list 'changelist' %}").render(
         RequestContext(
             request,
             {
@@ -132,7 +132,7 @@ def test_tags_tab_list_changelist(user_factory, rf):
     request = rf.get("/")
     request.user = user
 
-    response = Template("{% load unfold %} {% tab_list 'changelist' opts %}").render(
+    response = Template("{% load tabler %} {% tab_list 'changelist' opts %}").render(
         RequestContext(
             request,
             {
@@ -162,7 +162,7 @@ def test_tags_tab_list_changeform(user_factory, rf):
     request = rf.get("/")
     request.user = user
 
-    response = Template("{% load unfold %} {% tab_list 'changeform' opts %}").render(
+    response = Template("{% load tabler %} {% tab_list 'changeform' opts %}").render(
         RequestContext(
             request,
             {
@@ -197,7 +197,7 @@ def test_tags_tab_list_changeform_inlines(user_factory, rf):
     request = rf.get("/")
     request.user = user
 
-    user_admin = UserAdmin(User, UnfoldAdminSite())
+    user_admin = UserAdmin(User, TablerAdminSite())
     changeform_view = user_admin.changeform_view(
         request=request, object_id=str(user.pk)
     )
@@ -213,7 +213,7 @@ def test_tags_render_section(user_factory, rf, tag_factory):
     user.tags.add(tag_factory(name="sample tag title"))
 
     response = Template(
-        "{% load unfold %}{% render_section section_class instance %}"
+        "{% load tabler %}{% render_section section_class instance %}"
     ).render(
         RequestContext(
             rf.get("/"),
@@ -228,7 +228,7 @@ def test_tags_render_section(user_factory, rf, tag_factory):
 
 @pytest.mark.django_db
 def test_tags_class_name():
-    response = Template("{% load unfold %}{{ value|class_name }}").render(
+    response = Template("{% load tabler %}{{ value|class_name }}").render(
         Context({"value": "example"})
     )
 
@@ -238,7 +238,7 @@ def test_tags_class_name():
 @pytest.mark.django_db
 def test_tags_is_list():
     response = Template(
-        "{% load unfold %}{% if value|is_list %}is_list{% endif %}"
+        "{% load tabler %}{% if value|is_list %}is_list{% endif %}"
     ).render(Context({"value": ["aaa", "bbb"]}))
 
     assert "is_list" in response
@@ -247,7 +247,7 @@ def test_tags_is_list():
 @pytest.mark.django_db
 def test_tags_has_nav_item_active():
     response = Template(
-        "{% load unfold %}{% has_nav_item_active items as is_active %} {% if is_active %}active item{% else %}inactive{% endif %}"
+        "{% load tabler %}{% has_nav_item_active items as is_active %} {% if is_active %}active item{% else %}inactive{% endif %}"
     ).render(
         Context(
             {
@@ -265,7 +265,7 @@ def test_tags_has_nav_item_active():
     assert "active item" in response
 
     response = Template(
-        "{% load unfold %}{% has_nav_item_active items as is_active %} {% if is_active %}active item{% else %}inactive{% endif %}"
+        "{% load tabler %}{% has_nav_item_active items as is_active %} {% if is_active %}active item{% else %}inactive{% endif %}"
     ).render(
         Context(
             {
@@ -285,7 +285,7 @@ def test_tags_has_nav_item_active():
 @pytest.mark.django_db
 def test_tags_has_active_item():
     response = Template(
-        "{% load unfold %}{% if items|has_active_item %}active item{% else %}inactive{% endif %}"
+        "{% load tabler %}{% if items|has_active_item %}active item{% else %}inactive{% endif %}"
     ).render(
         Context(
             {
@@ -303,7 +303,7 @@ def test_tags_has_active_item():
     assert "active item" in response
 
     response = Template(
-        "{% load unfold %}{% if items|has_active_item %}active item{% else %}inactive{% endif %}"
+        "{% load tabler %}{% if items|has_active_item %}active item{% else %}inactive{% endif %}"
     ).render(
         Context(
             {
@@ -322,7 +322,7 @@ def test_tags_has_active_item():
 
 @pytest.mark.django_db
 def test_tags_index():
-    response = Template('{% load unfold %}{{ value|index:"sample" }}').render(
+    response = Template('{% load tabler %}{{ value|index:"sample" }}').render(
         Context(
             {
                 "value": {
@@ -341,7 +341,7 @@ def test_tags_tabs(rf, user_factory):
     request = rf.get("/")
     request.user = user
 
-    user_admin = UserAdmin(User, UnfoldAdminSite())
+    user_admin = UserAdmin(User, TablerAdminSite())
     changeform_view = user_admin.changeform_view(
         request=request, object_id=str(user.pk)
     )
@@ -352,7 +352,7 @@ def test_tags_tabs(rf, user_factory):
     )
 
     response = Template(
-        "{% load unfold %}{% for tab in adminform|tabs %}{{ tab.name }} {% endfor %}"
+        "{% load tabler %}{% for tab in adminform|tabs %}{{ tab.name }} {% endfor %}"
     ).render(
         Context(
             {
@@ -368,7 +368,7 @@ def test_tags_tabs(rf, user_factory):
 @pytest.mark.django_db
 def test_tags_do_component():
     response = Template(
-        '{% load unfold %} {% component "unfold/components/button.html" include_context %}Sample button title{% endcomponent %}'
+        '{% load tabler %} {% component "tabler/components/button.html" include_context %}Sample button title{% endcomponent %}'
     ).render(Context({}))
 
     assert "Sample button title" in response
@@ -388,7 +388,7 @@ def test_tags_do_component_class():
             return context
 
     response = Template(
-        '{% load unfold %} {% component "unfold/components/button.html" with component_class="ExampleComponent" %}{% endcomponent %}'
+        '{% load tabler %} {% component "tabler/components/button.html" with component_class="ExampleComponent" %}{% endcomponent %}'
     ).render(Context({}))
 
     assert "Example component data" in response
@@ -401,26 +401,26 @@ def test_tags_do_component_exceptions():
         match="component tag takes at least one argument: the name of the template to be included.",
     ):
         Template(
-            "{% load unfold %} {% component %}Sample button title{% endcomponent %}"
+            "{% load tabler %} {% component %}Sample button title{% endcomponent %}"
         ).render(Context({}))
 
     with pytest.raises(
         TemplateSyntaxError, match="option was specified more than once."
     ):
         Template(
-            "{% load unfold %} {% component 'unfold/components/button.html' include_context include_context %}Sample button title{% endcomponent %}"
+            "{% load tabler %} {% component 'tabler/components/button.html' include_context include_context %}Sample button title{% endcomponent %}"
         ).render(Context({}))
 
     with pytest.raises(
         TemplateSyntaxError, match="tag needs at least one keyword argument."
     ):
         Template(
-            "{% load unfold %} {% component 'unfold/components/button.html' with %}Sample button title{% endcomponent %}"
+            "{% load tabler %} {% component 'tabler/components/button.html' with %}Sample button title{% endcomponent %}"
         ).render(Context({}))
 
     with pytest.raises(TemplateSyntaxError, match="Unknown argument for"):
         Template(
-            "{% load unfold %} {% component 'unfold/components/button.html' aaa %}Sample button title{% endcomponent %}"
+            "{% load tabler %} {% component 'tabler/components/button.html' aaa %}Sample button title{% endcomponent %}"
         ).render(Context({}))
 
 
@@ -438,7 +438,7 @@ def test_tags_add_css_class():
 
     form = SampleForm()
 
-    response = Template("{% load unfold %} {{ field|add_css_class:classes }}").render(
+    response = Template("{% load tabler %} {{ field|add_css_class:classes }}").render(
         Context(
             {
                 "field": form["example"],
@@ -449,7 +449,7 @@ def test_tags_add_css_class():
 
     assert "example-css-class" in response
 
-    response = Template("{% load unfold %} {{ field|add_css_class:classes }}").render(
+    response = Template("{% load tabler %} {{ field|add_css_class:classes }}").render(
         Context(
             {
                 "field": form["sample"],
@@ -468,7 +468,7 @@ def test_tags_preserve_changelist_filters(rf, user_factory):
     request = rf.get("/")
     request.user = user
 
-    user_admin = UserAdmin(User, UnfoldAdminSite())
+    user_admin = UserAdmin(User, TablerAdminSite())
     changelist_view = user_admin.changelist_view(request=request)
     context_data = (
         changelist_view.context_data
@@ -476,7 +476,7 @@ def test_tags_preserve_changelist_filters(rf, user_factory):
         else changelist_view.context
     )
 
-    response = Template("{% load unfold %} {% preserve_filters %}").render(
+    response = Template("{% load tabler %} {% preserve_filters %}").render(
         RequestContext(
             rf.get("/?is_staff__exact=1"),
             {
@@ -487,7 +487,7 @@ def test_tags_preserve_changelist_filters(rf, user_factory):
 
     assert '<input type="hidden" name="is_staff__exact" value="1">' in response
 
-    response = Template("{% load unfold %} {% preserve_filters %}").render(
+    response = Template("{% load tabler %} {% preserve_filters %}").render(
         RequestContext(
             rf.get("/?is_staff__exact=1"),
             {
@@ -501,7 +501,7 @@ def test_tags_preserve_changelist_filters(rf, user_factory):
 
 @pytest.mark.django_db
 def test_tags_element_classes(rf):
-    response = Template("{% load unfold %} {% element_classes 'example' %}").render(
+    response = Template("{% load tabler %} {% element_classes 'example' %}").render(
         RequestContext(
             rf.get("/"),
             {
@@ -513,7 +513,7 @@ def test_tags_element_classes(rf):
     )
     assert "example-class" in response
 
-    response = Template("{% load unfold %} {% element_classes 'example' %}").render(
+    response = Template("{% load tabler %} {% element_classes 'example' %}").render(
         RequestContext(
             rf.get("/"),
             {
@@ -533,7 +533,7 @@ def test_tags_fieldset_rows_classes(rf, user_factory):
     request = rf.get("/")
     request.user = user
 
-    user_admin = UserAdmin(User, UnfoldAdminSite())
+    user_admin = UserAdmin(User, TablerAdminSite())
     changeform_view = user_admin.changeform_view(
         request=request, object_id=str(user.pk)
     )
@@ -547,7 +547,7 @@ def test_tags_fieldset_row_classes(rf, user_factory):
     request = rf.get("/")
     request.user = user
 
-    user_admin = UserAdmin(User, UnfoldAdminSite())
+    user_admin = UserAdmin(User, TablerAdminSite())
     changeform_view = user_admin.changeform_view(
         request=request, object_id=str(user.pk)
     )
@@ -561,7 +561,7 @@ def test_tags_fieldset_line_classes(rf, user_factory):
     request = rf.get("/")
     request.user = user
 
-    user_admin = UserAdmin(User, UnfoldAdminSite())
+    user_admin = UserAdmin(User, TablerAdminSite())
     changeform_view = user_admin.changeform_view(
         request=request, object_id=str(user.pk)
     )
@@ -571,7 +571,7 @@ def test_tags_fieldset_line_classes(rf, user_factory):
 
 @pytest.mark.django_db
 def test_tags_action_item_classes(rf):
-    response = Template("{% load unfold %} {% action_item_classes action %}").render(
+    response = Template("{% load tabler %} {% action_item_classes action %}").render(
         RequestContext(
             rf.get("/"),
             {
@@ -593,7 +593,7 @@ def test_tags_action_item_classes(rf):
 
 @pytest.mark.django_db
 def test_tags_action_item_classes_existing_variant_as_string(rf):
-    response = Template("{% load unfold %} {% action_item_classes action %}").render(
+    response = Template("{% load tabler %} {% action_item_classes action %}").render(
         RequestContext(
             rf.get("/"),
             {
@@ -615,7 +615,7 @@ def test_tags_action_item_classes_existing_variant_as_string(rf):
 
 @pytest.mark.django_db
 def test_tags_action_item_classes_non_existing_variant(rf):
-    response = Template("{% load unfold %} {% action_item_classes action %}").render(
+    response = Template("{% load tabler %} {% action_item_classes action %}").render(
         RequestContext(
             rf.get("/"),
             {
@@ -641,7 +641,7 @@ def test_tags_changeform_data(rf, user_factory):
     request = rf.get("/")
     request.user = user
 
-    user_admin = UserAdmin(User, UnfoldAdminSite())
+    user_admin = UserAdmin(User, TablerAdminSite())
     changeform_view = user_admin.changeform_view(
         request=request, object_id=str(user.pk)
     )
@@ -651,7 +651,7 @@ def test_tags_changeform_data(rf, user_factory):
         else changeform_view.context
     )
 
-    response = Template("{% load unfold %} {{ adminform|changeform_data }}").render(
+    response = Template("{% load tabler %} {{ adminform|changeform_data }}").render(
         RequestContext(
             rf.get("/"),
             {
@@ -664,11 +664,11 @@ def test_tags_changeform_data(rf, user_factory):
 
 @pytest.mark.django_db
 def test_tags_changeform_condition_field(rf):
-    form = UserAdmin(User, UnfoldAdminSite()).get_form(None)()
+    form = UserAdmin(User, TablerAdminSite()).get_form(None)()
     admin_field = AdminField(form, "username", False)
 
     response = Template(
-        "{% load unfold %} {% with admin_field|changeform_condition as field %}{{ field.field }}{% endwith %}"
+        "{% load tabler %} {% with admin_field|changeform_condition as field %}{{ field.field }}{% endwith %}"
     ).render(
         RequestContext(
             rf.get("/"),
@@ -683,13 +683,13 @@ def test_tags_changeform_condition_field(rf):
 @pytest.mark.django_db
 def test_tags_changeform_condition_field_datetime(rf, user_factory):
     user = user_factory(username="sample@example.com")
-    form = UserAdmin(User, UnfoldAdminSite()).get_form(
+    form = UserAdmin(User, TablerAdminSite()).get_form(
         rf.get("/"), obj=user, change=True
     )()
-    admin_field = UnfoldAdminField(form, "date_joined", False)
+    admin_field = TablerAdminField(form, "date_joined", False)
 
     response = Template(
-        "{% load unfold %} {% with admin_field|changeform_condition as field %}{{ field.field }}{% endwith %}"
+        "{% load tabler %} {% with admin_field|changeform_condition as field %}{{ field.field }}{% endwith %}"
     ).render(
         RequestContext(
             rf.get("/"),
@@ -705,13 +705,13 @@ def test_tags_changeform_condition_field_datetime(rf, user_factory):
 @pytest.mark.django_db
 def test_tags_changeform_condition_field_fk(rf, user_factory):
     user = user_factory(username="sample@example.com")
-    form = UserAdmin(User, UnfoldAdminSite()).get_form(
+    form = UserAdmin(User, TablerAdminSite()).get_form(
         rf.get("/"), obj=user, change=True
     )()
-    admin_field = UnfoldAdminField(form, "tags", False)
+    admin_field = TablerAdminField(form, "tags", False)
 
     response = Template(
-        "{% load unfold %} {% with admin_field|changeform_condition as field %}{{ field.field }}{% endwith %}"
+        "{% load tabler %} {% with admin_field|changeform_condition as field %}{{ field.field }}{% endwith %}"
     ).render(
         RequestContext(
             rf.get("/"),
@@ -727,13 +727,13 @@ def test_tags_changeform_condition_field_fk(rf, user_factory):
 @pytest.mark.django_db
 def test_tags_changeform_condition_field_select2(rf, user_factory):
     user = user_factory(username="sample@example.com")
-    form = UserAdmin(User, UnfoldAdminSite()).get_form(
+    form = UserAdmin(User, TablerAdminSite()).get_form(
         rf.get("/"), obj=user, change=True
     )()
-    admin_field = UnfoldAdminField(form, "status", False)
+    admin_field = TablerAdminField(form, "status", False)
 
     response = Template(
-        "{% load unfold %} {% with admin_field|changeform_condition as field %}{{ field.field }}{% endwith %}"
+        "{% load tabler %} {% with admin_field|changeform_condition as field %}{{ field.field }}{% endwith %}"
     ).render(
         RequestContext(
             rf.get("/"),
@@ -749,13 +749,13 @@ def test_tags_changeform_condition_field_select2(rf, user_factory):
 @pytest.mark.django_db
 def test_tags_changeform_condition_readonly_field(rf, user_factory):
     user = user_factory(username="sample@example.com")
-    user_admin = UserAdmin(User, UnfoldAdminSite())
+    user_admin = UserAdmin(User, TablerAdminSite())
     form = user_admin.get_form(rf.get("/"), obj=user, change=True)()
-    admin_field = UnfoldAdminReadonlyField(
+    admin_field = TablerAdminReadonlyField(
         form, "custom_readonly_field", False, user_admin
     )
     response = Template(
-        "{% load unfold %} {% with admin_field|changeform_condition as field %}{{ field.field }}{% endwith %}"
+        "{% load tabler %} {% with admin_field|changeform_condition as field %}{{ field.field }}{% endwith %}"
     ).render(
         RequestContext(
             rf.get("/"),
@@ -775,7 +775,7 @@ def test_tags_infinite_paginator_url(rf, user_factory):
     request = rf.get("/")
     request.user = user
 
-    user_admin = UserAdmin(User, UnfoldAdminSite())
+    user_admin = UserAdmin(User, TablerAdminSite())
     changelist_view = user_admin.changelist_view(request=request)
     context_data = (
         changelist_view.context_data
@@ -784,7 +784,7 @@ def test_tags_infinite_paginator_url(rf, user_factory):
     )
 
     response = Template(
-        "{% load unfold %} {% infinite_paginator_url cl cl.page_num %}"
+        "{% load tabler %} {% infinite_paginator_url cl cl.page_num %}"
     ).render(
         RequestContext(
             rf.get("/"),
@@ -800,7 +800,7 @@ def test_tags_infinite_paginator_url(rf, user_factory):
 def test_tags_elided_page_range(rf):
     response = Template(
         """
-        {% load unfold %}
+        {% load tabler %}
         {% elided_page_range paginator page as elided_page_range %}
         {% for i in elided_page_range %}{{ i }}{% endfor %}
         """
@@ -819,7 +819,7 @@ def test_tags_elided_page_range(rf):
 @pytest.mark.django_db
 def test_tags_querystring_params(rf):
     response = Template(
-        "{% load unfold %} {% querystring_params 'example1' 'value1' %}"
+        "{% load tabler %} {% querystring_params 'example1' 'value1' %}"
     ).render(RequestContext(rf.get("/?example2=value2&example1=value3"), {}))
 
     assert "example1=value1" in response
@@ -831,7 +831,7 @@ def test_tags_header_title(rf, user_factory, user_model_admin):
     request = rf.get("/")
     request.user = user
 
-    response = Template("{% load unfold %} {% header_title %}").render(
+    response = Template("{% load tabler %} {% header_title %}").render(
         RequestContext(
             request,
             {},
@@ -839,7 +839,7 @@ def test_tags_header_title(rf, user_factory, user_model_admin):
     )
     assert "Welcome sample@example.com" in response
 
-    response = Template("{% load unfold %} {% header_title %}").render(
+    response = Template("{% load tabler %} {% header_title %}").render(
         RequestContext(
             rf.get("/"),
             {
@@ -849,7 +849,7 @@ def test_tags_header_title(rf, user_factory, user_model_admin):
     )
     assert "Custom content title" in response
 
-    response = Template("{% load unfold %} {% header_title %}").render(
+    response = Template("{% load tabler %} {% header_title %}").render(
         RequestContext(
             rf.get("/"),
             {
@@ -861,7 +861,7 @@ def test_tags_header_title(rf, user_factory, user_model_admin):
     assert "/admin/example/user" in response
     assert "Users" in response
 
-    response = Template("{% load unfold %} {% header_title %}").render(
+    response = Template("{% load tabler %} {% header_title %}").render(
         RequestContext(
             rf.get("/"),
             {
@@ -873,7 +873,7 @@ def test_tags_header_title(rf, user_factory, user_model_admin):
     assert "/admin/example/user" in response
     assert "Users" in response
 
-    response = Template("{% load unfold %} {% header_title %}").render(
+    response = Template("{% load tabler %} {% header_title %}").render(
         RequestContext(
             rf.get("/"),
             {
@@ -888,7 +888,7 @@ def test_tags_header_title(rf, user_factory, user_model_admin):
     assert f"/admin/example/user/{user.pk}" in response
     assert user.username.lower() in response.lower()
 
-    response = Template("{% load unfold %} {% header_title %}").render(
+    response = Template("{% load tabler %} {% header_title %}").render(
         RequestContext(
             rf.get("/"),
             {
@@ -903,7 +903,7 @@ def test_tags_header_title(rf, user_factory, user_model_admin):
     assert f"/admin/example/user/{user.pk}" in response
     assert user.username.lower() in response.lower()
 
-    response = Template("{% load unfold %} {% header_title %}").render(
+    response = Template("{% load tabler %} {% header_title %}").render(
         RequestContext(
             rf.get("/"),
             {
@@ -922,7 +922,7 @@ def test_tags_header_title(rf, user_factory, user_model_admin):
 def test_tags_admin_object_app_url(rf, user_factory):
     user = user_factory()
     response = Template(
-        "{% load unfold %} {% admin_object_app_url object 'changelist' %}"
+        "{% load tabler %} {% admin_object_app_url object 'changelist' %}"
     ).render(
         RequestContext(
             rf.get("/"),
@@ -936,7 +936,7 @@ def test_tags_admin_object_app_url(rf, user_factory):
 
 def test_tags_do_capture():
     content = Template(
-        "{% load unfold %} {% capture as value %}Hello world!{% endcapture %}"
+        "{% load tabler %} {% capture as value %}Hello world!{% endcapture %}"
     ).render(Context({}))
 
     assert "Hello world!" in content
@@ -944,7 +944,7 @@ def test_tags_do_capture():
 
 def test_tags_do_capture_with_silent():
     content = Template(
-        "{% load unfold %} {% capture as value silent %}Hello world!{% endcapture %} Value: {{ value }}"
+        "{% load tabler %} {% capture as value silent %}Hello world!{% endcapture %} Value: {{ value }}"
     ).render(Context({}))
 
     assert "Value: Hello world!" in content
@@ -955,7 +955,7 @@ def test_tags_do_capture_too_many_params():
         TemplateSyntaxError, match="Too many arguments for 'capture' tag."
     ):
         Template(
-            "{% load unfold %} {% capture as value silent TOO_MANY_PARAMS %}Hello world!{% endcapture %}"
+            "{% load tabler %} {% capture as value silent TOO_MANY_PARAMS %}Hello world!{% endcapture %}"
         ).render(Context({}))
 
 
@@ -964,7 +964,7 @@ def test_tags_do_capture_missing_as():
         TemplateSyntaxError, match="'as' is required for 'capture' tag."
     ):
         Template(
-            "{% load unfold %} {% capture WRONG_PARAM value silent %}Hello world!{% endcapture %}"
+            "{% load tabler %} {% capture WRONG_PARAM value silent %}Hello world!{% endcapture %}"
         ).render(Context({}))
 
 
@@ -973,7 +973,7 @@ def test_tags_do_capture_missing_silent():
         TemplateSyntaxError, match="'silent' is required for 'capture' tag."
     ):
         Template(
-            "{% load unfold %} {% capture as value WRONG_PARAM %}Hello world!{% endcapture %}"
+            "{% load tabler %} {% capture as value WRONG_PARAM %}Hello world!{% endcapture %}"
         ).render(Context({}))
 
 
@@ -997,7 +997,7 @@ def test_tags_tabs_active(rf, user_factory):
     request = rf.get("/")
     request.user = user
 
-    user_admin = UserAdmin(User, UnfoldAdminSite())
+    user_admin = UserAdmin(User, TablerAdminSite())
     changeform_view = user_admin.changeform_view(
         request=request, object_id=str(user.pk)
     )
@@ -1008,7 +1008,7 @@ def test_tags_tabs_active(rf, user_factory):
     )
 
     response = Template(
-        "{% load unfold %}{% with tabs=adminform|tabs %}{{ tabs|tabs_active }} {% endwith %}"
+        "{% load tabler %}{% with tabs=adminform|tabs %}{{ tabs|tabs_active }} {% endwith %}"
     ).render(
         Context(
             {
@@ -1026,7 +1026,7 @@ def test_tags_tabs_primary_active(rf, user_factory, monkeypatch):
     request = rf.get("/")
     request.user = user
 
-    user_admin = UserAdmin(User, UnfoldAdminSite())
+    user_admin = UserAdmin(User, TablerAdminSite())
     changeform_view = user_admin.changeform_view(
         request=request, object_id=str(user.pk)
     )
@@ -1039,7 +1039,7 @@ def test_tags_tabs_primary_active(rf, user_factory, monkeypatch):
     formsets = context_data["inline_admin_formsets"]
 
     response = Template(
-        "{% load unfold %}{% tabs_primary_active inline_admin_formsets %}"
+        "{% load tabler %}{% tabs_primary_active inline_admin_formsets %}"
     ).render(
         Context(
             {
@@ -1058,7 +1058,7 @@ def test_tags_tabs_primary_active(rf, user_factory, monkeypatch):
     )
 
     response = Template(
-        "{% load unfold %}{% tabs_primary_active inline_admin_formsets %}"
+        "{% load tabler %}{% tabs_primary_active inline_admin_formsets %}"
     ).render(
         Context(
             {
@@ -1075,7 +1075,7 @@ def test_tags_tabs_primary_errors_count(rf, user_factory, monkeypatch):
     request = rf.get("/")
     request.user = user
 
-    user_admin = UserAdmin(User, UnfoldAdminSite())
+    user_admin = UserAdmin(User, TablerAdminSite())
     changeform_view = user_admin.changeform_view(
         request=request, object_id=str(user.pk)
     )
@@ -1101,7 +1101,7 @@ def test_tags_tabs_primary_errors_count(rf, user_factory, monkeypatch):
         formsets[0].formset.__class__, "errors", ErrorsPropertyTab.errors
     )
 
-    response = Template("{% load unfold %}{% tab_list 'changeform' opts %}").render(
+    response = Template("{% load tabler %}{% tab_list 'changeform' opts %}").render(
         RequestContext(
             request,
             {
@@ -1135,7 +1135,7 @@ def test_tags_tabs_primary_errors_count(rf, user_factory, monkeypatch):
         formsets[1].formset.__class__, "errors", ErrorsPropertyGeneral.errors
     )
 
-    response = Template("{% load unfold %}{% tab_list 'changeform' opts %}").render(
+    response = Template("{% load tabler %}{% tab_list 'changeform' opts %}").render(
         RequestContext(
             request,
             {
@@ -1156,7 +1156,7 @@ def test_tags_tabs_primary_errors_count(rf, user_factory, monkeypatch):
 
 @pytest.mark.django_db
 def test_tags_result_list_tag(rf, user_factory):
-    template = Template("{% load unfold_list %} {% unfold_result_list cl %}")
+    template = Template("{% load tabler_list %} {% tabler_result_list cl %}")
     request = rf.get("/")
     user = user_factory(username="sample@example.com", is_superuser=True, is_staff=True)
     request.user = user
@@ -1165,7 +1165,7 @@ def test_tags_result_list_tag(rf, user_factory):
     cl = ChangeList(
         request=request,
         model=get_user_model(),
-        model_admin=UserAdmin(User, UnfoldAdminSite()),
+        model_admin=UserAdmin(User, TablerAdminSite()),
         sortable_by=["username"],
         date_hierarchy=[],
         search_fields=["username"],
@@ -1196,7 +1196,7 @@ def test_tags_result_list_tag(rf, user_factory):
 
 @pytest.mark.django_db
 def test_tags_result_list_tag_no_display_links(rf, user_factory):
-    template = Template("{% load unfold_list %} {% unfold_result_list cl %}")
+    template = Template("{% load tabler_list %} {% tabler_result_list cl %}")
     request = rf.get("/")
     request.user = user_factory(
         username="sample@example.com", is_superuser=True, is_staff=True
@@ -1205,7 +1205,7 @@ def test_tags_result_list_tag_no_display_links(rf, user_factory):
     cl = ChangeList(
         request=request,
         model=get_user_model(),
-        model_admin=UserAdmin(User, UnfoldAdminSite()),
+        model_admin=UserAdmin(User, TablerAdminSite()),
         sortable_by=["username"],
         date_hierarchy=[],
         search_fields=["username"],
@@ -1248,7 +1248,7 @@ def test_tags_result_list_view(admin_client, user_factory):
 
 @pytest.mark.django_db
 def test_tags_paginator_number(rf, user_factory):
-    template = Template("{% load unfold_list %} {% paginator_number cl i %}")
+    template = Template("{% load tabler_list %} {% paginator_number cl i %}")
     request = rf.get("/")
     request.user = user_factory(
         username="sample@example.com", is_superuser=True, is_staff=True
@@ -1257,7 +1257,7 @@ def test_tags_paginator_number(rf, user_factory):
     cl = ChangeList(
         request=request,
         model=get_user_model(),
-        model_admin=UserAdmin(User, UnfoldAdminSite()),
+        model_admin=UserAdmin(User, TablerAdminSite()),
         sortable_by=[],
         date_hierarchy=[],
         search_fields=["username"],
@@ -1285,8 +1285,8 @@ def test_tags_paginator_number(rf, user_factory):
 
 
 @pytest.mark.django_db
-def test_tags_unfold_admin_search_form_tag(rf, user_factory):
-    template = Template("{% load unfold_list %} {% unfold_search_form cl %}")
+def test_tags_tabler_admin_search_form_tag(rf, user_factory):
+    template = Template("{% load tabler_list %} {% tabler_search_form cl %}")
     request = rf.get("/")
     request.user = user_factory(
         username="sample@example.com", is_superuser=True, is_staff=True
@@ -1298,7 +1298,7 @@ def test_tags_unfold_admin_search_form_tag(rf, user_factory):
                 "cl": ChangeList(
                     request=request,
                     model=get_user_model(),
-                    model_admin=UserAdmin(User, UnfoldAdminSite()),
+                    model_admin=UserAdmin(User, TablerAdminSite()),
                     sortable_by=[],
                     date_hierarchy=[],
                     search_fields=["username"],
@@ -1318,8 +1318,8 @@ def test_tags_unfold_admin_search_form_tag(rf, user_factory):
     assert "Type to search" in response
 
 
-def test_tags_unfold_admin_actions(rf):
-    template = Template("{% load unfold_list %} {% unfold_admin_actions %}")
+def test_tags_tabler_admin_actions(rf):
+    template = Template("{% load tabler_list %} {% tabler_admin_actions %}")
     response = template.render(
         RequestContext(
             rf.get("/"),
@@ -1339,7 +1339,7 @@ def test_tags_unfold_admin_actions(rf):
 def test_tags_result_list_object_does_not_exist(rf, user_factory, monkeypatch):
     from django.contrib.admin.utils import lookup_field as real_lookup_field
 
-    template = Template("{% load unfold_list %} {% unfold_result_list cl %}")
+    template = Template("{% load tabler_list %} {% tabler_result_list cl %}")
     request = rf.get("/")
     user = user_factory(username="sample@example.com", is_superuser=True, is_staff=True)
     request.user = user
@@ -1347,7 +1347,7 @@ def test_tags_result_list_object_does_not_exist(rf, user_factory, monkeypatch):
     cl = ChangeList(
         request=request,
         model=get_user_model(),
-        model_admin=UserAdmin(User, UnfoldAdminSite()),
+        model_admin=UserAdmin(User, TablerAdminSite()),
         sortable_by=["username"],
         date_hierarchy=[],
         search_fields=["username"],
@@ -1369,7 +1369,7 @@ def test_tags_result_list_object_does_not_exist(rf, user_factory, monkeypatch):
         return real_lookup_field(field_name, result, model_admin)
 
     monkeypatch.setattr(
-        "unfold.templatetags.unfold_list.lookup_field", mock_lookup_field
+        "tabler.templatetags.tabler_list.lookup_field", mock_lookup_field
     )
 
     opts = copy.copy(get_user_model()._meta)
@@ -1412,7 +1412,7 @@ def test_fieldset_active_tab(fieldset_names, active_name):
 
     response = Template(
         """
-        {% load unfold %}
+        {% load tabler %}
         {% for fieldset in tabs %}
             <div class="tab-wrapper{% if fieldset.name %} fieldset-{{ fieldset.name|unicoded_slugify }}{% endif %}"
                  x-show="activeFieldsetTab == '{{ fieldset.name|unicoded_slugify }}'">

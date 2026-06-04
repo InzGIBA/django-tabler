@@ -1,0 +1,21 @@
+{#
+  User avatar. Variables:
+  - user: user object
+  - size: sm|md|lg|xl (default: md)
+  - show_name: boolean
+#}
+<div class="d-flex align-items-center">
+  <span class="avatar{% if size %} avatar-{{ size }}{% endif %}">
+    {% if user.avatar_url %}
+      <img src="{{ user.avatar_url }}" alt="{{ user.get_full_name() }}">
+    {% else %}
+      {{ user.get_short_name()[0:2] | upper }}
+    {% endif %}
+  </span>
+  {% if show_name %}
+    <div class="ms-2">
+      <div class="fw-bold">{{ user.get_full_name() or user.username }}</div>
+      {% if user.email %}<div class="text-secondary small">{{ user.email }}</div>{% endif %}
+    </div>
+  {% endif %}
+</div>

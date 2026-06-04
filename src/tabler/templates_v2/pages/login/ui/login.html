@@ -1,0 +1,35 @@
+{% extends "app/base_simple.html" %}
+
+{% block title %}{{ trans('Log in') }} | {{ site_title }}{% endblock %}
+
+{% block content %}
+<div class="text-center mb-4">
+  <a href="." class="navbar-brand navbar-brand-autodark">
+    <h1>{{ site_header | default(site_title) }}</h1>
+  </a>
+</div>
+<div class="card card-md">
+  <div class="card-body">
+    <h2 class="h2 text-center mb-4">{{ trans('Login to your account') }}</h2>
+    {% if error_message %}
+      <div class="alert alert-danger">{{ error_message }}</div>
+    {% endif %}
+    <form method="post" action="{{ login_url }}">
+      {{ csrf_input }}
+      <div class="mb-3">
+        <label class="form-label" for="id_username">{{ trans('Username') }}</label>
+        <input type="text" name="username" id="id_username" class="form-control"
+               placeholder="{{ trans('Your username') }}" autocomplete="username" autofocus required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="id_password">{{ trans('Password') }}</label>
+        <input type="password" name="password" id="id_password" class="form-control"
+               placeholder="{{ trans('Your password') }}" autocomplete="current-password" required>
+      </div>
+      <div class="form-footer">
+        <button type="submit" class="btn btn-primary w-100">{{ trans('Sign in') }}</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

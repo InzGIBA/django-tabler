@@ -1,0 +1,28 @@
+{# Single fieldset. Variables: fieldset: {name, classes, fields: [{label, field_html, errors, help_text, required}]} #}
+<div class="card mb-3{% if fieldset.classes %} {{ fieldset.classes }}{% endif %}">
+  {% if fieldset.name %}
+  <div class="card-header">
+    <h3 class="card-title">{{ fieldset.name }}</h3>
+  </div>
+  {% endif %}
+  <div class="card-body">
+    {% for field in fieldset.fields %}
+      <div class="mb-3">
+        {% if field.label %}
+          <label class="form-label{% if field.required %} required{% endif %}" for="id_{{ field.name }}">
+            {{ field.label }}
+          </label>
+        {% endif %}
+        {{ field.field_html }}
+        {% if field.errors %}
+          {% for error in field.errors %}
+            <div class="invalid-feedback d-block">{{ error }}</div>
+          {% endfor %}
+        {% endif %}
+        {% if field.help_text %}
+          <small class="form-hint">{{ field.help_text }}</small>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</div>

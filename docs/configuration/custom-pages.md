@@ -1,12 +1,12 @@
 ---
 title: Custom pages
 order: 10
-description: Create custom admin pages in Django Unfold with custom views, templates, breadcrumbs and tabs. Extend your Django admin interface with custom pages.
+description: Create custom admin pages in Django Tabler with custom views, templates, breadcrumbs and tabs. Extend your Django admin interface with custom pages.
 ---
 
 # Custom pages
 
-By default, Unfold provides a basic view mixin which helps with creation of basic views which are part of Unfold UI. The implementation requires creation of class based view inheriting from `unfold.views.UnfoldModelAdminViewMixin`. It is important to add `title` and `permission_required` properties.
+By default, Tabler provides a basic view mixin which helps with creation of basic views which are part of Tabler UI. The implementation requires creation of class based view inheriting from `tabler.views.TablerModelAdminViewMixin`. It is important to add `title` and `permission_required` properties.
 
 ```python
 # admin.py
@@ -14,13 +14,13 @@ By default, Unfold provides a basic view mixin which helps with creation of basi
 from django.urls import path
 from django.views.generic import TemplateView
 
-from unfold.admin import ModelAdmin
-from unfold.views import UnfoldModelAdminViewMixin
+from tabler.admin import ModelAdmin
+from tabler.views import TablerModelAdminViewMixin
 
 from .models import MyModel
 
 
-class MyClassBasedView(UnfoldModelAdminViewMixin, TemplateView):
+class MyClassBasedView(TablerModelAdminViewMixin, TemplateView):
     title = "Custom Title"  # required: custom page header title
     permission_required = () # required: tuple of permissions
     template_name = "some/template/path.html"
@@ -41,7 +41,7 @@ class CustomAdmin(ModelAdmin):
         ]
 ```
 
-The template is straightforward, extend from `unfold/layouts/base.html` and the UI will display all Unfold components like header or sidebar with all menu items. Then all content needs to be located in `content` block. Below you can find full example from the Formula project implementing additional components:
+The template is straightforward, extend from `tabler/layouts/base.html` and the UI will display all Tabler components like header or sidebar with all menu items. Then all content needs to be located in `content` block. Below you can find full example from the Formula project implementing additional components:
 
 - Breadcrumbs: it is up to developer to construct own breadcrumbs (version 0.64+ does not contain breadcrumbs)
 - Tab list: in case your project has dynamic tabs, you can use `tab_list` helper to display them
@@ -49,7 +49,7 @@ The template is straightforward, extend from `unfold/layouts/base.html` and the 
 ```html
 {% extends "admin/base.html" %}
 
-{% load admin_urls i18n unfold %}
+{% load admin_urls i18n tabler %}
 
 {% block content %}
     {% tab_list "drivers" %}
@@ -58,4 +58,4 @@ The template is straightforward, extend from `unfold/layouts/base.html` and the 
 {% endblock %}
 ```
 
-**Note:** custom view is not by default added into sidebar navigation. It has to be added manually into sidebar in **UNFOLD** settings.
+**Note:** custom view is not by default added into sidebar navigation. It has to be added manually into sidebar in **TABLER** settings.

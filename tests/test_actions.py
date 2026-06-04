@@ -4,9 +4,9 @@ import pytest
 from django.contrib.auth import get_user_model
 from django.urls import reverse_lazy
 
-from unfold.admin import ModelAdmin
-from unfold.exceptions import UnfoldException
-from unfold.sites import UnfoldAdminSite
+from tabler.admin import ModelAdmin
+from tabler.exceptions import TablerException
+from tabler.sites import TablerAdminSite
 
 User = get_user_model()
 
@@ -16,10 +16,10 @@ def test_actions_exception_non_existing_method():
         actions_list = ["non_existing_action"]
 
     with pytest.raises(
-        UnfoldException,
+        TablerException,
         match="Method non_existing_action specified does not exist on current object",
     ):
-        SampleModelAdmin(model=User, admin_site=UnfoldAdminSite()).get_unfold_action(
+        SampleModelAdmin(model=User, admin_site=TablerAdminSite()).get_tabler_action(
             "non_existing_action"
         )
 
@@ -29,8 +29,8 @@ def test_actions_exception_action_is_not_callable():
         actions_list = ["this_is_property"]
         this_is_property = None
 
-    with pytest.raises(UnfoldException, match="this_is_property is not callable"):
-        SampleModelAdmin(model=User, admin_site=UnfoldAdminSite()).get_unfold_action(
+    with pytest.raises(TablerException, match="this_is_property is not callable"):
+        SampleModelAdmin(model=User, admin_site=TablerAdminSite()).get_tabler_action(
             "this_is_property"
         )
 

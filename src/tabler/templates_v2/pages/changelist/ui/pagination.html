@@ -1,0 +1,32 @@
+<p class="m-0 text-secondary">
+  {{ trans('Showing') }} <span>{{ page_range_start }}</span> {{ trans('to') }} <span>{{ page_range_end }}</span> {{ trans('of') }} <span>{{ result_count }}</span> {{ trans('entries') }}
+</p>
+<ul class="pagination m-0 ms-auto">
+  {% if page.has_previous %}
+    <li class="page-item">
+      <a class="page-link" href="?page={{ page.previous_page_number }}"
+         hx-get="{{ changelist_url }}?page={{ page.previous_page_number }}"
+         hx-target="#results-table">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6l6 6"/></svg>
+        {{ trans('prev') }}
+      </a>
+    </li>
+  {% endif %}
+  {% for p in page_range %}
+    <li class="page-item{% if p == page.number %} active{% endif %}">
+      <a class="page-link" href="?page={{ p }}"
+         hx-get="{{ changelist_url }}?page={{ p }}"
+         hx-target="#results-table">{{ p }}</a>
+    </li>
+  {% endfor %}
+  {% if page.has_next %}
+    <li class="page-item">
+      <a class="page-link" href="?page={{ page.next_page_number }}"
+         hx-get="{{ changelist_url }}?page={{ page.next_page_number }}"
+         hx-target="#results-table">
+        {{ trans('next') }}
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6"/></svg>
+      </a>
+    </li>
+  {% endif %}
+</ul>

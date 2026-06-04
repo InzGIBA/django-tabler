@@ -1,12 +1,12 @@
 ---
 title: Component - Cohort
 order: 2
-description: A powerful visualization component for cohort analysis that displays user behavior patterns over time in a structured table format, perfect for tracking retention and engagement metrics in Django Unfold admin.
+description: A powerful visualization component for cohort analysis that displays user behavior patterns over time in a structured table format, perfect for tracking retention and engagement metrics in Django Tabler admin.
 ---
 
 # Cohort component
 
-The cohort component is a powerful visualization tool that presents cohort analysis data in a structured table format. It enables you to track and analyze how groups of users (cohorts) behave over specific time periods, making it particularly valuable for measuring retention, engagement patterns, and user lifecycle metrics. Unfold provides a ready-to-use implementation of this component that requires minimal setup. To use it, you only need to provide the `data` parameter - a dictionary containing the cohort information with a specific structure that defines headers, rows, and cell values for the analysis table.
+The cohort component is a powerful visualization tool that presents cohort analysis data in a structured table format. It enables you to track and analyze how groups of users (cohorts) behave over specific time periods, making it particularly valuable for measuring retention, engagement patterns, and user lifecycle metrics. Tabler provides a ready-to-use implementation of this component that requires minimal setup. To use it, you only need to provide the `data` parameter - a dictionary containing the cohort information with a specific structure that defines headers, rows, and cell values for the analysis table.
 
 [![Cohort](/static/docs/components/cohort.webp)](/static/docs/components/cohort.webp)
 
@@ -15,18 +15,18 @@ The cohort component is a powerful visualization tool that presents cohort analy
 You can use the default implementation of the cohort component in your template with the following code. The `component_class` parameter refers to the name of the component class that will prepare the data for the cohort component, which we'll create in the next section.
 
 ```html
-{% load unfold %}
+{% load tabler %}
 
-{% component "unfold/components/chart/cohort.html" with component_class="MyCohortComponent" %}
+{% component "tabler/components/chart/cohort.html" with component_class="MyCohortComponent" %}
 {% endcomponent %}
 ```
 
 Alternatively, if you prefer not to use the `component_class` parameter, you can prepare the `data` directly in your dashboard callback function and pass it to the component like this:
 
 ```html
-{% load unfold %}
+{% load tabler %}
 
-{% component "unfold/components/chart/cohort.html" with data=my_data_variable %}
+{% component "tabler/components/chart/cohort.html" with data=my_data_variable %}
 {% endcomponent %}
 ```
 
@@ -37,7 +37,7 @@ Here's an example of a component class that prepares data for the cohort compone
 ```python
 # admin.py
 
-from unfold.components import BaseComponent, register_component
+from tabler.components import BaseComponent, register_component
 
 @register_component
 class MyCohortComponent(BaseComponent):

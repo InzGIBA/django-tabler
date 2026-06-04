@@ -1,0 +1,2 @@
+class TablerException(Exception):
+    pass

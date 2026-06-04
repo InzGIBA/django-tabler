@@ -6,26 +6,26 @@ from django import forms
 from django.contrib.auth import get_user_model
 from django.utils.translation import gettext_lazy as _
 
-from unfold.layout import Button, FieldsetSubheader, Hr, Submit
-from unfold.widgets import (
-    UnfoldAdminCheckboxSelectMultipleWidget,
-    UnfoldAdminDateWidget,
-    UnfoldAdminEmailInputWidget,
-    UnfoldAdminExpandableTextareaWidget,
-    UnfoldAdminFileFieldWidget,
-    UnfoldAdminImageFieldWidget,
-    UnfoldAdminIntegerFieldWidget,
-    UnfoldAdminMoneyWidget,
-    UnfoldAdminRadioSelectWidget,
-    UnfoldAdminSelect2Widget,
-    UnfoldAdminSelectMultipleWidget,
-    UnfoldAdminSplitDateTimeWidget,
-    UnfoldAdminTextareaWidget,
-    UnfoldAdminTextInputWidget,
-    UnfoldAdminTimeWidget,
-    UnfoldAdminURLInputWidget,
-    UnfoldBooleanSwitchWidget,
-    UnfoldBooleanWidget,
+from tabler.layout import Button, FieldsetSubheader, Hr, Submit
+from tabler.widgets import (
+    TablerAdminCheckboxSelectMultipleWidget,
+    TablerAdminDateWidget,
+    TablerAdminEmailInputWidget,
+    TablerAdminExpandableTextareaWidget,
+    TablerAdminFileFieldWidget,
+    TablerAdminImageFieldWidget,
+    TablerAdminIntegerFieldWidget,
+    TablerAdminMoneyWidget,
+    TablerAdminRadioSelectWidget,
+    TablerAdminSelect2Widget,
+    TablerAdminSelectMultipleWidget,
+    TablerAdminSplitDateTimeWidget,
+    TablerAdminTextareaWidget,
+    TablerAdminTextInputWidget,
+    TablerAdminTimeWidget,
+    TablerAdminURLInputWidget,
+    TablerBooleanSwitchWidget,
+    TablerBooleanWidget,
 )
 
 User = get_user_model()
@@ -36,54 +36,54 @@ class CrispyForm(forms.Form):
         max_length=100,
         label=_("Name"),
         required=True,
-        widget=UnfoldAdminTextInputWidget(),
+        widget=TablerAdminTextInputWidget(),
     )
     email = forms.EmailField(
         label=_("Email"),
         required=True,
-        widget=UnfoldAdminEmailInputWidget(),
+        widget=TablerAdminEmailInputWidget(),
     )
     age = forms.IntegerField(
         label=_("Age"),
         required=True,
         min_value=18,
         max_value=120,
-        widget=UnfoldAdminIntegerFieldWidget(),
+        widget=TablerAdminIntegerFieldWidget(),
     )
     url = forms.URLField(
         label=_("URL"),
         required=True,
-        widget=UnfoldAdminURLInputWidget(),
+        widget=TablerAdminURLInputWidget(),
     )
     salary = forms.DecimalField(
         label=_("Salary"),
         required=True,
         help_text=_("Enter your salary"),
-        widget=UnfoldAdminMoneyWidget(),
+        widget=TablerAdminMoneyWidget(),
     )
     title = forms.CharField(
         label=_("Title"),
         required=True,
-        widget=UnfoldAdminExpandableTextareaWidget(),
+        widget=TablerAdminExpandableTextareaWidget(),
     )
     message = forms.CharField(
         label=_("Message"),
         required=True,
-        widget=UnfoldAdminTextareaWidget(),
+        widget=TablerAdminTextareaWidget(),
     )
     subscribe = forms.BooleanField(
         label=_("Subscribe to newsletter"),
         required=True,
         initial=True,
         help_text=_("Toggle to receive our newsletter with updates and offers"),
-        widget=UnfoldBooleanSwitchWidget,
+        widget=TablerBooleanSwitchWidget,
     )
     notifications = forms.BooleanField(
         label=_("Receive notifications"),
         required=True,
         initial=False,
         help_text=_("Toggle to receive notifications about your inquiry status"),
-        widget=UnfoldBooleanWidget,
+        widget=TablerBooleanWidget,
     )
     department = forms.ChoiceField(
         label=_("Department"),
@@ -96,7 +96,7 @@ class CrispyForm(forms.Form):
         ],
         required=True,
         help_text=_("Select the department to contact"),
-        widget=UnfoldAdminRadioSelectWidget,
+        widget=TablerAdminRadioSelectWidget,
     )
     category = forms.ChoiceField(
         label=_("Category"),
@@ -108,7 +108,7 @@ class CrispyForm(forms.Form):
         ],
         required=True,
         help_text=_("Select the category of your message"),
-        widget=UnfoldAdminCheckboxSelectMultipleWidget,
+        widget=TablerAdminCheckboxSelectMultipleWidget,
     )
     priority = forms.TypedChoiceField(
         label=_("Priority"),
@@ -121,7 +121,7 @@ class CrispyForm(forms.Form):
         required=True,
         initial=2,
         help_text=_("Select the priority of your message"),
-        widget=UnfoldAdminSelect2Widget,
+        widget=TablerAdminSelect2Widget,
     )
     multi_select = forms.MultipleChoiceField(
         label=_("Select Multiple Options"),
@@ -177,32 +177,32 @@ class CrispyForm(forms.Form):
         ],
         required=False,
         help_text=_("You can select more than one option"),
-        widget=UnfoldAdminSelectMultipleWidget,
+        widget=TablerAdminSelectMultipleWidget,
     )
     date = forms.DateField(
         label=_("Date"),
         required=True,
-        widget=UnfoldAdminDateWidget,
+        widget=TablerAdminDateWidget,
     )
     time = forms.TimeField(
         label=_("Time"),
         required=True,
-        widget=UnfoldAdminTimeWidget,
+        widget=TablerAdminTimeWidget,
     )
     datetime = forms.SplitDateTimeField(
         label=_("Date and Time"),
         required=True,
-        widget=UnfoldAdminSplitDateTimeWidget,
+        widget=TablerAdminSplitDateTimeWidget,
     )
     file = forms.FileField(
         label=_("File"),
         required=True,
-        widget=UnfoldAdminFileFieldWidget,
+        widget=TablerAdminFileFieldWidget,
     )
     image = forms.ImageField(
         label=_("Image"),
         required=True,
-        widget=UnfoldAdminImageFieldWidget,
+        widget=TablerAdminImageFieldWidget,
     )
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:

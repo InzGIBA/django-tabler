@@ -6,7 +6,7 @@ description: All available ModelAdmin configuration options.
 
 # ModelAdmin options
 
-Each admin class has to inherit from `unfold.admin.ModelAdmin` to get access to all available options. By using `django.contrib.admin.ModelAdmin` the options are not going to work and admin pages will be missing styling and features provided by Unfold.
+Each admin class has to inherit from `tabler.admin.ModelAdmin` to get access to all available options. By using `django.contrib.admin.ModelAdmin` the options are not going to work and admin pages will be missing styling and features provided by Tabler.
 
 ```python
 # admin.py
@@ -15,8 +15,8 @@ from django import models
 from django.contrib import admin
 from django.contrib.postgres.fields import ArrayField
 from django.db import models
-from unfold.admin import ModelAdmin
-from unfold.contrib.forms.widgets import ArrayWidget, WysiwygWidget
+from tabler.admin import ModelAdmin
+from tabler.contrib.forms.widgets import ArrayWidget, WysiwygWidget
 
 
 @admin.register(MyModel)

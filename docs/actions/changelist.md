@@ -1,6 +1,6 @@
 ---
 title: Changelist actions
-description: Implement and customize changelist actions in Django Unfold admin interface, featuring standalone action buttons, permissions handling, and model-wide operations for efficient data management.
+description: Implement and customize changelist actions in Django Tabler admin interface, featuring standalone action buttons, permissions handling, and model-wide operations for efficient data management.
 order: 1
 ---
 
@@ -19,8 +19,8 @@ from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy as _
 from django.http import HttpRequest
-from unfold.admin import ModelAdmin
-from unfold.decorators import action
+from tabler.admin import ModelAdmin
+from tabler.decorators import action
 
 
 @register(User)

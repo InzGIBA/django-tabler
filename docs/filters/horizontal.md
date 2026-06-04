@@ -6,7 +6,7 @@ description: Horizontal layout for filter choices in the changelist view.
 
 # Horizontal layout filter
 
-Unfold provides a horizontal layout for filter choices in the changelist view. By default, the layout for filter choices is vertical but by providing the `horizontal` attribute set to `True` to the filter class, the layout will be horizontal.
+Tabler provides a horizontal layout for filter choices in the changelist view. By default, the layout for filter choices is vertical but by providing the `horizontal` attribute set to `True` to the filter class, the layout will be horizontal.
 
 ```python
 # admin.py
@@ -15,7 +15,7 @@ from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.contrib.admin.filters import ChoicesFieldListFilter
 
-from unfold.admin import ModelAdmin
+from tabler.admin import ModelAdmin
 
 
 User = get_user_model()

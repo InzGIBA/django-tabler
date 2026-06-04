@@ -1,18 +1,18 @@
 ---
 title: django-modeltranslation
 order: 0
-description: Learn how to integrate django-modeltranslation with Django Unfold admin panel to manage multilingual content with tabbed navigation, custom language flags, and enhanced translation management features for a seamless localization experience.
+description: Learn how to integrate django-modeltranslation with Django Tabler admin panel to manage multilingual content with tabbed navigation, custom language flags, and enhanced translation management features for a seamless localization experience.
 ---
 
 # django-modeltranslation
 
-Unfold provides built-in support for django-modeltranslation, a powerful Django application that enables model translation functionality. The integration includes a custom implementation of the `TabbedTranslationAdmin` admin class, which provides tabbed navigation for managing translations with Unfold's enhanced styling and user interface components. This seamless integration ensures that translation management maintains visual consistency with the rest of your admin interface while providing all the powerful features of django-modeltranslation.
+Tabler provides built-in support for django-modeltranslation, a powerful Django application that enables model translation functionality. The integration includes a custom implementation of the `TabbedTranslationAdmin` admin class, which provides tabbed navigation for managing translations with Tabler's enhanced styling and user interface components. This seamless integration ensures that translation management maintains visual consistency with the rest of your admin interface while providing all the powerful features of django-modeltranslation.
 
 ```python
 from django.contrib import admin
 
 from modeltranslation.admin import TabbedTranslationAdmin
-from unfold.admin import ModelAdmin
+from tabler.admin import ModelAdmin
 
 from .models import MyModel
 
@@ -27,7 +27,7 @@ For django-modeltranslation fields for specific languages, it is possible to def
 ```python
 # settings.py
 
-UNFOLD = {
+TABLER = {
     "EXTENSIONS": {
         "modeltranslation": {
             "flags": {
@@ -44,4 +44,4 @@ For comprehensive information about installation, configuration, and usage of dj
 
 [![Django Modeltranslation](/static/docs/integrations/django-modeltranslation.webp)](/static/docs/integrations/django-modeltranslation.webp)
 
-A live demo of the django-modeltranslation integration with Unfold is available at [https://demo.unfoldadmin.com/en/admin/formula/driver/56/change/](https://demo.unfoldadmin.com/en/admin/formula/driver/56/change/). This demo showcases how Unfold seamlessly integrates with django-modeltranslation's translation interface, providing an enhanced user experience for managing multilingual content.
+A live demo of the django-modeltranslation integration with Tabler is available at [https://demo.tableradmin.com/en/admin/formula/driver/56/change/](https://demo.tableradmin.com/en/admin/formula/driver/56/change/). This demo showcases how Tabler seamlessly integrates with django-modeltranslation's translation interface, providing an enhanced user experience for managing multilingual content.

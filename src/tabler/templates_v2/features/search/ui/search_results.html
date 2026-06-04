@@ -1,0 +1,17 @@
+{# Global search results (command palette style) #}
+<div class="list-group list-group-flush">
+  {% for result in search_results %}
+    <a href="{{ result.url }}" class="list-group-item list-group-item-action">
+      <div class="d-flex align-items-center">
+        <div>
+          <div class="fw-bold">{{ result.title }}</div>
+          <div class="text-secondary small">{{ result.app_label }} / {{ result.model_name }}</div>
+        </div>
+      </div>
+    </a>
+  {% else %}
+    <div class="list-group-item text-center text-secondary">
+      {{ trans('No results found.') }}
+    </div>
+  {% endfor %}
+</div>

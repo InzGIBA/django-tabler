@@ -1,6 +1,6 @@
 {% extends "admin/base.html" %}
 
-{% load admin_urls crispy_forms_tags i18n unfold %}
+{% load admin_urls crispy_forms_tags i18n tabler %}
 
 {% block extrahead %}
     {{ block.super }}
@@ -8,13 +8,13 @@
 {% endblock %}
 
 {% block branding %}
-    {% include "unfold/helpers/site_branding.html" %}
+    {% include "tabler/helpers/site_branding.html" %}
 {% endblock %}
 
 {% block content %}
     {% tab_list "users" %}
 
     <div class="flex flex-col gap-8 mb-8">
-        {% crispy form "unfold_crispy" %}
+        {% crispy form "tabler_crispy" %}
     </div>
 {% endblock %}

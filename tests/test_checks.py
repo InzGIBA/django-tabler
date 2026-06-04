@@ -4,8 +4,8 @@ from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.core.checks import Tags, run_checks
 
-from unfold.admin import ModelAdmin
-from unfold.decorators import action
+from tabler.admin import ModelAdmin
+from tabler.decorators import action
 
 User = get_user_model()
 

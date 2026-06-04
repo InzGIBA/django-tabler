@@ -3,8 +3,8 @@ from django.template import Context, Template
 from django.test import RequestFactory, override_settings
 from django.utils.translation import gettext_lazy as _
 
-from unfold.settings import CONFIG_DEFAULTS
-from unfold.sites import UnfoldAdminSite
+from tabler.settings import CONFIG_DEFAULTS
+from tabler.sites import TablerAdminSite
 
 
 def deny_permission(request):
@@ -29,7 +29,7 @@ def tabs_callback(request):
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "TABS": [
@@ -47,14 +47,14 @@ def tabs_callback(request):
     }
 )
 def test_tabs_check_tab_lambda_deny_permission():
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     tabs = admin_site.get_tabs_list(request)
     assert not tabs[0]["items"][0]["has_permission"]
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "TABS": [
@@ -72,14 +72,14 @@ def test_tabs_check_tab_lambda_deny_permission():
     }
 )
 def test_tabs_check_tab_lambda_allow_permission():
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     tabs = admin_site.get_tabs_list(request)
     assert tabs[0]["items"][0]["has_permission"]
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "TABS": [
@@ -97,14 +97,14 @@ def test_tabs_check_tab_lambda_allow_permission():
     }
 )
 def test_tabs_check_tab_path_deny_permission():
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     tabs = admin_site.get_tabs_list(request)
     assert not tabs[0]["items"][0]["has_permission"]
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "TABS": [
@@ -122,14 +122,14 @@ def test_tabs_check_tab_path_deny_permission():
     }
 )
 def test_tabs_check_tab_path_allow_permission():
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     tabs = admin_site.get_tabs_list(request)
     assert tabs[0]["items"][0]["has_permission"]
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "TABS": [
@@ -150,7 +150,7 @@ def test_tabs_check_tab_path_allow_permission():
 )
 @pytest.mark.django_db
 def test_tabs_context_variables(admin_user):
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     request.user = admin_user
     context = admin_site.each_context(request)
@@ -160,7 +160,7 @@ def test_tabs_context_variables(admin_user):
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "TABS": "tests.test_tabs.tabs_callback",
@@ -169,7 +169,7 @@ def test_tabs_context_variables(admin_user):
 )
 @pytest.mark.django_db
 def test_tabs_import_string(admin_user):
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     request.user = admin_user
     context = admin_site.each_context(request)
@@ -182,7 +182,7 @@ def test_tabs_import_string(admin_user):
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "TABS": [
@@ -211,7 +211,7 @@ def test_tabs_changelist(admin_request, user_model_admin):
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "TABS": [
@@ -245,7 +245,7 @@ def test_tabs_changeform(admin_request, user_model_admin, user_changelist):
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "TABS": [
@@ -264,12 +264,12 @@ def test_tabs_changeform(admin_request, user_model_admin, user_changelist):
 )
 @pytest.mark.django_db
 def test_tabs_custom_page_templatetag(admin_user):
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     request.user = admin_user
     context = admin_site.each_context(request)
 
-    template = Template('{% load unfold %}{% tab_list "sample_page" %}')
+    template = Template('{% load tabler %}{% tab_list "sample_page" %}')
     rendered = template.render(
         Context(
             {

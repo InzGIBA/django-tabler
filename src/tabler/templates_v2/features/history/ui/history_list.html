@@ -1,0 +1,37 @@
+{# Object history. Variables: action_list: [{action_time, user, change_message}] #}
+{% extends "app/skeleton.html" %}
+
+{% block page_title %}{{ trans('History') }}: {{ object }}{% endblock %}
+
+{% block content %}
+<div class="card">
+  {% if action_list %}
+  <div class="table-responsive">
+    <table class="table table-vcenter card-table">
+      <thead>
+        <tr>
+          <th>{{ trans('Date/time') }}</th>
+          <th>{{ trans('User') }}</th>
+          <th>{{ trans('Action') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for action in action_list %}
+          <tr>
+            <td>{{ action.action_time }}</td>
+            <td>{{ action.user }}</td>
+            <td>{{ action.change_message }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="card-body">
+    <div class="empty">
+      <p class="empty-title">{{ trans("This object doesn't have a change history.") }}</p>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,12 +1,12 @@
 ---
 title: Numeric filter
 order: 4
-description: Enhance your Django admin interface with Unfold's numeric filtering capabilities, including single field, range, and slider filters for precise data filtering. Learn how to implement and customize various numeric filter types with examples and configuration options.
+description: Enhance your Django admin interface with Tabler's numeric filtering capabilities, including single field, range, and slider filters for precise data filtering. Learn how to implement and customize various numeric filter types with examples and configuration options.
 ---
 
 # Numeric filters
 
-Unfold provides numeric filtering capabilities through its `unfold.contrib.filters` application. To utilize these powerful filtering features in your project, you'll need to add this application to your `INSTALLED_APPS` configuration in `settings.py`. Make sure to place it immediately after the `unfold` application to ensure proper functionality and dependency resolution.
+Tabler provides numeric filtering capabilities through its `tabler.contrib.filters` application. To utilize these powerful filtering features in your project, you'll need to add this application to your `INSTALLED_APPS` configuration in `settings.py`. Make sure to place it immediately after the `tabler` application to ensure proper functionality and dependency resolution.
 
 [![Numeric filter](/static/docs/filters/numeric-filter.webp)](/static/docs/filters/numeric-filter.webp)
 
@@ -16,8 +16,8 @@ Unfold provides numeric filtering capabilities through its `unfold.contrib.filte
 from django.contrib import admin
 from django.contrib.auth.models import User
 
-from unfold.admin import ModelAdmin
-from unfold.contrib.filters.admin import (
+from tabler.admin import ModelAdmin
+from tabler.contrib.filters.admin import (
     RangeNumericListFilter,
     RangeNumericFilter,
     SingleNumericFilter,

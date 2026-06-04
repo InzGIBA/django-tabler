@@ -1,0 +1,11 @@
+{#
+  Tabler Icon. Variables:
+  - name: icon name (e.g., 'home', 'users', 'settings')
+  - size: pixel size (default: 24)
+  - class: extra CSS classes
+#}
+<svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-{{ name }}{% if extra_class %} {{ extra_class }}{% endif %}" 
+     width="{{ size | default(24) }}" height="{{ size | default(24) }}" viewBox="0 0 24 24" 
+     stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <use href="{{ static('tabler/icons/tabler-sprite.svg') }}#tabler-{{ name }}"/>
+</svg>

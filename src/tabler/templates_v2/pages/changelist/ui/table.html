@@ -1,0 +1,44 @@
+<div class="table-responsive">
+  <table class="table table-vcenter table-nowrap card-table">
+    <thead>
+      <tr>
+        {% if actions %}
+        <th class="w-1">
+          <input class="form-check-input m-0 align-middle" type="checkbox"
+                 id="action-toggle" aria-label="Select all">
+        </th>
+        {% endif %}
+        {% for header in result_headers %}
+          <th{% if header.sortable %} class="table-sort"{% endif %}>
+            {% if header.sort_url %}
+              <a href="{{ header.sort_url }}">{{ header.text }}</a>
+            {% else %}
+              {{ header.text }}
+            {% endif %}
+          </th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in results %}
+        <tr>
+          {% if actions %}
+          <td>
+            <input class="form-check-input m-0 align-middle row-select" type="checkbox"
+                   name="_selected_action" value="{{ row.pk }}" aria-label="Select row">
+          </td>
+          {% endif %}
+          {% for cell in row.cells %}
+            <td>{{ cell }}</td>
+          {% endfor %}
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="100" class="text-center text-secondary py-4">
+            {{ trans('No results found.') }}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

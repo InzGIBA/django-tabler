@@ -1,0 +1,39 @@
+{#
+  Single navigation item. Variables:
+  - item: {title, url, icon, active, badge, items (subitems)}
+#}
+{% set item_children = item.get('items') %}
+{% if item_children %}
+<li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle{% if item.active %} active{% endif %}" href="#navbar-{{ item.title | lower | replace(' ', '-') }}" 
+     data-bs-toggle="dropdown" data-bs-auto-close="false" role="button" aria-expanded="{{ 'true' if item.active else 'false' }}">
+    <span class="nav-link-icon d-md-none d-lg-inline-block">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler" width="24" height="24" viewBox="0 0 24 24"
+           stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <use href="{{ static('tabler/icons/tabler-sprite.svg') }}#tabler-{{ item.icon | default('circle') }}"/>
+      </svg>
+    </span>
+    <span class="nav-link-title">{{ item.title }}</span>
+  </a>
+  <div class="dropdown-menu{% if item.active %} show{% endif %}">
+    {% for subitem in item_children %}
+      <a class="dropdown-item{% if subitem.active %} active{% endif %}" href="{{ subitem.url }}">{{ subitem.title }}</a>
+    {% endfor %}
+  </div>
+</li>
+{% else %}
+<li class="nav-item">
+  <a class="nav-link{% if item.active %} active{% endif %}" href="{{ item.url }}">
+    <span class="nav-link-icon d-md-none d-lg-inline-block">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler" width="24" height="24" viewBox="0 0 24 24"
+           stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <use href="{{ static('tabler/icons/tabler-sprite.svg') }}#tabler-{{ item.icon | default('circle') }}"/>
+      </svg>
+    </span>
+    <span class="nav-link-title">{{ item.title }}</span>
+    {% if item.get('badge') %}
+      <span class="badge badge-sm bg-green-lt text-uppercase ms-auto">{{ item.get('badge') }}</span>
+    {% endif %}
+  </a>
+</li>
+{% endif %}

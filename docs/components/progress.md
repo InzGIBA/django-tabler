@@ -1,12 +1,12 @@
 ---
 title: Component - Progress
 order: 5
-description: Guide to Unfold's Progress component for displaying completion status through customizable single and multi-segment progress bars.
+description: Guide to Tabler's Progress component for displaying completion status through customizable single and multi-segment progress bars.
 ---
 
 # Progress component
 
-The Progress component provides a visual representation of completion status or data distribution through customizable progress bars. It supports both single progress bars for displaying overall completion percentages and multi-segment progress bars that can be divided into multiple smaller sections with different widths and colors. This flexibility makes it ideal for showing complex data breakdowns, multi-step process completion, or comparative metrics within a unified visual element. The component integrates seamlessly with the Unfold design system and includes full dark mode support for consistent theming across different environments.
+The Progress component provides a visual representation of completion status or data distribution through customizable progress bars. It supports both single progress bars for displaying overall completion percentages and multi-segment progress bars that can be divided into multiple smaller sections with different widths and colors. This flexibility makes it ideal for showing complex data breakdowns, multi-step process completion, or comparative metrics within a unified visual element. The component integrates seamlessly with the Tabler design system and includes full dark mode support for consistent theming across different environments.
 
 [![Progress](/static/docs/components/progress.webp)](/static/docs/components/progress.webp)
 
@@ -46,8 +46,8 @@ def multiple_progressbar_items():
 ```
 
 ```html
-{% load unfold %}
+{% load tabler %}
 
-{% component "unfold/components/progress.html" with title=item.title description=item.description value=item.value %}
+{% component "tabler/components/progress.html" with title=item.title description=item.description value=item.value %}
 {% endcomponent %}
 ```

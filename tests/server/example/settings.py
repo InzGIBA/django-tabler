@@ -1,3 +1,5 @@
+import os
+
 from collections import OrderedDict
 from os import environ
 from pathlib import Path
@@ -6,7 +8,7 @@ from warnings import filterwarnings
 from django.core.management.utils import get_random_secret_key
 from django.utils.translation import gettext_lazy as _
 
-from unfold.contrib.constance.settings import UNFOLD_CONSTANCE_ADDITIONAL_FIELDS
+from tabler.contrib.constance.settings import TABLER_CONSTANCE_ADDITIONAL_FIELDS
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -28,16 +30,16 @@ filterwarnings(
 FORMS_URLFIELD_ASSUME_HTTPS = True
 
 INSTALLED_APPS = [
-    "unfold",
-    "unfold.contrib.filters",
-    "unfold.contrib.forms",
-    "unfold.contrib.inlines",
-    "unfold.contrib.import_export",
-    "unfold.contrib.guardian",
-    "unfold.contrib.simple_history",
-    "unfold.contrib.hijack",
-    "unfold.contrib.location_field",
-    "unfold.contrib.constance",
+    "tabler",
+    "tabler.contrib.filters",
+    "tabler.contrib.forms",
+    "tabler.contrib.inlines",
+    "tabler.contrib.import_export",
+    "tabler.contrib.guardian",
+    "tabler.contrib.simple_history",
+    "tabler.contrib.hijack",
+    "tabler.contrib.location_field",
+    "tabler.contrib.constance",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -67,6 +69,16 @@ MIDDLEWARE = [
 ROOT_URLCONF = "example.urls"
 
 TEMPLATES = [
+    {
+        "BACKEND": "tabler.engine.MinijinjaBackend",
+        "DIRS": [os.path.join(BASE_DIR, "../../src/tabler/templates_v2")],
+        "APP_DIRS": False,
+        "OPTIONS": {
+            "environment": {
+                "auto_reload": True,
+            },
+        },
+    },
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
         "DIRS": [],
@@ -108,23 +120,27 @@ PASSWORD_HASHERS = [
     "django.contrib.auth.hashers.MD5PasswordHasher",
 ]
 
-STATIC_URL = "static/"
+STATIC_URL = "/static/"
+
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, "../../src/tabler/static"),
+]
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-CRISPY_TEMPLATE_PACK = "unfold_crispy"
+CRISPY_TEMPLATE_PACK = "tabler_crispy"
 
-CRISPY_ALLOWED_TEMPLATE_PACKS = ["unfold_crispy"]
+CRISPY_ALLOWED_TEMPLATE_PACKS = ["tabler_crispy"]
 
 CONSTANCE_BACKEND = "constance.backends.database.DatabaseBackend"
 
 CONSTANCE_ADDITIONAL_FIELDS = {
-    **UNFOLD_CONSTANCE_ADDITIONAL_FIELDS,
+    **TABLER_CONSTANCE_ADDITIONAL_FIELDS,
     # Example field configuration for select with choices. Not needed.
     "choice_field": [
         "django.forms.fields.ChoiceField",
         {
-            "widget": "unfold.widgets.UnfoldAdminSelectWidget",
+            "widget": "tabler.widgets.TablerAdminSelectWidget",
             "choices": (
                 ("light-blue", "Light blue"),
                 ("dark-blue", "Dark blue"),
@@ -204,6 +220,6 @@ CONSTANCE_CONFIG_FIELDSETS = OrderedDict(
     }
 )
 
-UNFOLD = {
+TABLER = {
     "TABS": "example.utils.tabs_callback",
 }

@@ -1,12 +1,12 @@
 ---
 title: Sortable changelist
 order: 10
-description: Enable sortable changelists in Django Unfold for drag-and-drop record reordering directly in the admin list view.
+description: Enable sortable changelists in Django Tabler for drag-and-drop record reordering directly in the admin list view.
 ---
 
 # Sortable changelist
 
-Django Unfold supports sortable changelists, enabling intuitive drag-and-drop reordering of records directly within the changelist (list view) of the admin interface.
+Django Tabler supports sortable changelists, enabling intuitive drag-and-drop reordering of records directly within the changelist (list view) of the admin interface.
 
 ## Requirements
 
@@ -41,7 +41,7 @@ class MyModel(models.Model):
 # admin.py
 
 from django.contrib import admin
-from unfold.admin import ModelAdmin
+from tabler.admin import ModelAdmin
 from .models import MyModel
 
 @admin.register(MyModel)

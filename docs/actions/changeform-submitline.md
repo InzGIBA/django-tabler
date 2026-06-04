@@ -1,6 +1,6 @@
 ---
 title: Changeform submitline actions
-description: Implement and customize submit line actions in Django Unfold's admin detail view, featuring automatic form saving, permission handling, and object-specific operations for streamlined data management.
+description: Implement and customize submit line actions in Django Tabler's admin detail view, featuring automatic form saving, permission handling, and object-specific operations for streamlined data management.
 order: 4
 ---
 
@@ -8,7 +8,7 @@ order: 4
 
 [![Changeform submitline actions](/static/docs/actions/changeform-submitline-actions.webp)](/static/docs/actions/changeform-submitline-actions.webp)
 
-Changeform submitline actions operate differently from other custom actions in Unfold. When triggered, these actions first save the form data (equivalent to clicking the 'Save' button) before executing any additional logic. This means that by the time your custom action code runs, you'll be working with an already saved instance of the model. This workflow ensures data consistency by guaranteeing that all form changes are properly saved before any custom operations are performed.
+Changeform submitline actions operate differently from other custom actions in Tabler. When triggered, these actions first save the form data (equivalent to clicking the 'Save' button) before executing any additional logic. This means that by the time your custom action code runs, you'll be working with an already saved instance of the model. This workflow ensures data consistency by guaranteeing that all form changes are properly saved before any custom operations are performed.
 
 ```python
 # admin.py
@@ -17,8 +17,8 @@ from django.contrib.admin import register
 from django.contrib.auth.models import User
 from django.utils.translation import gettext_lazy as _
 from django.http import HttpRequest
-from unfold.admin import ModelAdmin
-from unfold.decorators import action
+from tabler.admin import ModelAdmin
+from tabler.decorators import action
 
 
 @register(User)

@@ -1,0 +1,19 @@
+{# Confirmation dialog for bulk actions #}
+<div class="modal modal-blur fade" id="bulk-action-modal" tabindex="-1">
+  <div class="modal-dialog modal-sm modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ trans('Confirm action') }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>{{ trans('Are you sure you want to perform this action on the selected items?') }}</p>
+        <p class="text-secondary" id="bulk-action-count"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ trans('Cancel') }}</button>
+        <button type="submit" class="btn btn-danger" id="bulk-action-confirm">{{ trans('Confirm') }}</button>
+      </div>
+    </div>
+  </div>
+</div>

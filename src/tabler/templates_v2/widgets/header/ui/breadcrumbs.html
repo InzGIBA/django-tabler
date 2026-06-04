@@ -1,0 +1,17 @@
+{#
+  Breadcrumb navigation. Variables:
+  - breadcrumbs: list of {title, url} dicts (last item has no url = current page)
+#}
+{% if breadcrumbs %}
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    {% for crumb in breadcrumbs %}
+      {% if loop.last %}
+        <li class="breadcrumb-item active" aria-current="page">{{ crumb.title }}</li>
+      {% else %}
+        <li class="breadcrumb-item"><a href="{{ crumb.url }}">{{ crumb.title }}</a></li>
+      {% endif %}
+    {% endfor %}
+  </ol>
+</nav>
+{% endif %}

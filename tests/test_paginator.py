@@ -3,8 +3,8 @@ from django.template import RequestContext, Template
 from example.admin import ProjectAdmin
 from example.models import Project
 
-from unfold.paginator import InfinitePaginator
-from unfold.sites import UnfoldAdminSite
+from tabler.paginator import InfinitePaginator
+from tabler.sites import TablerAdminSite
 
 
 def test_infinite_paginator_count_returns_fixed_large_value():
@@ -33,7 +33,7 @@ def test_infinite_paginator_template(user_factory, project_factory, rf):
 
     project_factory.create_batch(30)
 
-    user_admin = ProjectAdmin(Project, UnfoldAdminSite())
+    user_admin = ProjectAdmin(Project, TablerAdminSite())
     changelist_view = user_admin.changelist_view(request=request)
     context_data = (
         changelist_view.context_data
@@ -42,7 +42,7 @@ def test_infinite_paginator_template(user_factory, project_factory, rf):
     )
 
     response = Template(
-        "{% include 'unfold/helpers/pagination.html' with cl=cl %}"
+        "{% include 'tabler/helpers/pagination.html' with cl=cl %}"
     ).render(
         RequestContext(
             request,
@@ -65,7 +65,7 @@ def test_infinite_paginator_template_empty(user_factory, rf):
     request = rf.get("/")
     request.user = user
 
-    project_admin = ProjectAdmin(Project, UnfoldAdminSite())
+    project_admin = ProjectAdmin(Project, TablerAdminSite())
     changelist_view = project_admin.changelist_view(request=request)
     context_data = (
         changelist_view.context_data
@@ -74,7 +74,7 @@ def test_infinite_paginator_template_empty(user_factory, rf):
     )
 
     response = Template(
-        "{% include 'unfold/helpers/pagination.html' with cl=cl %}"
+        "{% include 'tabler/helpers/pagination.html' with cl=cl %}"
     ).render(
         RequestContext(
             request,

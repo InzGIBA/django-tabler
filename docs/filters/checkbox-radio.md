@@ -6,12 +6,12 @@ description: Enhance your Django admin with checkbox and radio button filters fo
 
 # Checkbox and radio filters
 
-Checkbox and radio filters display all options at once for easier selection, ideal for scenarios with a manageable number of filtering options. Unfold provides radio filters (single selection), checkbox filters (multiple selection), and specialized versions for different field types, making filtering more intuitive and accessible than traditional dropdowns.
+Checkbox and radio filters display all options at once for easier selection, ideal for scenarios with a manageable number of filtering options. Tabler provides radio filters (single selection), checkbox filters (multiple selection), and specialized versions for different field types, making filtering more intuitive and accessible than traditional dropdowns.
 
 
 ## Radio or checkbox filters for fields with choices
 
-Unfold provides specialized filters for model fields that have predefined choices. These filters enhance the user experience by displaying the choices as either radio buttons or checkboxes instead of the default dropdown.
+Tabler provides specialized filters for model fields that have predefined choices. These filters enhance the user experience by displaying the choices as either radio buttons or checkboxes instead of the default dropdown.
 
 - These filters work with any model field that contains the `choices` property (typically `CharField` with choices)
 - The library supports both radio button inputs (`ChoicesRadioFilter`) and checkbox inputs (`ChoicesCheckboxFilter`)
@@ -23,7 +23,7 @@ Unfold provides specialized filters for model fields that have predefined choice
 These filters are particularly useful when you have a reasonable number of choices that would benefit from being all visible at once, rather than hidden in a dropdown menu.
 
 ```python
-from unfold.contrib.filters.admin import ChoicesRadioFilter, ChoicesCheckboxFilter
+from tabler.contrib.filters.admin import ChoicesRadioFilter, ChoicesCheckboxFilter
 
 class SampleModelAdmin(ModelAdmin):
     list_filter = [
@@ -34,7 +34,7 @@ class SampleModelAdmin(ModelAdmin):
 
 ## Radio filter for BooleanField
 
-For boolean fields (`django.db.models.BooleanField`), Unfold provides a specialized filter called `BooleanRadioFilter`. This filter enhances the user experience by displaying the boolean options (Yes/No) as radio inputs, making it more intuitive and visually appealing compared to the default dropdown.
+For boolean fields (`django.db.models.BooleanField`), Tabler provides a specialized filter called `BooleanRadioFilter`. This filter enhances the user experience by displaying the boolean options (Yes/No) as radio inputs, making it more intuitive and visually appealing compared to the default dropdown.
 
 [![Boolean radio filter](/static/docs/filters/boolean-radio-filter.webp)](/static/docs/filters/boolean-radio-filter.webp)
 
@@ -43,7 +43,7 @@ The `BooleanRadioFilter` automatically includes an "All" option, allowing users 
 Here's how to implement the `BooleanRadioFilter` in your admin configuration:
 
 ```python
-from unfold.contrib.filters.admin import BooleanRadioFilter
+from tabler.contrib.filters.admin import BooleanRadioFilter
 
 
 class SampleModelAdmin(ModelAdmin):
@@ -57,7 +57,7 @@ class SampleModelAdmin(ModelAdmin):
 The `RelatedCheckboxFilter` is designed to work with foreign key relationships in your models. This filter displays related objects as a list of checkboxes, allowing users to select multiple values simultaneously. It's particularly useful when filtering by related models where you want to provide a more visual and accessible interface than a standard dropdown.
 
 ```python
-from unfold.contrib.filters.admin import RelatedCheckboxFilter
+from tabler.contrib.filters.admin import RelatedCheckboxFilter
 
 
 class SampleModelAdmin(ModelAdmin):
@@ -74,7 +74,7 @@ The `AllValuesCheckboxFilter` provides a checkbox interface that automatically d
 [![All values checkbox filter](/static/docs/filters/all-values-checkbox-filter.webp)](/static/docs/filters/all-values-checkbox-filter.webp)
 
 ```python
-from unfold.contrib.filters.admin import AllValuesCheckboxFilter
+from tabler.contrib.filters.admin import AllValuesCheckboxFilter
 
 
 class SampleModelAdmin(ModelAdmin):
@@ -85,12 +85,12 @@ class SampleModelAdmin(ModelAdmin):
 
 ## Custom checkbox or radio filter
 
-For custom filtering requirements, Unfold allows you to create your own checkbox or radio filters by extending the base filter classes. This gives you complete control over the filter's behavior, appearance, and the underlying query logic.
+For custom filtering requirements, Tabler allows you to create your own checkbox or radio filters by extending the base filter classes. This gives you complete control over the filter's behavior, appearance, and the underlying query logic.
 
 You can create custom filters by extending either the `RadioFilter` or `CheckboxFilter` base classes, depending on whether you want single or multiple selection capability.
 
 ```python
-from unfold.contrib.filters.admin import RadioFilter
+from tabler.contrib.filters.admin import RadioFilter
 
 
 class CustomRadioFilter(RadioFilter):

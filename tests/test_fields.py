@@ -6,14 +6,14 @@ from django.contrib.contenttypes.models import ContentType
 from django.test import override_settings
 from example.admin import UserAdmin
 
-from unfold.fields import (
-    UnfoldAdminAutocompleteModelChoiceField,
-    UnfoldAdminField,
-    UnfoldAdminMultipleAutocompleteModelChoiceField,
-    UnfoldAdminReadonlyField,
+from tabler.fields import (
+    TablerAdminAutocompleteModelChoiceField,
+    TablerAdminField,
+    TablerAdminMultipleAutocompleteModelChoiceField,
+    TablerAdminReadonlyField,
 )
-from unfold.settings import CONFIG_DEFAULTS
-from unfold.sites import UnfoldAdminSite
+from tabler.settings import CONFIG_DEFAULTS
+from tabler.sites import TablerAdminSite
 
 
 class ExampleForm(forms.ModelForm):
@@ -33,13 +33,13 @@ class ExampleForm(forms.ModelForm):
 
 
 @pytest.mark.django_db
-def test_unfold_admin_readonly_field(user_factory):
+def test_tabler_admin_readonly_field(user_factory):
     user = user_factory(username="sample@example.com")
-    readonly_field = UnfoldAdminReadonlyField(
+    readonly_field = TablerAdminReadonlyField(
         form=ExampleForm(instance=user),
         field="username",
         is_first=True,
-        model_admin=UserAdmin(get_user_model(), UnfoldAdminSite()),
+        model_admin=UserAdmin(get_user_model(), TablerAdminSite()),
     )
 
     assert "Username" in str(readonly_field.label_tag())
@@ -48,13 +48,13 @@ def test_unfold_admin_readonly_field(user_factory):
 
 
 @pytest.mark.django_db
-def test_unfold_admin_readonly_preprocess_field_string(user_factory):
+def test_tabler_admin_readonly_preprocess_field_string(user_factory):
     user = user_factory(username="sample@example.com")
-    readonly_field = UnfoldAdminReadonlyField(
+    readonly_field = TablerAdminReadonlyField(
         form=ExampleForm(instance=user),
         field="custom_readonly_field",
         is_first=True,
-        model_admin=UserAdmin(get_user_model(), UnfoldAdminSite()),
+        model_admin=UserAdmin(get_user_model(), TablerAdminSite()),
     )
 
     assert "Custom readonly field" in str(readonly_field.label_tag())
@@ -62,13 +62,13 @@ def test_unfold_admin_readonly_preprocess_field_string(user_factory):
 
 
 @pytest.mark.django_db
-def test_unfold_admin_readonly_preprocess_field_callable(user_factory):
+def test_tabler_admin_readonly_preprocess_field_callable(user_factory):
     user = user_factory(username="sample@example.com")
-    readonly_field = UnfoldAdminReadonlyField(
+    readonly_field = TablerAdminReadonlyField(
         form=ExampleForm(instance=user),
         field="another_readonly_field",
         is_first=True,
-        model_admin=UserAdmin(get_user_model(), UnfoldAdminSite()),
+        model_admin=UserAdmin(get_user_model(), TablerAdminSite()),
     )
 
     assert "Another readonly field" in str(readonly_field.label_tag())
@@ -76,8 +76,8 @@ def test_unfold_admin_readonly_preprocess_field_callable(user_factory):
 
 
 @pytest.mark.django_db
-def test_unfold_admin_readonly_resolved_field(monkeypatch, user_factory):
-    from unfold import fields
+def test_tabler_admin_readonly_resolved_field(monkeypatch, user_factory):
+    from tabler import fields
 
     def raise_attribute_error(*args, **kwargs):
         raise AttributeError("Mocked AttributeError for lookup_field")
@@ -85,11 +85,11 @@ def test_unfold_admin_readonly_resolved_field(monkeypatch, user_factory):
     monkeypatch.setattr(fields, "lookup_field", raise_attribute_error)
 
     user = user_factory(username="sample@example.com")
-    readonly_field = UnfoldAdminReadonlyField(
+    readonly_field = TablerAdminReadonlyField(
         form=ExampleForm(instance=user),
         field="content_type",
         is_first=True,
-        model_admin=UserAdmin(get_user_model(), UnfoldAdminSite()),
+        model_admin=UserAdmin(get_user_model(), TablerAdminSite()),
     )
 
     assert not readonly_field.is_json
@@ -99,49 +99,49 @@ def test_unfold_admin_readonly_resolved_field(monkeypatch, user_factory):
 
 
 @pytest.mark.django_db
-def test_unfold_admin_readonly_field_boolean(user_factory):
+def test_tabler_admin_readonly_field_boolean(user_factory):
     user = user_factory(username="sample2@example.com")
-    readonly_field = UnfoldAdminReadonlyField(
+    readonly_field = TablerAdminReadonlyField(
         form=ExampleForm(instance=user),
         field="boolean_readonly_field",
         is_first=True,
-        model_admin=UserAdmin(get_user_model(), UnfoldAdminSite()),
+        model_admin=UserAdmin(get_user_model(), TablerAdminSite()),
     )
     assert "check_small" in readonly_field.contents()
 
 
 @pytest.mark.django_db
-def test_unfold_admin_readonly_field_html(user_factory):
+def test_tabler_admin_readonly_field_html(user_factory):
     user = user_factory(username="sample2@example.com")
-    readonly_field = UnfoldAdminReadonlyField(
+    readonly_field = TablerAdminReadonlyField(
         form=ExampleForm(instance=user),
         field="html_readonly_field",
         is_first=True,
-        model_admin=UserAdmin(get_user_model(), UnfoldAdminSite()),
+        model_admin=UserAdmin(get_user_model(), TablerAdminSite()),
     )
     assert "<b>HTML readonly field example-value</b>" in readonly_field.contents()
 
 
 @pytest.mark.django_db
-def test_unfold_admin_readonly_field_password(user_factory):
+def test_tabler_admin_readonly_field_password(user_factory):
     user = user_factory(username="sample2@example.com")
-    readonly_field = UnfoldAdminReadonlyField(
+    readonly_field = TablerAdminReadonlyField(
         form=ExampleForm(instance=user),
         field="password",
         is_first=True,
-        model_admin=UserAdmin(get_user_model(), UnfoldAdminSite()),
+        model_admin=UserAdmin(get_user_model(), TablerAdminSite()),
     )
     assert "No password set." in readonly_field.contents()
 
 
 @pytest.mark.django_db
-def test_unfold_admin_readonly_field_url(user_factory):
+def test_tabler_admin_readonly_field_url(user_factory):
     user2 = user_factory(username="sample2@example.com", url="https://example.com")
-    readonly_field = UnfoldAdminReadonlyField(
+    readonly_field = TablerAdminReadonlyField(
         form=ExampleForm(instance=user2),
         field="url",
         is_first=True,
-        model_admin=UserAdmin(get_user_model(), UnfoldAdminSite()),
+        model_admin=UserAdmin(get_user_model(), TablerAdminSite()),
     )
     assert (
         '<a href="https://example.com" class="text-link">https://example.com</a>'
@@ -150,26 +150,26 @@ def test_unfold_admin_readonly_field_url(user_factory):
 
 
 @pytest.mark.django_db
-def test_unfold_admin_readonly_field_file(user_factory):
+def test_tabler_admin_readonly_field_file(user_factory):
     user2 = user_factory(username="sample2@example.com", file="test.txt")
-    readonly_field = UnfoldAdminReadonlyField(
+    readonly_field = TablerAdminReadonlyField(
         form=ExampleForm(instance=user2),
         field="file",
         is_first=True,
-        model_admin=UserAdmin(get_user_model(), UnfoldAdminSite()),
+        model_admin=UserAdmin(get_user_model(), TablerAdminSite()),
     )
     assert '<a href="/test.txt">test.txt</a>' == readonly_field.contents()
     assert "/test.txt" in readonly_field.url
 
 
 @pytest.mark.django_db
-def test_unfold_admin_readonly_field_image(user_factory):
+def test_tabler_admin_readonly_field_image(user_factory):
     user2 = user_factory(username="sample2@example.com", image="test.jpg")
-    readonly_field = UnfoldAdminReadonlyField(
+    readonly_field = TablerAdminReadonlyField(
         form=ExampleForm(instance=user2),
         field="image",
         is_first=True,
-        model_admin=UserAdmin(get_user_model(), UnfoldAdminSite()),
+        model_admin=UserAdmin(get_user_model(), TablerAdminSite()),
     )
 
     assert "/test.jpg" in readonly_field.url
@@ -179,13 +179,13 @@ def test_unfold_admin_readonly_field_image(user_factory):
 
 
 @pytest.mark.django_db
-def test_unfold_admin_readonly_field_url_no_file(user_factory):
+def test_tabler_admin_readonly_field_url_no_file(user_factory):
     user = user_factory(username="sample@example.com")
-    readonly_field = UnfoldAdminReadonlyField(
+    readonly_field = TablerAdminReadonlyField(
         form=ExampleForm(instance=user),
         field="file",
         is_first=True,
-        model_admin=UserAdmin(get_user_model(), UnfoldAdminSite()),
+        model_admin=UserAdmin(get_user_model(), TablerAdminSite()),
     )
 
     assert readonly_field.is_file
@@ -194,13 +194,13 @@ def test_unfold_admin_readonly_field_url_no_file(user_factory):
 
 
 @pytest.mark.django_db
-def test_unfold_admin_readonly_field_json(user_factory):
+def test_tabler_admin_readonly_field_json(user_factory):
     user = user_factory(username="sample@example.com")
-    readonly_field = UnfoldAdminReadonlyField(
+    readonly_field = TablerAdminReadonlyField(
         form=ExampleForm(instance=user),
         field="data",
         is_first=True,
-        model_admin=UserAdmin(get_user_model(), UnfoldAdminSite()),
+        model_admin=UserAdmin(get_user_model(), TablerAdminSite()),
     )
 
     assert "highlight" in readonly_field.contents()
@@ -208,10 +208,10 @@ def test_unfold_admin_readonly_field_json(user_factory):
 
 
 @pytest.mark.django_db
-def test_unfold_admin_readonly_field_json_pygments_not_installed(
+def test_tabler_admin_readonly_field_json_pygments_not_installed(
     monkeypatch, user_factory
 ):
-    from unfold import fields
+    from tabler import fields
 
     def pgyments_not_installed(*args, **kwargs):
         return None
@@ -219,45 +219,45 @@ def test_unfold_admin_readonly_field_json_pygments_not_installed(
     monkeypatch.setattr(fields, "prettify_json", pgyments_not_installed)
 
     user = user_factory(username="sample@example.com")
-    readonly_field = UnfoldAdminReadonlyField(
+    readonly_field = TablerAdminReadonlyField(
         form=ExampleForm(instance=user),
         field="data",
         is_first=True,
-        model_admin=UserAdmin(get_user_model(), UnfoldAdminSite()),
+        model_admin=UserAdmin(get_user_model(), TablerAdminSite()),
     )
 
     assert "-" in readonly_field.contents()
 
 
 @pytest.mark.django_db
-def test_unfold_admin_readonly_field_fk_no_adminpage(user_factory):
+def test_tabler_admin_readonly_field_fk_no_adminpage(user_factory):
     user = user_factory(
         username="sample@example.com",
         content_type=ContentType.objects.get(app_label="example", model="user"),
     )
 
-    readonly_field = UnfoldAdminReadonlyField(
+    readonly_field = TablerAdminReadonlyField(
         form=ExampleForm(instance=user),
         field="content_type",
         is_first=True,
-        model_admin=UserAdmin(get_user_model(), UnfoldAdminSite()),
+        model_admin=UserAdmin(get_user_model(), TablerAdminSite()),
     )
 
     assert "Example | user" in readonly_field.contents()
 
 
 @pytest.mark.django_db
-def test_unfold_admin_readonly_field_fk_with_adminpage(user_factory, profile_factory):
+def test_tabler_admin_readonly_field_fk_with_adminpage(user_factory, profile_factory):
     user = user_factory(
         username="sample@example.com",
         profile=profile_factory(name="Test Profile"),
     )
 
-    readonly_field = UnfoldAdminReadonlyField(
+    readonly_field = TablerAdminReadonlyField(
         form=ExampleForm(instance=user),
         field="profile",
         is_first=True,
-        model_admin=UserAdmin(get_user_model(), UnfoldAdminSite()),
+        model_admin=UserAdmin(get_user_model(), TablerAdminSite()),
     )
 
     assert (
@@ -267,24 +267,24 @@ def test_unfold_admin_readonly_field_fk_with_adminpage(user_factory, profile_fac
 
 
 @pytest.mark.django_db
-def test_unfold_admin_readonly_field_many_to_many(user_factory, tag_factory):
+def test_tabler_admin_readonly_field_many_to_many(user_factory, tag_factory):
     user = user_factory(
         username="sample@example.com",
     )
     user.tags.add(tag_factory(name="Test Tag1"))
     user.tags.add(tag_factory(name="Test Tag2"))
 
-    readonly_field = UnfoldAdminReadonlyField(
+    readonly_field = TablerAdminReadonlyField(
         form=ExampleForm(instance=user),
         field="tags",
         is_first=True,
-        model_admin=UserAdmin(get_user_model(), UnfoldAdminSite()),
+        model_admin=UserAdmin(get_user_model(), TablerAdminSite()),
     )
     assert "Test Tag1, Test Tag2" in readonly_field.contents()
 
 
-def test_unfold_admin_field():
-    admin_field = UnfoldAdminField(form=ExampleForm(), field="username", is_first=True)
+def test_tabler_admin_field():
+    admin_field = TablerAdminField(form=ExampleForm(), field="username", is_first=True)
     assert (
         admin_field.label_tag()
         == '<label class="block font-semibold mb-2 text-font-important-light text-sm dark:text-font-important-dark required" for="id_username">Username<span class="text-red-600 dark:text-red-500">*</span></label>'
@@ -292,7 +292,7 @@ def test_unfold_admin_field():
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "EXTENSIONS": {
@@ -306,21 +306,21 @@ def test_unfold_admin_field():
     }
 )
 @pytest.mark.django_db
-def test_unfold_admin_field_flag(user_factory):
+def test_tabler_admin_field_flag(user_factory):
     user = user_factory(username="sample@example.com")
     form = ExampleForm(instance=user)
     form.fields["username"].label = "Username [en]"
 
-    admin_field = UnfoldAdminField(form=form, field="username", is_first=True)
+    admin_field = TablerAdminField(form=form, field="username", is_first=True)
 
     assert "Username 🇬🇧" in str(admin_field.label_tag())
 
 
 @pytest.mark.django_db
-def test_unfold_admin_autocomplete_field(user_factory):
+def test_tabler_admin_autocomplete_field(user_factory):
     user = user_factory(username="sample@example.com")
     form = ExampleForm(instance=user)
-    form.fields["username"] = UnfoldAdminAutocompleteModelChoiceField(
+    form.fields["username"] = TablerAdminAutocompleteModelChoiceField(
         label="Username",
         queryset=get_user_model().objects.all(),
         url_path="admin:index",
@@ -330,10 +330,10 @@ def test_unfold_admin_autocomplete_field(user_factory):
 
 
 @pytest.mark.django_db
-def test_unfold_admin_multiple_autocomplete_field(user_factory):
+def test_tabler_admin_multiple_autocomplete_field(user_factory):
     user = user_factory(username="sample@example.com")
     form = ExampleForm(instance=user)
-    form.fields["username"] = UnfoldAdminMultipleAutocompleteModelChoiceField(
+    form.fields["username"] = TablerAdminMultipleAutocompleteModelChoiceField(
         label="Username",
         queryset=get_user_model().objects.all(),
         url_path="admin:index",

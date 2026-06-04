@@ -13,7 +13,7 @@ To implement nested inlines, simply use the `inlines` property which takes a lis
 Within the nested hierarchy, you can freely combine both `StackedInline` and `TabularInline` components to create a mixed layout structure.
 
 ```python
-from unfold.admin import ModelAdmin, TabularInline, StackedInline
+from tabler.admin import ModelAdmin, TabularInline, StackedInline
 
 
 class ProjectAdmin(ModelAdmin):

@@ -7,7 +7,7 @@ from django.urls import reverse
 from example.admin import CategoryAdmin, ProjectNonrelatedInline
 from example.models import Category, Project
 
-from unfold.contrib.inlines.admin import NonrelatedTabularInline
+from tabler.contrib.inlines.admin import NonrelatedTabularInline
 
 
 @pytest.mark.django_db

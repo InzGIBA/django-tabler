@@ -6,8 +6,8 @@ from django.test.utils import override_settings
 from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy as _
 
-from unfold.settings import CONFIG_DEFAULTS
-from unfold.sites import UnfoldAdminSite
+from tabler.settings import CONFIG_DEFAULTS
+from tabler.sites import TablerAdminSite
 
 
 def sidebar_callback(request):
@@ -27,7 +27,7 @@ def sidebar_callback(request):
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "TABS": [],
@@ -49,7 +49,7 @@ def sidebar_callback(request):
 )
 @pytest.mark.django_db
 def test_sidebar_navigation(admin_user):
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     request.user = admin_user
     context = admin_site.each_context(request)
@@ -57,7 +57,7 @@ def test_sidebar_navigation(admin_user):
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "SIDEBAR": "tests.test_sidebar_navigation.sidebar_callback",
@@ -66,7 +66,7 @@ def test_sidebar_navigation(admin_user):
 )
 @pytest.mark.django_db
 def test_sidebar_navigation_as_import_string(admin_user):
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     request.user = admin_user
     context = admin_site.each_context(request)
@@ -75,7 +75,7 @@ def test_sidebar_navigation_as_import_string(admin_user):
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "SIDEBAR": {
@@ -96,7 +96,7 @@ def test_sidebar_navigation_as_import_string(admin_user):
 )
 @pytest.mark.django_db
 def test_sidebar_navigation_with_lambda_link(admin_user):
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     request.user = admin_user
     context = admin_site.each_context(request)
@@ -108,7 +108,7 @@ def test_sidebar_navigation_with_lambda_link(admin_user):
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "SIDEBAR": {
@@ -131,7 +131,7 @@ def test_sidebar_navigation_with_lambda_link(admin_user):
     }
 )
 def test_navigations_items():
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     sidebar = admin_site.get_sidebar_list(request)
     assert sidebar[0]["items"][0]["title"] == "Example Title 1"
@@ -139,7 +139,7 @@ def test_navigations_items():
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "SIDEBAR": {
@@ -164,7 +164,7 @@ def test_navigations_items():
     }
 )
 def test_navigations_items_with_permissions():
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     sidebar = admin_site.get_sidebar_list(request)
 
@@ -176,7 +176,7 @@ def test_navigations_items_with_permissions():
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "SIDEBAR": {
@@ -201,7 +201,7 @@ def test_navigations_items_with_permissions():
     }
 )
 def test_navigations_items_with_active():
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     sidebar = admin_site.get_sidebar_list(request)
     assert sidebar[0]["items"][0]["active"] is True
@@ -209,7 +209,7 @@ def test_navigations_items_with_active():
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "SIDEBAR": {
@@ -233,14 +233,14 @@ def test_navigations_items_with_active():
     }
 )
 def test_navigation_items_with_empty_link():
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     sidebar = admin_site.get_sidebar_list(request)
     assert len(sidebar[0]["items"]) == 0
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "TABS": [
@@ -281,7 +281,7 @@ def test_navigation_items_with_empty_link():
     }
 )
 def test_navigation_items_with_tabs():
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/menu-link-1")
     sidebar = admin_site.get_sidebar_list(request)
     assert sidebar[0]["items"][0]["active"] is True

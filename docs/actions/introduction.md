@@ -1,12 +1,12 @@
 ---
 title: Introduction to actions
 order: 0
-description: Create and customize powerful Django admin actions with Unfold, featuring icon support and color variants for enhanced user experience.
+description: Create and customize powerful Django admin actions with Tabler, featuring icon support and color variants for enhanced user experience.
 ---
 
 # Actions
 
-It is highly recommended to read the base [Django actions documentation](https://docs.djangoproject.com/en/5.1/ref/contrib/admin/actions/) before reading this section, since Unfold actions are derived from Django actions.
+It is highly recommended to read the base [Django actions documentation](https://docs.djangoproject.com/en/5.1/ref/contrib/admin/actions/) before reading this section, since Tabler actions are derived from Django actions.
 
 ```python
 # admin.py
@@ -15,8 +15,8 @@ from django.auth.models import User
 from django.contrib import admin
 from django.db.models import QuerySet
 from django.http import HttpRequest
-from unfold.admin import ModelAdmin
-from unfold.decorators import action
+from tabler.admin import ModelAdmin
+from tabler.decorators import action
 
 @admin.register(User)
 class UserAdmin(ModelAdmin):
@@ -29,7 +29,7 @@ class UserAdmin(ModelAdmin):
 
 ## Permissions
 
-Unfold provides two distinct ways to handle permissions for actions:
+Tabler provides two distinct ways to handle permissions for actions:
 
 1. **ModelAdmin Method-based Permissions**
    - Define a permission check method in your ModelAdmin class
@@ -46,8 +46,8 @@ Unfold provides two distinct ways to handle permissions for actions:
 from django.contrib import admin
 from django.contrib.auth.models import User
 
-from unfold.admin import ModelAdmin
-from unfold.decorators import action
+from tabler.admin import ModelAdmin
+from tabler.decorators import action
 
 
 @admin.register(User)
@@ -66,7 +66,7 @@ class UserAdmin(ModelAdmin):
 
 ## Icon support
 
-Unfold supports custom icons for actions. Icons are supported for all actions types. You can set the icon for an action by providing `icon` parameter to the `@action` decorator.
+Tabler supports custom icons for actions. Icons are supported for all actions types. You can set the icon for an action by providing `icon` parameter to the `@action` decorator.
 
 ```python
 # admin.py
@@ -74,7 +74,7 @@ Unfold supports custom icons for actions. Icons are supported for all actions ty
 from django.db.models import QuerySet
 from django.http import HttpRequest
 
-from unfold.decorators import action
+from tabler.decorators import action
 
 @action(description="Custom action", icon="person")
 def custom_action(self, request: HttpRequest, queryset: QuerySet):
@@ -83,7 +83,7 @@ def custom_action(self, request: HttpRequest, queryset: QuerySet):
 
 ## Action variants
 
-In Unfold it is possible to change a color of the action. Unfold supports different variants of actions. You can set the variant for an action by providing `variant` parameter to the `@action` decorator.
+In Tabler it is possible to change a color of the action. Tabler supports different variants of actions. You can set the variant for an action by providing `variant` parameter to the `@action` decorator.
 
 ```python
 # admin.py
@@ -91,9 +91,9 @@ In Unfold it is possible to change a color of the action. Unfold supports differ
 from django.db.models import QuerySet
 from django.http import HttpRequest
 
-from unfold.decorators import action
-# Import ActionVariant enum from Unfold to set action variant
-from unfold.enums import ActionVariant
+from tabler.decorators import action
+# Import ActionVariant enum from Tabler to set action variant
+from tabler.enums import ActionVariant
 
 # class ActionVariant(Enum):
 #     DEFAULT = "default"
@@ -110,7 +110,7 @@ def custom_action(self, request: HttpRequest, queryset: QuerySet):
 
 ## Actions overview
 
-Besides traditional actions selected from dropdown, Unfold supports several other types of actions. Following table gives overview of all available actions together with their recommended usage:
+Besides traditional actions selected from dropdown, Tabler supports several other types of actions. Following table gives overview of all available actions together with their recommended usage:
 
 | Type           | Appearance                     | Usage                                                                 |
 | -------------- | ------------------------------ | ----------------------------------------------------------------------|
@@ -125,7 +125,7 @@ All these actions are based on custom URLs generated for each of them. Handler f
 
 For actions without intermediate steps, you can write all the logic inside handler directly. Request and object ID are both passed to these action handler functions, so you are free to fetch the instance from database and perform any operations with it. In the end, it is recommended to return redirect back to either detail or listing based on where the action was triggered from.
 
-For actions with intermediate steps, it is recommended to use handler function only to redirect to custom URL with custom view. This view can be extended from base Unfold view, to have unified experience.
+For actions with intermediate steps, it is recommended to use handler function only to redirect to custom URL with custom view. This view can be extended from base Tabler view, to have unified experience.
 
 
 ## Hide built-in actions
@@ -136,8 +136,8 @@ By default, Django and third-party packages add their own actions, which are dis
 from django.utils.translation import gettext_lazy as _
 from django.shortcuts import redirect
 
-from unfold.admin import ModelAdmin
-from unfold.decorators import action
+from tabler.admin import ModelAdmin
+from tabler.decorators import action
 
 
 class MyAdmin(ModelAdmin):

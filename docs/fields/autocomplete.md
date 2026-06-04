@@ -1,12 +1,12 @@
 ---
 title: Autocomplete fields
 order: 0
-description: Guide to adding efficient, AJAX-powered autocomplete fields to Django admin with Unfold.
+description: Guide to adding efficient, AJAX-powered autocomplete fields to Django admin with Tabler.
 ---
 
 # Autocomplete fields
 
-To add autocomplete functionality to `ModelChoiceField` and `ModelMultipleChoiceField`, use `UnfoldAdminAutocompleteModelChoiceField` and `UnfoldAdminMultipleAutocompleteModelChoiceField`.
+To add autocomplete functionality to `ModelChoiceField` and `ModelMultipleChoiceField`, use `TablerAdminAutocompleteModelChoiceField` and `TablerAdminMultipleAutocompleteModelChoiceField`.
 
 **Steps to create autocomplete fields**
 
@@ -19,11 +19,11 @@ from django import forms
 from django.contrib import admin
 from django.utils.translation import gettext_lazy as _
 
-from unfold.admin import ModelAdmin
-from unfold.views import BaseAutocompleteView
-from unfold.fields import (
-    UnfoldAdminAutocompleteModelChoiceField,
-    UnfoldAdminMultipleAutocompleteModelChoiceField,
+from tabler.admin import ModelAdmin
+from tabler.views import BaseAutocompleteView
+from tabler.fields import (
+    TablerAdminAutocompleteModelChoiceField,
+    TablerAdminMultipleAutocompleteModelChoiceField,
 )
 
 from .models import MyModel
@@ -63,14 +63,14 @@ class MyModelAdmin(ModelAdmin):
     )
 
 class MyForm(forms.Form):
-    one_object = UnfoldAdminAutocompleteModelChoiceField(
+    one_object = TablerAdminAutocompleteModelChoiceField(
         label=_("Object - Single value"),
         # Important for validation. Make sure it offers same results as the custom view
         queryset=MyModel.objects.all(),
         # Map autocomplete results to the custom view
         url_path="admin:custom_autocomplete_path_name",
     )
-    multiple_objects = UnfoldAdminMultipleAutocompleteModelChoiceField(
+    multiple_objects = TablerAdminMultipleAutocompleteModelChoiceField(
         label=_("Objects - Multiple values"),
         queryset=MyModel.objects.all(),
         url_path="admin:custon_autocomplete_path_name",
@@ -79,11 +79,11 @@ class MyForm(forms.Form):
 
 ## SQL query optimisation
 
-When using `UnfoldAdminAutocompleteModelChoiceField`, the `ModelChoiceField` is initialized with the full queryset on page load, which generates a complete list of choices. This can be problematic if your database table contains a large number of records. To address this, you can override the queryset with an empty queryset during `GET` requests. For `POST` requests, you should update the queryset to include only the selected choices. This approach optimizes performance by loading only the necessary data.
+When using `TablerAdminAutocompleteModelChoiceField`, the `ModelChoiceField` is initialized with the full queryset on page load, which generates a complete list of choices. This can be problematic if your database table contains a large number of records. To address this, you can override the queryset with an empty queryset during `GET` requests. For `POST` requests, you should update the queryset to include only the selected choices. This approach optimizes performance by loading only the necessary data.
 
 ```python
 class MyAutocompleteView(BaseAutocompleteView):
-    one_object = UnfoldAdminAutocompleteModelChoiceField(
+    one_object = TablerAdminAutocompleteModelChoiceField(
         label=_("Object - Single value"),
         queryset=MyModel.objects.all(),
         url_path="admin:custom_autocomplete_path_name",

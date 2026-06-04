@@ -1,0 +1,23 @@
+{#
+  Card component. Variables:
+  - title: card title (optional)
+  - subtitle: card subtitle (optional)
+  - footer: footer content (optional)
+  - body_class: extra body class
+#}
+<div class="card{% if extra_class %} {{ extra_class }}{% endif %}">
+  {% if title %}
+  <div class="card-header">
+    <h3 class="card-title">{{ title }}</h3>
+    {% if subtitle %}<p class="card-subtitle">{{ subtitle }}</p>{% endif %}
+  </div>
+  {% endif %}
+  <div class="card-body{% if body_class %} {{ body_class }}{% endif %}">
+    {% block card_body %}{% endblock %}
+  </div>
+  {% if footer %}
+  <div class="card-footer">
+    {{ footer }}
+  </div>
+  {% endif %}
+</div>

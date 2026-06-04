@@ -1,7 +1,7 @@
 ---
 title: Component - Card
 order: 3
-description: Explore the features and customization options of the Unfold card component
+description: Explore the features and customization options of the Tabler card component
 ---
 
 # Card component
@@ -9,17 +9,17 @@ description: Explore the features and customization options of the Unfold card c
 A card is a versatile content container used to visually separate and organize distinct sections within your layout. It helps to group related information, making your dashboard or page easier to read and navigate. Use the card component whenever you want to highlight or isolate content in a clean and structured manner.
 
 ```html
-{% load i18n unfold %}
+{% load i18n tabler %}
 
 {% trans "Card component title" as custom_title %}
 
 {% capture as custom_action %}
-    {% component "unfold/components/button.html" %}
+    {% component "tabler/components/button.html" %}
         Do something
     {% endcomponent %}
 {% endcapture %}
 
-{% component "unfold/components/card.html" with title=custom_title action=custom_action %}
+{% component "tabler/components/card.html" with title=custom_title action=custom_action %}
     Children elements here
 {% endcomponent %}
 ```

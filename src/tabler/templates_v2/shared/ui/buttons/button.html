@@ -1,0 +1,22 @@
+{# 
+  Button component. Variables:
+  - variant: primary|secondary|success|danger|warning|info|outline-primary|ghost-primary (default: primary)
+  - size: sm|md|lg (default: md)
+  - icon: icon name (optional)
+  - label: button text
+  - disabled: boolean
+  - type: submit|button|reset (default: button)
+  - attrs: extra HTML attributes string
+#}
+<button type="{{ type | default('button') }}" 
+        class="btn btn-{{ variant | default('primary') }}{% if size == 'sm' %} btn-sm{% elif size == 'lg' %} btn-lg{% endif %}{% if extra_class %} {{ extra_class }}{% endif %}"
+        {% if disabled %}disabled{% endif %}
+        {{ attrs | default('') }}>
+  {% if icon %}
+    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-1" width="24" height="24" viewBox="0 0 24 24" 
+         stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <use href="{{ static('tabler/icons/tabler-sprite.svg') }}#{{ icon }}"/>
+    </svg>
+  {% endif %}
+  {% if label %}{{ label }}{% endif %}
+</button>

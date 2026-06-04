@@ -1,0 +1,37 @@
+{# Stacked inline formset. Variables: inline: {title, formset, fields} #}
+<div class="card mb-3">
+  <div class="card-header">
+    <h3 class="card-title">{{ inline.title }}</h3>
+  </div>
+  <div class="card-body">
+    {{ inline.management_form }}
+    {% for form in inline.formset %}
+      <div class="border rounded p-3 mb-3{% if form.errors %} border-danger{% endif %}">
+        <div class="d-flex justify-content-between mb-2">
+          <h4 class="mb-0">{{ inline.title }} #{{ loop.index }}</h4>
+          {% if inline.can_delete %}
+            <label class="form-check">
+              <input type="checkbox" class="form-check-input" name="{{ form.DELETE.html_name }}">
+              <span class="form-check-label text-danger">{{ trans('Delete') }}</span>
+            </label>
+          {% endif %}
+        </div>
+        {% for field in form.visible_fields %}
+          <div class="mb-3">
+            <label class="form-label{% if field.required %} required{% endif %}" for="id_{{ field.name }}">{{ field.label }}</label>
+            {{ field.html }}
+            {% if field.errors %}
+              <div class="invalid-feedback d-block">{{ field.errors | join(', ') }}</div>
+            {% endif %}
+            {% if field.help_text %}
+              <small class="form-hint">{{ field.help_text }}</small>
+            {% endif %}
+          </div>
+        {% endfor %}
+        {% for field in form.hidden_fields %}
+          {{ field.html }}
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+</div>

@@ -1,17 +1,17 @@
 ---
 title: ArrayWidget
 order: 1
-description: Learn how to use Django Unfold's ArrayWidget to efficiently manage and display ArrayField data in your Django admin interface with support for both text inputs and dropdown lists.
+description: Learn how to use Django Tabler's ArrayWidget to efficiently manage and display ArrayField data in your Django admin interface with support for both text inputs and dropdown lists.
 ---
 
-# Unfold widget ArrayWidget
+# Tabler widget ArrayWidget
 
 ```python
 # settings.py
 
 INSTALLED_APPS = [
-    "unfold",
-    "unfold.contrib.forms",
+    "tabler",
+    "tabler.contrib.forms",
 ]
 ```
 
@@ -29,8 +29,8 @@ from django.contrib.postgres.fields import ArrayField
 from django.db.models import TextChoices
 from django.utils.translation import gettext_lazy as _
 
-from unfold.admin import ModelAdmin
-from unfold.contrib.forms.widgets import ArrayWidget
+from tabler.admin import ModelAdmin
+from tabler.contrib.forms.widgets import ArrayWidget
 
 
 class SomeChoices(TextChoices):

@@ -1,6 +1,6 @@
 ---
 title: Action with form example
-description: Create custom form actions in Django Unfold's admin interface with form handling, widget customization, and date/time input fields for enhanced user interaction and data collection.
+description: Create custom form actions in Django Tabler's admin interface with form handling, widget customization, and date/time input fields for enhanced user interaction and data collection.
 order: 7
 ---
 
@@ -19,16 +19,16 @@ from django.shortcuts import render
 from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy as _
 
-from unfold.admin import ModelAdmin
-from unfold.decorators import action
-from unfold.widgets import UnfoldAdminTextInputWidget, UnfoldAdminSplitDateTimeWidget
+from tabler.admin import ModelAdmin
+from tabler.decorators import action
+from tabler.widgets import TablerAdminTextInputWidget, TablerAdminSplitDateTimeWidget
 
 
 class SomeForm(forms.Form):
-    # It is important to set up a widget from Unfold.
-    date_start = forms.SplitDateTimeField(label=_("Start"), widget=UnfoldAdminSplitDateTimeWidget)
-    date_end = forms.SplitDateTimeField(label=_("End"), widget=UnfoldAdminSplitDateTimeWidget)
-    note = forms.CharField(label=_("Note"), widget=UnfoldAdminTextInputWidget)
+    # It is important to set up a widget from Tabler.
+    date_start = forms.SplitDateTimeField(label=_("Start"), widget=TablerAdminSplitDateTimeWidget)
+    date_end = forms.SplitDateTimeField(label=_("End"), widget=TablerAdminSplitDateTimeWidget)
+    note = forms.CharField(label=_("Note"), widget=TablerAdminTextInputWidget)
 
     # Loads date widget required JS files
     class Media:
@@ -81,7 +81,7 @@ This is the template for the form. Please note that the breadcrumbs are empty in
 ```html
 {% extends "admin/base_site.html" %}
 
-{% load i18n unfold %}
+{% load i18n tabler %}
 
 {% block extrahead %}
     {{ block.super }}
@@ -95,12 +95,12 @@ This is the template for the form. Please note that the breadcrumbs are empty in
             {% csrf_token %}
 
             {% for field in form %}
-                {% include "unfold/helpers/field.html" with field=field %}
+                {% include "tabler/helpers/field.html" with field=field %}
             {% endfor %}
         </div>
 
         <div class="flex justify-end">
-            {% component "unfold/components/button.html" with submit=1 %}
+            {% component "tabler/components/button.html" with submit=1 %}
                 {% trans "Submit form" %}
             {% endcomponent %}
         </div>

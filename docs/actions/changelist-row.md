@@ -1,6 +1,6 @@
 ---
 title: Changelist row actions
-description: Learn how to implement row-level actions in Django Unfold's admin interface, including dropdown menus, permission handling, and custom action callbacks for efficient object-specific operations.
+description: Learn how to implement row-level actions in Django Tabler's admin interface, including dropdown menus, permission handling, and custom action callbacks for efficient object-specific operations.
 order: 2
 ---
 
@@ -19,8 +19,8 @@ from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy as _
 from django.http import HttpRequest
-from unfold.admin import ModelAdmin
-from unfold.decorators import action
+from tabler.admin import ModelAdmin
+from tabler.decorators import action
 
 
 @register(User)

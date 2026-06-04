@@ -1,0 +1,21 @@
+{#
+  Textarea component. Variables:
+  - name, value, label, placeholder, help_text, error, required, disabled, rows
+#}
+<div class="mb-3">
+  {% if label %}
+    <label class="form-label{% if required %} required{% endif %}" for="id_{{ name }}">{{ label }}</label>
+  {% endif %}
+  <textarea class="form-control{% if error %} is-invalid{% endif %}" 
+            name="{{ name }}" 
+            id="id_{{ name }}"
+            rows="{{ rows | default(4) }}"
+            {% if placeholder %}placeholder="{{ placeholder }}"{% endif %}
+            {% if required %}required{% endif %}
+            {% if disabled %}disabled{% endif %}>{{ value | default('') }}</textarea>
+  {% if error %}
+    <div class="invalid-feedback">{{ error }}</div>
+  {% elif help_text %}
+    <small class="form-hint">{{ help_text }}</small>
+  {% endif %}
+</div>

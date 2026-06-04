@@ -1,0 +1,33 @@
+{% extends "app/base.html" %}
+
+{% block page %}
+  {% include "widgets/sidebar/ui/sidebar.html" %}
+  <div class="page-wrapper">
+    {% include "widgets/header/ui/header.html" %}
+    <div class="page-header d-print-none">
+      <div class="container-xl">
+        <div class="row g-2 align-items-center">
+          <div class="col">
+            {% include "widgets/header/ui/breadcrumbs.html" %}
+            <h2 class="page-title">{% block page_title %}{% endblock %}</h2>
+          </div>
+          <div class="col-auto ms-auto d-print-none">
+            {% block page_actions %}{% endblock %}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="page-body">
+      <div class="container-xl">
+        {% block messages %}
+          {% if messages %}
+            {% for message in messages %}
+              {% include "shared/ui/alerts/alert.html" %}
+            {% endfor %}
+          {% endif %}
+        {% endblock %}
+        {% block content %}{% endblock %}
+      </div>
+    </div>
+  </div>
+{% endblock %}

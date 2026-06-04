@@ -4,8 +4,8 @@ from django.contrib.auth.models import Permission
 from django.test import RequestFactory
 from django.utils.timezone import now
 
-from unfold.admin import ModelAdmin
-from unfold.sites import UnfoldAdminSite
+from tabler.admin import ModelAdmin
+from tabler.sites import TablerAdminSite
 
 User = get_user_model()
 
@@ -51,7 +51,7 @@ def admin_request(admin_user):
 
 @pytest.fixture
 def user_model_admin():
-    return ModelAdmin(model=User, admin_site=UnfoldAdminSite())
+    return ModelAdmin(model=User, admin_site=TablerAdminSite())
 
 
 @pytest.fixture

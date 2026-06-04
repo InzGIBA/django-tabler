@@ -1,0 +1,21 @@
+{#
+  Filter panel (offcanvas or inline). Variables:
+  - filters: list of filter objects
+  - action_url: form action URL
+#}
+<div class="card">
+  <div class="card-header">
+    <h3 class="card-title">{{ trans('Filters') }}</h3>
+  </div>
+  <div class="card-body">
+    <form method="get" action="{{ action_url }}">
+      {% for filter in filters %}
+        <div class="mb-3">
+          <label class="form-label">{{ filter.title }}</label>
+          {{ filter.html }}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn btn-primary w-100">{{ trans('Apply') }}</button>
+    </form>
+  </div>
+</div>

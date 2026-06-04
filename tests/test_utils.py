@@ -4,7 +4,7 @@ from django.utils.translation import override
 from djmoney.models.fields import MoneyField
 from djmoney.money import Money
 
-from unfold.utils import display_for_field, prettify_json, prettify_traceback
+from tabler.utils import display_for_field, prettify_json, prettify_traceback
 
 
 def test_display_for_field_money():

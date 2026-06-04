@@ -1,12 +1,12 @@
 ---
 title: Sortable inlines
 order: 3
-description: Implement sortable inlines in Django Unfold to enable drag-and-drop reordering of inline items, with customizable ordering fields and UI options for both TabularInline and StackedInline components.
+description: Implement sortable inlines in Django Tabler to enable drag-and-drop reordering of inline items, with customizable ordering fields and UI options for both TabularInline and StackedInline components.
 ---
 
 # Sortable inlines
 
-Django Unfold provides a powerful sorting capability for inlines through the `ordering_field` attribute in the inline class. When specified, this field determines the sorting order of inlines within the admin panel. For enhanced UI customization, you can optionally hide the ordering field from the interface by setting `hide_ordering_field` to `True`.
+Django Tabler provides a powerful sorting capability for inlines through the `ordering_field` attribute in the inline class. When specified, this field determines the sorting order of inlines within the admin panel. For enhanced UI customization, you can optionally hide the ordering field from the interface by setting `hide_ordering_field` to `True`.
 
 [![Sortable inlines](/static/docs/inlines/sortable-inlines.webp)](/static/docs/inlines/sortable-inlines.webp)
 
@@ -21,7 +21,7 @@ Important considerations when implementing sortable inlines:
 ```python
 # admin.py
 
-from unfold.admin import TabularInline
+from tabler.admin import TabularInline
 from .models import User
 
 
@@ -33,7 +33,7 @@ class MyInline(TabularInline):
     list_display = ["email", "weight"]  # Weight is mandatory field
 ```
 
-To enable sorting functionality, create a model field of type `PositiveIntegerField` with `db_index=True`. This field will be used by the Unfold admin to maintain the sorting order of your records.
+To enable sorting functionality, create a model field of type `PositiveIntegerField` with `db_index=True`. This field will be used by the Tabler admin to maintain the sorting order of your records.
 
 ```python
 # models.py

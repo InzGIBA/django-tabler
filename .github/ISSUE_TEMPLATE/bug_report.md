@@ -9,7 +9,7 @@ about: "If you are sure you found a new issue, create bug report"
 
 For example: Yes or No
 
-**What version of Unfold are you using?**
+**What version of Tabler are you using?**
 
 For example: 0.30.0 or main
 
@@ -31,11 +31,11 @@ For example: Yes or No
 
 **Did you checked documentation?**
 
-For example: Yes or No. Docs are here: https://unfoldadmin.com/docs/
+For example: Yes or No. Docs are here: https://tableradmin.com/docs/
 
 **Are you able to replicate the bug in the demo site?**
 
-For example: Link pointing to the demo site: https://demo.unfoldadmin.com
+For example: Link pointing to the demo site: https://demo.tableradmin.com
 
 **Repository with reproduced bug**
 

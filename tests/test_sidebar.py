@@ -1,11 +1,11 @@
 from django.contrib.auth.models import AnonymousUser
 from django.test.client import RequestFactory
 
-from unfold.sites import UnfoldAdminSite
+from tabler.sites import TablerAdminSite
 
 
 def test_sidebar_defaults():
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     request.user = AnonymousUser()
     context = admin_site.each_context(request)

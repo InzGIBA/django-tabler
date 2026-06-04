@@ -1,12 +1,12 @@
 ---
 title: Display
-description: Enhance Django admin display fields with Unfold's @display decorator, featuring label-based styling, header formatting, and advanced customization options for improved data presentation and visual organization.
+description: Enhance Django admin display fields with Tabler's @display decorator, featuring label-based styling, header formatting, and advanced customization options for improved data presentation and visual organization.
 order: 1
 ---
 
-# Unfold @display decorator
+# Tabler @display decorator
 
-Unfold provides its own enhanced version of the display decorator through `unfold.decorators.display`. While maintaining complete compatibility with Django's native `django.contrib.admin.decorators.display`, this decorator introduces additional customization options that extend the default functionality in powerful ways.
+Tabler provides its own enhanced version of the display decorator through `tabler.decorators.display`. While maintaining complete compatibility with Django's native `django.contrib.admin.decorators.display`, this decorator introduces additional customization options that extend the default functionality in powerful ways.
 
 The decorator supports label-based display through two main approaches: `@display(label=True)` or `@display(label={"value1": "success"})`. This feature is particularly useful for displaying status indicators and other categorical information. When using `label=True`, the decorator will render the value with a default color scheme. Alternatively, you can pass a dictionary to customize the colors for different values. The supported color schemes include:
 - success (green) - for positive or completed states
@@ -22,8 +22,8 @@ For more complex display needs, `@display(header=True)` enables showing two dist
 from django.db.models import TextChoices
 from django.utils.translation import gettext_lazy as _
 
-from unfold.admin import ModelAdmin
-from unfold.decorators import display
+from tabler.admin import ModelAdmin
+from tabler.decorators import display
 
 
 class UserStatus(TextChoices):
@@ -87,7 +87,7 @@ class UserAdmin(ModelAdmin):
 
 ## Dropdown support
 
-In the changelist view, you can enhance any field by applying `dropdown=True` to create an interactive dropdown menu. When enabled, the field will be displayed as a clickable link that reveals a dropdown menu when clicked. Unfold provides two flexible approaches for rendering dropdown content:
+In the changelist view, you can enhance any field by applying `dropdown=True` to create an interactive dropdown menu. When enabled, the field will be displayed as a clickable link that reveals a dropdown menu when clicked. Tabler provides two flexible approaches for rendering dropdown content:
 
 - You can provide a list of `items` to generate a traditional dropdown menu. This approach is particularly useful when you need to display a collection of related objects or actions in an organized list format.
 - Alternatively, you can use the `content` attribute to render custom HTML content within the dropdown. This gives you complete control over the dropdown's layout and styling, making it ideal for more complex UI requirements.

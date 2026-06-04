@@ -2,7 +2,7 @@ from http import HTTPStatus
 
 from django.test.utils import override_settings
 
-from unfold.settings import CONFIG_DEFAULTS
+from tabler.settings import CONFIG_DEFAULTS
 
 
 def dashboard_callback(request, context):
@@ -11,7 +11,7 @@ def dashboard_callback(request, context):
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "DASHBOARD_CALLBACK": "tests.test_pages.dashboard_callback",

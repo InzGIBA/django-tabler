@@ -1,10 +1,10 @@
 ---
 title: Inline options
 order: 1
-description: Customize Django Unfold inline options including title customization, title row visibility, and other configuration settings for enhanced admin interface functionality.
+description: Customize Django Tabler inline options including title customization, title row visibility, and other configuration settings for enhanced admin interface functionality.
 ---
 
-# Available options for Unfold inlines
+# Available options for Tabler inlines
 
 ## Display count for inlines
 
@@ -15,7 +15,7 @@ If you want to customize the count, you can implement `get_count` method on the 
 ```python
 from django.utils.functional import cached_property
 
-from unfold.admin import StackedInline
+from tabler.admin import StackedInline
 
 
 class SomeInline(StackedInline):
@@ -33,11 +33,11 @@ class SomeInline(StackedInline):
 
 ## Custom inline title
 
-By default, each inline row's title is derived from the model's `__str__` implementation. However, Unfold provides the ability to customize this title specifically for inlines by implementing a `get_inline_title` method on the model. This method can return a custom title that will only be used in inline contexts, allowing for more descriptive and context-specific labels.
+By default, each inline row's title is derived from the model's `__str__` implementation. However, Tabler provides the ability to customize this title specifically for inlines by implementing a `get_inline_title` method on the model. This method can return a custom title that will only be used in inline contexts, allowing for more descriptive and context-specific labels.
 
 ```python
 from django.contrib.auth.models import User
-from unfold.admin import TabularInline
+from tabler.admin import TabularInline
 
 
 class User(models.Model):
@@ -59,7 +59,7 @@ You can hide the title row for both `StackedInline` and `TabularInline` by setti
 # admin.py
 
 from django.contrib.auth.models import User
-from unfold.admin import TabularInline
+from tabler.admin import TabularInline
 
 
 class MyInline(TabularInline):
@@ -69,7 +69,7 @@ class MyInline(TabularInline):
 
 ## Collapsible StackedInline
 
-Unfold enhances the `StackedInline` functionality by introducing a collapsible mode. When enabled, this feature allows you to display multiple records in a space-efficient manner by defaulting to a collapsed state. This is particularly useful when dealing with forms that contain numerous inline entries, as it helps maintain a clean and organized interface.
+Tabler enhances the `StackedInline` functionality by introducing a collapsible mode. When enabled, this feature allows you to display multiple records in a space-efficient manner by defaulting to a collapsed state. This is particularly useful when dealing with forms that contain numerous inline entries, as it helps maintain a clean and organized interface.
 
 Key features of collapsible StackedInlines:
 - Records are collapsed by default, saving vertical space
@@ -82,7 +82,7 @@ To implement this feature, simply set the `collapsible` attribute to `True` in y
 
 ```python
 from django.contrib.auth.models import User
-from unfold.admin import StackedInline
+from tabler.admin import StackedInline
 
 
 class User(models.Model):

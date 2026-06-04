@@ -1,12 +1,12 @@
 ---
 title: Conditional fields
 order: 3
-description: Learn how to implement dynamic forms with conditional fields in Django Unfold admin interface. Control field visibility based on other field values using Alpine.js expressions for a more intuitive user experience.
+description: Learn how to implement dynamic forms with conditional fields in Django Tabler admin interface. Control field visibility based on other field values using Alpine.js expressions for a more intuitive user experience.
 ---
 
 # Conditional fields
 
-Django Unfold offers a powerful feature for creating dynamic forms through conditional fields. This functionality allows you to control the visibility of specific form fields based on the values of other fields in your form. By implementing conditional logic, you can create more intuitive and streamlined user interfaces that only display relevant fields when they're needed.
+Django Tabler offers a powerful feature for creating dynamic forms through conditional fields. This functionality allows you to control the visibility of specific form fields based on the values of other fields in your form. By implementing conditional logic, you can create more intuitive and streamlined user interfaces that only display relevant fields when they're needed.
 
 With conditional fields, you can:
 
@@ -43,9 +43,9 @@ The `conditional_fields` dictionary uses a straightforward key-value structure:
 - Each **key** corresponds to a field name from your model that you want to conditionally display
 - Each **value** contains JavaScript/Alpine.js expression that evaluates to either true or false, determining whether the field should be visible
 
-When a user interacts with your form, Django Unfold evaluates these expressions in real-time, showing or hiding fields accordingly. This creates a responsive, interactive experience without requiring page reloads.
+When a user interacts with your form, Django Tabler evaluates these expressions in real-time, showing or hiding fields accordingly. This creates a responsive, interactive experience without requiring page reloads.
 
-For fields that use multiple widgets (like SplitDateTimeField), Django Unfold automatically handles the complexity by assigning numeric suffixes to each widget component. For example, a date-time field named `date_start` would have its widgets accessible as `date_start_0` and `date_start_1` in your conditional expressions.
+For fields that use multiple widgets (like SplitDateTimeField), Django Tabler automatically handles the complexity by assigning numeric suffixes to each widget component. For example, a date-time field named `date_start` would have its widgets accessible as `date_start_0` and `date_start_1` in your conditional expressions.
 
 This approach is particularly useful for complex forms where certain information is only relevant based on specific user choices, helping to reduce visual clutter and guide users through your interface more effectively.
 
@@ -53,7 +53,7 @@ This approach is particularly useful for complex forms where certain information
 # admin.py
 
 from django.contrib import admin
-from unfold.admin import ModelAdmin
+from tabler.admin import ModelAdmin
 
 from .models import User
 

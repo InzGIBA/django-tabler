@@ -56,9 +56,9 @@ When using a dialog action, a custom confirmation form is displayed before the a
 To customize this dialog form, always inherit from `BaseDialogForm` rather than `forms.Form`. The `BaseDialogForm` provides essential features and hooks required for dialog actions to function correctly.
 
 ```python
-from unfold.admin import ModelAdmin
-from unfold.decorators import action
-from unfold.forms import BaseDialogForm
+from tabler.admin import ModelAdmin
+from tabler.decorators import action
+from tabler.forms import BaseDialogForm
 
 
 # IMPORTANT: inherit from BaseDialogForm
@@ -118,7 +118,7 @@ Custom HTML templates can be rendered before or after the dialog form by specify
 For detail actions, the context methods `get_before_template_context` and `get_after_template_context` receive an `object_id` parameter, which you can use to access additional data related to the current object.
 
 ```python
-from unfold.forms import BaseDialogForm
+from tabler.forms import BaseDialogForm
 
 
 class SomeForm(BaseDialogForm):

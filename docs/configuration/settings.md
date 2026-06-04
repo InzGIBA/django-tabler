@@ -1,12 +1,12 @@
 ---
 title: Settings options
 order: 1
-description: Configure Django Unfold admin interface with settings.py options. Customize site title, header, logo, icons, environment, and UI elements. Learn all available configuration options for tailoring your admin experience.
+description: Configure Django Tabler admin interface with settings.py options. Customize site title, header, logo, icons, environment, and UI elements. Learn all available configuration options for tailoring your admin experience.
 ---
 
 # Settings options
 
-The `UNFOLD` dictionary provides a comprehensive set of configuration options for customizing the Django admin interface. While the admin interface works perfectly well with default settings and requires no additional configuration, you have the flexibility to customize various aspects of its behavior and appearance. Below you'll find a complete list of all available configuration options that can be defined in your settings file.
+The `TABLER` dictionary provides a comprehensive set of configuration options for customizing the Django admin interface. While the admin interface works perfectly well with default settings and requires no additional configuration, you have the flexibility to customize various aspects of its behavior and appearance. Below you'll find a complete list of all available configuration options that can be defined in your settings file.
 
 ```python
 # settings.py
@@ -15,7 +15,7 @@ from django.templatetags.static import static
 from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy as _
 
-UNFOLD = {
+TABLER = {
     "SITE_TITLE": "Custom suffix in <title> tag",
     "SITE_HEADER": "Appears in sidebar at the top",
     "SITE_SUBHEADER": "Appears under SITE_HEADER",
@@ -58,7 +58,7 @@ UNFOLD = {
     "LOGIN": {
         "image": lambda request: static("sample/login-bg.jpg"),
         "redirect_after": lambda request: reverse_lazy("admin:APP_MODEL_changelist"),
-        # Inherits from `unfold.forms.AuthenticationForm`
+        # Inherits from `tabler.forms.AuthenticationForm`
         "form": "app.forms.CustomLoginForm",
     },
     "STYLES": [

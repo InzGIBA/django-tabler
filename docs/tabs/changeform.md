@@ -1,12 +1,12 @@
 ---
 title: Changeform tabs
 order: 2
-description: Learn how to configure and customize tab navigation in Django Unfold admin changeform views, including model-specific tabs and permission-based access control.
+description: Learn how to configure and customize tab navigation in Django Tabler admin changeform views, including model-specific tabs and permission-based access control.
 ---
 
 # Changeform tabs
 
-Django Unfold provides the ability to enhance your changeform views with custom tab navigation. This powerful feature allows you to create an organized and intuitive interface by adding multiple tabs that can link to various registered admin models or custom views. The tab navigation system is highly configurable and can be customized to match your specific administrative needs. All configuration settings are managed through the `UNFOLD` dictionary under `TABS` key in your project's `settings.py` file, making it easy to maintain and update your tab structure as your application evolves.
+Django Tabler provides the ability to enhance your changeform views with custom tab navigation. This powerful feature allows you to create an organized and intuitive interface by adding multiple tabs that can link to various registered admin models or custom views. The tab navigation system is highly configurable and can be customized to match your specific administrative needs. All configuration settings are managed through the `TABLER` dictionary under `TABS` key in your project's `settings.py` file, making it easy to maintain and update your tab structure as your application evolves.
 
 [![Changeform Tabs](/static/docs/tabs/changeform-tabs.webp)](/static/docs/tabs/changeform-tabs.webp)
 
@@ -18,7 +18,7 @@ The changeform tab navigation uses the same configuration structure as changelis
 from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy as _
 
-UNFOLD = {
+TABLER = {
     "TABS": [
         {
             # Which changeform models are going to display tab navigation

@@ -1,0 +1,9 @@
+{#
+  Grid layout helper. Variables:
+  - cols: number of columns (default: 12)
+  - gap: gap size class (default: g-3)
+  - content: inner HTML
+#}
+<div class="row {{ gap | default('g-3') }}">
+  {% block grid_content %}{% endblock %}
+</div>

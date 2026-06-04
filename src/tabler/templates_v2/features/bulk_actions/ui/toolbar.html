@@ -1,0 +1,15 @@
+{% if actions %}
+<div class="d-flex align-items-center gap-2">
+  <select name="action" class="form-select form-select-sm" style="width: auto;">
+    <option value="">{{ trans('Actions') }} ...</option>
+    {% for action in actions %}
+      <option value="{{ action.name }}">{{ action.label }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" name="index" value="0" class="btn btn-sm btn-outline-secondary"
+          onclick="return confirm('{{ trans('Are you sure?') }}')">
+    {{ trans('Go') }}
+  </button>
+  <span class="text-secondary ms-2" id="selection-counter"></span>
+</div>
+{% endif %}

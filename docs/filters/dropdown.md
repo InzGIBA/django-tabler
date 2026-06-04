@@ -1,12 +1,12 @@
 ---
 title: Dropdown filter
 order: 3
-description: Enhance your Django admin interface with Unfold's dropdown filters, featuring choices-based and relationship-based filtering options. Learn how to implement and customize dropdown filters for improved data filtering and management.
+description: Enhance your Django admin interface with Tabler's dropdown filters, featuring choices-based and relationship-based filtering options. Learn how to implement and customize dropdown filters for improved data filtering and management.
 ---
 
 # Dropdown filters
 
-Dropdown filters enhance your Django admin interface by providing select fields with customizable lists of options. Unfold offers two primary types of dropdown filters: `ChoicesDropdownFilter` and `RelatedDropdownFilter`, each serving different use cases.
+Dropdown filters enhance your Django admin interface by providing select fields with customizable lists of options. Tabler offers two primary types of dropdown filters: `ChoicesDropdownFilter` and `RelatedDropdownFilter`, each serving different use cases.
 
 The key distinction between these filters lies in how they source their options. The `ChoicesDropdownFilter` generates its list of options by utilizing the `choices` attribute defined on a model field. This makes it particularly well-suited for use with `CharField` fields that have predefined choices. In contrast, the `RelatedDropdownFilter` is designed to work with one-to-many or many-to-many foreign key relationships, automatically populating the dropdown with related model instances. This flexibility allows you to create intuitive filtering interfaces based on your data model structure.
 
@@ -17,8 +17,8 @@ The key distinction between these filters lies in how they source their options.
 
 from django.contrib import admin
 from django.contrib.auth.models import User
-from unfold.admin import ModelAdmin
-from unfold.contrib.filters.admin import (
+from tabler.admin import ModelAdmin
+from tabler.contrib.filters.admin import (
     ChoicesDropdownFilter,
     MultipleChoicesDropdownFilter,
     RelatedDropdownFilter,
@@ -58,6 +58,6 @@ class MyAdmin(ModelAdmin):
     ]
 ```
 
-**Note:** At the moment Unfold does not implement a dropdown with an autocomplete functionality, so it is important not to use dropdowns displaying large datasets.
+**Note:** At the moment Tabler does not implement a dropdown with an autocomplete functionality, so it is important not to use dropdowns displaying large datasets.
 
 **Note:** All dropdowns are using Select2 for better UX by default. Native implementation with simple select dropdown is not available.

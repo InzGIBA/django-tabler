@@ -1,0 +1,36 @@
+{#
+  Admin sidebar navigation. Variables:
+  - navigation: list of nav groups [{title, items: [{title, url, icon, active, badge}]}]
+  - site_title: admin site title
+  - site_logo: logo URL (optional)
+#}
+<aside class="navbar navbar-vertical navbar-expand-lg" data-bs-theme="dark">
+  <div class="container-fluid">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar-menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <h1 class="navbar-brand navbar-brand-autodark">
+      <a href="{{ url('admin:index') }}">
+        {% if site_logo %}
+          <img src="{{ site_logo }}" alt="{{ site_title }}" class="navbar-brand-image">
+        {% else %}
+          {{ site_title | default('Admin') }}
+        {% endif %}
+      </a>
+    </h1>
+    <div class="collapse navbar-collapse" id="sidebar-menu">
+      <ul class="navbar-nav pt-lg-3">
+        {% for group in navigation %}
+          {% if group.title %}
+            <li class="nav-item nav-item-header pt-3">
+              <span class="nav-link"><small class="text-uppercase text-muted">{{ group.title }}</small></span>
+            </li>
+          {% endif %}
+          {% for item in group.items %}
+            {% include "widgets/sidebar/ui/nav_item.html" %}
+          {% endfor %}
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</aside>

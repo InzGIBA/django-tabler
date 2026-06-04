@@ -1,0 +1,11 @@
+{% extends "app/base.html" %}
+
+{% block body_class %}d-flex flex-column{% endblock %}
+
+{% block page %}
+  <div class="page page-center">
+    <div class="container container-tight py-4">
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{#
+  Select component. Variables:
+  - name: field name
+  - options: list of {value, label, selected} dicts
+  - label: label text
+  - error: error message
+  - required: boolean
+  - disabled: boolean
+  - multiple: boolean
+#}
+<div class="mb-3">
+  {% if label %}
+    <label class="form-label{% if required %} required{% endif %}" for="id_{{ name }}">{{ label }}</label>
+  {% endif %}
+  <select class="form-select{% if error %} is-invalid{% endif %}" 
+          name="{{ name }}" 
+          id="id_{{ name }}"
+          {% if required %}required{% endif %}
+          {% if disabled %}disabled{% endif %}
+          {% if multiple %}multiple{% endif %}>
+    {% for option in options %}
+      <option value="{{ option.value }}"{% if option.selected %} selected{% endif %}>{{ option.label }}</option>
+    {% endfor %}
+  </select>
+  {% if error %}
+    <div class="invalid-feedback">{{ error }}</div>
+  {% endif %}
+</div>

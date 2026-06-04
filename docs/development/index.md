@@ -7,7 +7,7 @@ order: 12
 
 ## Starting the testing server
 
-The Unfold repository contains a testing server that you can use to test any changes you make to the code. To start the server, navigate to `tests/server` and run `uv run -- python manage.py runserver`. This will start the server at `http://localhost:8000`.
+The Tabler repository contains a testing server that you can use to test any changes you make to the code. To start the server, navigate to `tests/server` and run `uv run -- python manage.py runserver`. This will start the server at `http://localhost:8000`.
 
 Before running the server, you don't need to install anything, as `uv` will automatically take care of the dependencies.
 
@@ -23,15 +23,15 @@ uv run -- pytest .
 
 ## Developing with a changed Poetry path
 
-If you want to develop a new feature or fix an issue directly in your project that uses Poetry for dependency management, you can link the `django-unfold` dependency in your `pyproject.toml` to the local repository. The prerequisites are to have `django-unfold` installed and to be using Poetry for dependency management at the same time.
+If you want to develop a new feature or fix an issue directly in your project that uses Poetry for dependency management, you can link the `django-tabler` dependency in your `pyproject.toml` to the local repository. The prerequisites are to have `django-tabler` installed and to be using Poetry for dependency management at the same time.
 
 ### Poetry configuration
 
-To add a new feature or fix an issue, the easiest approach is to use django-unfold with Poetry. The process looks like this:
+To add a new feature or fix an issue, the easiest approach is to use django-tabler with Poetry. The process looks like this:
 
-- Install django-unfold via `poetry add django-unfold`
+- Install django-tabler via `poetry add django-tabler`
 - Clone the repository to your local computer
-- Edit _pyproject.toml_ and update the django-unfold line to: `django-unfold = { path = "../django-unfold", develop = true}`
+- Edit _pyproject.toml_ and update the django-tabler line to: `django-tabler = { path = "../django-tabler", develop = true}`
 - Lock and update via `poetry lock && poetry update`
 
 ## Compiling Tailwind

@@ -1,0 +1,48 @@
+{#
+  Data table wrapper. Variables:
+  - headers: list of {label, sortable, sort_url, sorted, sort_direction}
+  - rows: passed to child template
+  - empty_message: message when no rows
+#}
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-vcenter table-nowrap card-table">
+      <thead>
+        <tr>
+          {% if show_checkbox %}
+            <th class="w-1">
+              <input class="form-check-input m-0 align-middle" type="checkbox" aria-label="Select all">
+            </th>
+          {% endif %}
+          {% for header in headers %}
+            <th>
+              {% if header.sortable %}
+                <a href="{{ header.sort_url }}" class="table-sort{% if header.sorted %} {{ header.sort_direction }}{% endif %}">
+                  {{ header.label }}
+                </a>
+              {% else %}
+                {{ header.label }}
+              {% endif %}
+            </th>
+          {% endfor %}
+          <th class="w-1"></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% block table_body %}
+          {% if rows %}
+            {% for row in rows %}
+              {% include "widgets/data_table/ui/table_row.html" %}
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="{{ (headers | length) + 2 }}" class="text-center text-secondary">
+                {{ empty_message | default(trans('No items found.')) }}
+              </td>
+            </tr>
+          {% endif %}
+        {% endblock %}
+      </tbody>
+    </table>
+  </div>
+</div>

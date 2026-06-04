@@ -35,8 +35,8 @@ from example.models import (
     User,
 )
 from example.views import CrispyFormView
-from unfold.admin import ModelAdmin, StackedInline, TabularInline
-from unfold.contrib.filters.admin import (
+from tabler.admin import ModelAdmin, StackedInline, TabularInline
+from tabler.contrib.filters.admin import (
     AllValuesCheckboxFilter,
     AutocompleteSelectFilter,
     AutocompleteSelectMultipleFilter,
@@ -61,27 +61,27 @@ from unfold.contrib.filters.admin import (
     SliderNumericFilter,
     TextFilter,
 )
-from unfold.contrib.import_export.forms import (
+from tabler.contrib.import_export.forms import (
     ExportForm,
     ImportForm,
     SelectableFieldsExportForm,
 )
-from unfold.contrib.inlines.admin import NonrelatedTabularInline
-from unfold.datasets import BaseDataset
-from unfold.decorators import action, display
-from unfold.forms import (
+from tabler.contrib.inlines.admin import NonrelatedTabularInline
+from tabler.datasets import BaseDataset
+from tabler.decorators import action, display
+from tabler.forms import (
     AdminPasswordChangeForm,
     BaseDialogForm,
     UserChangeForm,
     UserCreationForm,
 )
-from unfold.paginator import InfinitePaginator
-from unfold.sections import TableSection, TemplateSection
-from unfold.widgets import (
-    UnfoldAdminCheckboxSelectMultipleWidget,
-    UnfoldAdminLocationWidget,
-    UnfoldAdminSelect2Widget,
-    UnfoldAdminTextInputWidget,
+from tabler.paginator import InfinitePaginator
+from tabler.sections import TableSection, TemplateSection
+from tabler.widgets import (
+    TablerAdminCheckboxSelectMultipleWidget,
+    TablerAdminLocationWidget,
+    TablerAdminSelect2Widget,
+    TablerAdminTextInputWidget,
 )
 
 admin.site.unregister(Group)
@@ -131,17 +131,17 @@ class ExtendedUserChangeForm(UserChangeForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         if "status" in self.fields:
-            self.fields["status"].widget = UnfoldAdminSelect2Widget(
+            self.fields["status"].widget = TablerAdminSelect2Widget(
                 choices=StatusChoices
             )
 
         if "projects" in self.fields:
-            self.fields["projects"].widget = UnfoldAdminCheckboxSelectMultipleWidget(
+            self.fields["projects"].widget = TablerAdminCheckboxSelectMultipleWidget(
                 choices=Project.objects.all().values_list("id", "name")
             )
 
         if "location" in self.fields:
-            self.fields["location"].widget = UnfoldAdminLocationWidget()
+            self.fields["location"].widget = TablerAdminLocationWidget()
 
 
 class ProjectNonrelatedInline(NonrelatedTabularInline):
@@ -486,7 +486,7 @@ class FilterUserAdmin(UserAdmin):
 
 class DialogActionForm(BaseDialogForm):
     confirm = forms.CharField(
-        label="Type 'CONFIRM' to proceed", widget=UnfoldAdminTextInputWidget
+        label="Type 'CONFIRM' to proceed", widget=TablerAdminTextInputWidget
     )
 
     def clean_confirm(self):

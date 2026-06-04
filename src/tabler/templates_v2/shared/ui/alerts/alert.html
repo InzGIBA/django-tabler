@@ -1,0 +1,25 @@
+{#
+  Alert component. Variables:
+  - message: object with .tags and .message (Django messages), or:
+  - variant: success|danger|warning|info (default: info)
+  - text: alert text
+  - dismissible: boolean (default: true)
+  - icon: icon name (optional)
+#}
+{% set alert_variant = message.tags if message else variant | default('info') %}
+{% set alert_text = message.message if message else text %}
+<div class="alert alert-{{ alert_variant }}{% if dismissible | default(true) %} alert-dismissible{% endif %}" role="alert">
+  <div class="d-flex">
+    {% if icon %}
+    <div>
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon alert-icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <use href="{{ static('tabler/icons/tabler-sprite.svg') }}#{{ icon }}"/>
+      </svg>
+    </div>
+    {% endif %}
+    <div>{{ alert_text }}</div>
+  </div>
+  {% if dismissible | default(true) %}
+    <a class="btn-close" data-bs-dismiss="alert" aria-label="close"></a>
+  {% endif %}
+</div>

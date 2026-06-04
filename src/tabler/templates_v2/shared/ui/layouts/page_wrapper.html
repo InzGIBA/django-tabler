@@ -1,0 +1,18 @@
+{#
+  Page wrapper with header and body. Variables:
+  - title: page title
+  - subtitle: page subtitle (optional)
+#}
+<div class="page-header d-print-none">
+  <div class="container-xl">
+    <div class="row g-2 align-items-center">
+      <div class="col">
+        {% if subtitle %}<div class="page-pretitle">{{ subtitle }}</div>{% endif %}
+        <h2 class="page-title">{{ title }}</h2>
+      </div>
+      <div class="col-auto ms-auto d-print-none">
+        {% block actions %}{% endblock %}
+      </div>
+    </div>
+  </div>
+</div>

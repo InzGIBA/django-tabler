@@ -1,0 +1,7 @@
+{#
+  Badge component. Variables:
+  - text: badge text
+  - variant: primary|secondary|success|danger|warning|info (default: secondary)
+  - pill: boolean (rounded badge)
+#}
+<span class="badge bg-{{ variant | default('secondary') }}{% if pill %} badge-pill{% endif %}">{{ text }}</span>

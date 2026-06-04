@@ -1,0 +1,21 @@
+{#
+  Table row. Variables:
+  - row: {cells: list of cell values, url: link to detail, selected: boolean}
+  - show_checkbox: boolean
+#}
+<tr>
+  {% if show_checkbox %}
+    <td>
+      <input class="form-check-input m-0 align-middle" type="checkbox" name="_selected_action" 
+             value="{{ row.pk }}"{% if row.selected %} checked{% endif %}>
+    </td>
+  {% endif %}
+  {% for cell in row.cells %}
+    <td>{{ cell }}</td>
+  {% endfor %}
+  <td>
+    {% if row.url %}
+      <a href="{{ row.url }}" class="btn btn-ghost-primary btn-sm">{{ trans('Edit') }}</a>
+    {% endif %}
+  </td>
+</tr>

@@ -5,7 +5,7 @@ from django.contrib.auth.models import Permission
 from django.test import override_settings
 from django.urls import reverse
 
-from unfold.settings import CONFIG_DEFAULTS
+from tabler.settings import CONFIG_DEFAULTS
 
 
 @pytest.mark.django_db
@@ -44,7 +44,7 @@ def test_command_search_non_existing_record(admin_client):
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "COMMAND": {
@@ -63,7 +63,7 @@ def test_command_search_extended_models(admin_client, tag_factory):
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "COMMAND": {
@@ -84,7 +84,7 @@ def test_command_search_extended_model_without_permission(
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "COMMAND": {
@@ -118,7 +118,7 @@ def test_command_allowed_models(admin_client, admin_user, tag_factory):
     tag_factory(name="another-test-tag")
 
     with override_settings(
-        UNFOLD={
+        TABLER={
             **CONFIG_DEFAULTS,
             **{
                 "COMMAND": {
@@ -133,7 +133,7 @@ def test_command_allowed_models(admin_client, admin_user, tag_factory):
         assert "another-test-tag" not in response.content.decode()
 
     with override_settings(
-        UNFOLD={
+        TABLER={
             **CONFIG_DEFAULTS,
             **{
                 "COMMAND": {
@@ -148,7 +148,7 @@ def test_command_allowed_models(admin_client, admin_user, tag_factory):
         assert "another-test-tag" in response.content.decode()
 
     with override_settings(
-        UNFOLD={
+        TABLER={
             **CONFIG_DEFAULTS,
             **{
                 "COMMAND": {
@@ -163,7 +163,7 @@ def test_command_allowed_models(admin_client, admin_user, tag_factory):
         assert "another-test-tag" not in response.content.decode()
 
     with override_settings(
-        UNFOLD={
+        TABLER={
             **CONFIG_DEFAULTS,
             **{
                 "COMMAND": {

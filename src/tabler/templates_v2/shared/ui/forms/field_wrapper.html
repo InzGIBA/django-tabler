@@ -1,0 +1,15 @@
+{#
+  Generic field wrapper. Variables:
+  - label, name, required, error, help_text, field_html (pre-rendered field HTML)
+#}
+<div class="mb-3">
+  {% if label %}
+    <label class="form-label{% if required %} required{% endif %}" for="id_{{ name }}">{{ label }}</label>
+  {% endif %}
+  {{ field_html }}
+  {% if error %}
+    <div class="invalid-feedback d-block">{{ error }}</div>
+  {% elif help_text %}
+    <small class="form-hint">{{ help_text }}</small>
+  {% endif %}
+</div>

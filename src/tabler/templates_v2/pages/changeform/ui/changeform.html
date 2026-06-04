@@ -1,0 +1,29 @@
+{% extends "app/skeleton.html" %}
+
+{% block page_title %}
+  {% if add %}{{ trans('Add') }} {{ opts.verbose_name }}{% else %}{{ trans('Change') }} {{ opts.verbose_name }}: {{ object }}{% endif %}
+{% endblock %}
+
+{% block content %}
+<form method="post" action="{{ form_url }}" enctype="multipart/form-data" novalidate>
+  {{ csrf_input }}
+
+  <div class="row">
+    <div class="col-lg-8">
+      {% for fieldset in fieldsets %}
+        {% include "pages/changeform/ui/fieldset.html" %}
+      {% endfor %}
+
+      {% if inlines %}
+        {% for inline in inlines %}
+          {% include "features/inline_editing/ui/" ~ inline.type ~ ".html" %}
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    <div class="col-lg-4">
+      {% include "pages/changeform/ui/submit_line.html" %}
+    </div>
+  </div>
+</form>
+{% endblock %}

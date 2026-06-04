@@ -1,0 +1,46 @@
+{% extends "app/skeleton.html" %}
+
+{% block page_title %}{{ opts.verbose_name_plural | title }}{% endblock %}
+
+{% block page_actions %}
+  {% if has_add_permission %}
+    <a href="{{ add_url }}" class="btn btn-primary">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 5l0 14" /><path d="M5 12l14 0" /></svg>
+      {{ trans('Add') }} {{ opts.verbose_name }}
+    </a>
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="{% if filters %}col-lg-9{% else %}col-12{% endif %}">
+    <div class="card">
+      <div class="card-header">
+        <div class="row w-100 align-items-center">
+          <div class="col">
+            {% include "features/search/ui/search_box.html" %}
+          </div>
+          <div class="col-auto">
+            {% include "features/bulk_actions/ui/toolbar.html" %}
+          </div>
+        </div>
+      </div>
+      <div id="results-table"
+           hx-get="{{ changelist_url }}"
+           hx-trigger="revealed"
+           hx-target="this"
+           hx-swap="innerHTML">
+        {% include "pages/changelist/ui/table.html" %}
+      </div>
+      <div class="card-footer d-flex align-items-center">
+        {% include "pages/changelist/ui/pagination.html" %}
+      </div>
+    </div>
+  </div>
+  {% if filters %}
+  <div class="col-lg-3">
+    {% include "widgets/filter_panel/ui/filters.html" %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -2,12 +2,12 @@ from django.contrib.auth.models import AnonymousUser
 from django.test.client import RequestFactory
 from django.test.utils import override_settings
 
-from unfold.settings import CONFIG_DEFAULTS
-from unfold.sites import UnfoldAdminSite
+from tabler.settings import CONFIG_DEFAULTS
+from tabler.sites import TablerAdminSite
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "COLORS": {
@@ -29,7 +29,7 @@ from unfold.sites import UnfoldAdminSite
     }
 )
 def test_colors_hex_to_rgb():
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     request.user = AnonymousUser()
     context = admin_site.each_context(request)
@@ -51,7 +51,7 @@ def test_colors_hex_to_rgb():
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "COLORS": {
@@ -73,7 +73,7 @@ def test_colors_hex_to_rgb():
     }
 )
 def test_colors_rgb():
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     request.user = AnonymousUser()
     context = admin_site.each_context(request)
@@ -94,7 +94,7 @@ def test_colors_rgb():
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "COLORS": {
@@ -116,7 +116,7 @@ def test_colors_rgb():
     }
 )
 def test_colors_rgb_with_commas():
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     request.user = AnonymousUser()
     context = admin_site.each_context(request)
@@ -137,7 +137,7 @@ def test_colors_rgb_with_commas():
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "COLORS": {
@@ -159,7 +159,7 @@ def test_colors_rgb_with_commas():
     }
 )
 def test_colors_full_rgb_conversion():
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     request.user = AnonymousUser()
     context = admin_site.each_context(request)

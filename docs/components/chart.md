@@ -1,12 +1,12 @@
 ---
 title: Component - Chart
 order: 4
-description: Add bar and line charts to Django with Unfold’s customizable Chart.js component and built-in design integration.
+description: Add bar and line charts to Django with Tabler’s customizable Chart.js component and built-in design integration.
 ---
 
 # Chart component
 
-Unfold provides built-in components for easily rendering bar and line charts. Simply pass a properly structured data object to the chart component and it will be displayed automatically. Chart rendering is handled by Chart.js with default configurations that match the Unfold design system. Basic settings can be adjusted without modifying code. For advanced customization, use the `options` parameter to provide your own Chart.js options (except for JavaScript functions, which are not supported).
+Tabler provides built-in components for easily rendering bar and line charts. Simply pass a properly structured data object to the chart component and it will be displayed automatically. Chart rendering is handled by Chart.js with default configurations that match the Tabler design system. Basic settings can be adjusted without modifying code. For advanced customization, use the `options` parameter to provide your own Chart.js options (except for JavaScript functions, which are not supported).
 
 ## Special options
 
@@ -17,7 +17,7 @@ Unfold provides built-in components for easily rendering bar and line charts. Si
 ```python
 # admin.py
 
-from unfold.components import BaseComponent
+from tabler.components import BaseComponent
 
 
 @register_component
@@ -55,9 +55,9 @@ class BarChartComponent(BaseComponent):
 ```
 
 ```html
-{% load unfold %}
+{% load tabler %}
 
-{% component "unfold/components/card.html" with title="Chart title" %}
-    {% component "unfold/components/chart/bar.html" with component_class="BarChartComponent" %}{% endcomponent %}
+{% component "tabler/components/card.html" with title="Chart title" %}
+    {% component "tabler/components/chart/bar.html" with component_class="BarChartComponent" %}{% endcomponent %}
 {% endcomponent %}
 ```

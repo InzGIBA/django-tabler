@@ -1,6 +1,6 @@
 ---
 title: Changeform actions
-description: Implement and customize object-specific actions in Django Unfold's admin detail view, featuring permission handling, dropdown menus, and custom action callbacks for efficient object management.
+description: Implement and customize object-specific actions in Django Tabler's admin detail view, featuring permission handling, dropdown menus, and custom action callbacks for efficient object management.
 order: 3
 ---
 
@@ -26,8 +26,8 @@ from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy as _
 from django.http import HttpRequest
-from unfold.admin import ModelAdmin
-from unfold.decorators import action
+from tabler.admin import ModelAdmin
+from tabler.decorators import action
 
 
 @register(User)

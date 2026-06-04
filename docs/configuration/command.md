@@ -1,7 +1,7 @@
 ---
 title: Command
 order: 3
-description: A guide to using the command in Django Unfold admin interface for quick navigation and search functionality. Configure model search capabilities and customize search fields for enhanced admin experience.
+description: A guide to using the command in Django Tabler admin interface for quick navigation and search functionality. Configure model search capabilities and customize search fields for enhanced admin experience.
 ---
 
 # Command
@@ -10,12 +10,12 @@ The command can be activated by pressing `cmd + K` on Mac or `ctrl + K` on Windo
 
 [![Command results](/static/docs/command/command-results.webp)](/static/docs/command/command-results.webp)
 
-To enable searching through model data, you need to set `UNFOLD["COMMAND"]["search_models"] = True` in your configuration. However, be aware that searching through all models can be a database-intensive operation since it queries across all model data.
+To enable searching through model data, you need to set `TABLER["COMMAND"]["search_models"] = True` in your configuration. However, be aware that searching through all models can be a database-intensive operation since it queries across all model data.
 
 For a model to be searchable, you must define the `search_fields` attribute on its admin class. This attribute specifies which fields will be used when searching through the model's data.
 
 ```python
-UNFOLD = {
+TABLER = {
     # ...
     "COMMAND": {
         "search_models": True,  # Default: False
@@ -33,7 +33,7 @@ Command results use infinite scrolling with a default page size of 100 results. 
 - `search_models` accepts `list` or `tuple` of allowed models which can be searched
 
 ```python
-UNFOLD = {
+TABLER = {
     # ...
     "COMMAND": {
         "search_models": ["example.sample"], # List or tuple
@@ -57,7 +57,7 @@ When implementing a search callback, keep in mind that you'll need to handle per
 
 ```python
 # utils.py
-from unfold.dataclasses import SearchResult
+from tabler.dataclasses import SearchResult
 
 
 def search_callback(request, search_term):

@@ -2,7 +2,7 @@ from http import HTTPStatus
 
 from django.test.utils import override_settings
 
-from unfold.settings import CONFIG_DEFAULTS
+from tabler.settings import CONFIG_DEFAULTS
 
 TESTING_MESSAGE = 'Field <strong class="font-semibold">UserInvoiceInline.user</strong> is not an autocomplete field. Please add it to the `autocomplete_fields` list.'
 
@@ -12,7 +12,7 @@ def ui_warnings_callback_true(request):
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         "SHOW_UI_WARNINGS": True,
     }
@@ -25,7 +25,7 @@ def test_ui_warnings_not_in_debug_mode(admin_client):
 
 @override_settings(
     DEBUG=True,
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         "SHOW_UI_WARNINGS": True,
     },
@@ -38,7 +38,7 @@ def test_ui_warnings_enabled(admin_client):
 
 @override_settings(
     DEBUG=True,
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         "SHOW_UI_WARNINGS": False,
     },
@@ -58,7 +58,7 @@ def test_ui_warnings_default(admin_client):
 
 @override_settings(
     DEBUG=True,
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         "SHOW_UI_WARNINGS": "tests.test_ui_warnings.ui_warnings_callback_true",
     },
@@ -71,7 +71,7 @@ def test_ui_warnings_with_callback_enabled(admin_client):
 
 @override_settings(
     DEBUG=True,
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         "SHOW_UI_WARNINGS": "tests.test_ui_warnings.non_existing_callback",
     },
@@ -84,7 +84,7 @@ def test_ui_warnings_with_callback_non_existing(admin_client):
 
 @override_settings(
     DEBUG=True,
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         "SHOW_UI_WARNINGS": None,
     },
@@ -97,7 +97,7 @@ def test_ui_warnings_with_none_config(admin_client):
 
 @override_settings(
     DEBUG=True,
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         "SHOW_UI_WARNINGS": lambda request: not request.user.is_superuser,
     },

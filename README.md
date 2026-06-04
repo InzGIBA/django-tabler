@@ -1,49 +1,49 @@
-[![screenshot](https://github.com/user-attachments/assets/8c2dc5c1-480b-49ad-bd2e-57369ca4e306)](https://unfoldadmin.com)
+[![screenshot](https://github.com/user-attachments/assets/8c2dc5c1-480b-49ad-bd2e-57369ca4e306)](https://tableradmin.com)
 
-## Unfold - Modern Django Admin
+## Tabler - Modern Django Admin
 
-[![PyPI - Version](https://img.shields.io/pypi/v/django-unfold.svg?style=for-the-badge)](https://pypi.org/project/django-unfold/)
+[![PyPI - Version](https://img.shields.io/pypi/v/django-tabler.svg?style=for-the-badge)](https://pypi.org/project/django-tabler/)
 [![Discord](https://img.shields.io/discord/1297493955231088650?style=for-the-badge&logo=discord&logoColor=%23ffffff&color=7289da)](https://discord.gg/9sQj9MEbNz)
-[![Build](https://img.shields.io/github/actions/workflow/status/unfoldadmin/django-unfold/release.yml?style=for-the-badge)](https://github.com/unfoldadmin/django-unfold/actions?query=workflow%3Arelease)
-![Monthly downloads](https://img.shields.io/pypi/dm/django-unfold?style=for-the-badge)
+[![Build](https://img.shields.io/github/actions/workflow/status/tableradmin/django-tabler/release.yml?style=for-the-badge)](https://github.com/tableradmin/django-tabler/actions?query=workflow%3Arelease)
+![Monthly downloads](https://img.shields.io/pypi/dm/django-tabler?style=for-the-badge)
 
 Enhance Django Admin with a modern interface and powerful tools to build internal applications.
 
-- **Documentation:** The full documentation is available at [unfoldadmin.com](https://unfoldadmin.com?utm_medium=github&utm_source=unfold).
-- **Live demo:** The demo site is available at [unfoldadmin.com](https://unfoldadmin.com?utm_medium=github&utm_source=unfold).
-- **Demo repository:** A repository with a demo implementation is available at [github.com/unfoldadmin/formula](https://github.com/unfoldadmin/formula?utm_medium=github&utm_source=unfold).
-- **Discord:** Join our Unfold community on [Discord](https://discord.gg/9sQj9MEbNz).
+- **Documentation:** The full documentation is available at [tableradmin.com](https://tableradmin.com?utm_medium=github&utm_source=tabler).
+- **Live demo:** The demo site is available at [tableradmin.com](https://tableradmin.com?utm_medium=github&utm_source=tabler).
+- **Demo repository:** A repository with a demo implementation is available at [github.com/tableradmin/formula](https://github.com/tableradmin/formula?utm_medium=github&utm_source=tabler).
+- **Discord:** Join our Tabler community on [Discord](https://discord.gg/9sQj9MEbNz).
 
 ## Quickstart
 
 **Install the package**
 
 ```sh
-pip install django-unfold
+pip install django-tabler
 ```
 
 **Change INSTALLED_APPS in settings.py**
 
 ```python
 INSTALLED_APPS = [
-    "unfold",
+    "tabler",
     # Rest of the apps
 ]
 ```
 
-**Use Unfold ModelAdmin**
+**Use Tabler ModelAdmin**
 
 ```python
-from unfold.admin import ModelAdmin
+from tabler.admin import ModelAdmin
 
 @admin.register(MyModel)
 class MyModelAdmin(ModelAdmin):
     pass
 ```
 
-*Unfold works alongside the default Django admin and requires no migration of existing models or workflows. Unfold is actively developed and continuously evolving as new use cases and edge cases are discovered.*
+*Tabler works alongside the default Django admin and requires no migration of existing models or workflows. Tabler is actively developed and continuously evolving as new use cases and edge cases are discovered.*
 
-## Why Unfold?
+## Why Tabler?
 
 - Built on `django.contrib.admin`: Enhances the existing admin without replacing it.
 - Provides a modern interface and improved workflows.
@@ -59,7 +59,7 @@ class MyModelAdmin(ModelAdmin):
 - **Advanced filters**: Features custom dropdowns, autocomplete, numeric, datetime, and text field filters.
 - **Dashboard tools**: Includes helpers for building custom dashboard pages.
 - **UI components**: Offers reusable interface components such as cards, buttons, and charts.
-- **Crispy forms**: Custom template pack for django-crispy-forms to style forms with Unfold's design system.
+- **Crispy forms**: Custom template pack for django-crispy-forms to style forms with Tabler's design system.
 - **WYSIWYG editor**: Built-in support for WYSIWYG editing through Trix.
 - **Array widget:** Support for `django.contrib.postgres.fields.ArrayField`.
 - **Inline tabs:** Group inlines into tab navigation in the change form.
@@ -78,33 +78,33 @@ class MyModelAdmin(ModelAdmin):
 - **Changeform modes:** Display fields in compressed mode in the change form.
 - **Language switcher:** Allow changing language directly from the admin area.
 - **Infinite paginator:** Efficiently handle large datasets with seamless pagination that reduces server load.
-- **Parallel admin:** Supports [running the default admin](https://unfoldadmin.com/blog/migrating-django-admin-unfold/?utm_medium=github&utm_source=unfold) alongside Unfold.
+- **Parallel admin:** Supports [running the default admin](https://tableradmin.com/blog/migrating-django-admin-tabler/?utm_medium=github&utm_source=tabler) alongside Tabler.
 - **Third-party packages:** Provides default support for multiple popular applications.
 - **Configuration:** Allows basic options to be changed in `settings.py`.
 - **Dependencies:** Built entirely on `django.contrib.admin`.
 
 ## Third-party package support
 
-- [django-guardian](https://github.com/django-guardian/django-guardian) - [Integration guide](https://unfoldadmin.com/docs/integrations/django-guardian/)
-- [django-import-export](https://github.com/django-import-export/django-import-export) - [Integration guide](https://unfoldadmin.com/docs/integrations/django-import-export/)
-- [django-simple-history](https://github.com/jazzband/django-simple-history) - [Integration guide](https://unfoldadmin.com/docs/integrations/django-simple-history/)
-- [django-constance](https://github.com/jazzband/django-constance) - [Integration guide](https://unfoldadmin.com/docs/integrations/django-constance/)
-- [django-celery-beat](https://github.com/celery/django-celery-beat) - [Integration guide](https://unfoldadmin.com/docs/integrations/django-celery-beat/)
-- [django-modeltranslation](https://github.com/deschler/django-modeltranslation) - [Integration guide](https://unfoldadmin.com/docs/integrations/django-modeltranslation/)
-- [django-money](https://github.com/django-money/django-money) - [Integration guide](https://unfoldadmin.com/docs/integrations/django-money/)
-- [django-location-field](https://github.com/caioariede/django-location-field) - [Integration guide](https://unfoldadmin.com/docs/integrations/django-location-field/)
-- [djangoql](https://github.com/ivelum/djangoql) - [Integration guide](https://unfoldadmin.com/docs/integrations/djangoql/)
-- [django-json-widget](https://github.com/jmrivas86/django-json-widget) - [Integration guide](https://unfoldadmin.com/docs/integrations/django-json-widget/)
+- [django-guardian](https://github.com/django-guardian/django-guardian) - [Integration guide](https://tableradmin.com/docs/integrations/django-guardian/)
+- [django-import-export](https://github.com/django-import-export/django-import-export) - [Integration guide](https://tableradmin.com/docs/integrations/django-import-export/)
+- [django-simple-history](https://github.com/jazzband/django-simple-history) - [Integration guide](https://tableradmin.com/docs/integrations/django-simple-history/)
+- [django-constance](https://github.com/jazzband/django-constance) - [Integration guide](https://tableradmin.com/docs/integrations/django-constance/)
+- [django-celery-beat](https://github.com/celery/django-celery-beat) - [Integration guide](https://tableradmin.com/docs/integrations/django-celery-beat/)
+- [django-modeltranslation](https://github.com/deschler/django-modeltranslation) - [Integration guide](https://tableradmin.com/docs/integrations/django-modeltranslation/)
+- [django-money](https://github.com/django-money/django-money) - [Integration guide](https://tableradmin.com/docs/integrations/django-money/)
+- [django-location-field](https://github.com/caioariede/django-location-field) - [Integration guide](https://tableradmin.com/docs/integrations/django-location-field/)
+- [djangoql](https://github.com/ivelum/djangoql) - [Integration guide](https://tableradmin.com/docs/integrations/djangoql/)
+- [django-json-widget](https://github.com/jmrivas86/django-json-widget) - [Integration guide](https://tableradmin.com/docs/integrations/django-json-widget/)
 
 ## Professional services
 
-Need help integrating, customizing, or scaling Django Admin with Unfold?
+Need help integrating, customizing, or scaling Django Admin with Tabler?
 
-- **Consulting**: Expert guidance on Django architecture, performance, feature development, and Unfold integration. [Learn more](https://unfoldadmin.com/consulting/?utm_medium=github&utm_source=unfold)
-- **Support**: Assistance with integrating or customizing Unfold, including live 1:1 calls and implementation review. Fixed price, no ongoing commitment. [Learn more](https://unfoldadmin.com/support/?utm_medium=github&utm_source=unfold)
-- **Studio**: Extend Unfold with advanced dashboards, visual customization, and additional admin tooling. [Learn more](https://unfoldadmin.com/studio?utm_medium=github&utm_source=unfold)
+- **Consulting**: Expert guidance on Django architecture, performance, feature development, and Tabler integration. [Learn more](https://tableradmin.com/consulting/?utm_medium=github&utm_source=tabler)
+- **Support**: Assistance with integrating or customizing Tabler, including live 1:1 calls and implementation review. Fixed price, no ongoing commitment. [Learn more](https://tableradmin.com/support/?utm_medium=github&utm_source=tabler)
+- **Studio**: Extend Tabler with advanced dashboards, visual customization, and additional admin tooling. [Learn more](https://tableradmin.com/studio?utm_medium=github&utm_source=tabler)
 
-[![dashboards](https://github.com/user-attachments/assets/7c3124ab-2f59-4254-9222-8a57970f51a6)](https://unfoldadmin.com/studio?utm_medium=github&utm_source=unfold)
+[![dashboards](https://github.com/user-attachments/assets/7c3124ab-2f59-4254-9222-8a57970f51a6)](https://tableradmin.com/studio?utm_medium=github&utm_source=tabler)
 
 ## Credits
 

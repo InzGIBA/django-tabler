@@ -1,7 +1,7 @@
 ---
 title: Component - Tracker
 order: 3
-description: Implement and customize the Tracker component in Django Unfold with visual data representation, grid layouts, color customization, and tooltips for enhanced data visualization
+description: Implement and customize the Tracker component in Django Tabler with visual data representation, grid layouts, color customization, and tooltips for enhanced data visualization
 ---
 
 # Tracker component
@@ -17,18 +17,18 @@ The tracker component can be easily integrated into your template using one of t
 Using component class:
 
 ```html
-{% load unfold %}
+{% load tabler %}
 
-{% component "unfold/components/tracker.html" with component_class="MyTrackerComponent" %}
+{% component "tabler/components/tracker.html" with component_class="MyTrackerComponent" %}
 {% endcomponent %}
 ```
 
 Using data directly:
 
 ```html
-{% load unfold %}
+{% load tabler %}
 
-{% component "unfold/components/tracker.html" with data=my_data_variable %}
+{% component "tabler/components/tracker.html" with data=my_data_variable %}
 {% endcomponent %}
 ```
 
@@ -39,7 +39,7 @@ Let's examine an example of a component class that handles data preparation for 
 ```python
 # admin.py
 
-from unfold.components import BaseComponent, register_component
+from tabler.components import BaseComponent, register_component
 
 
 @register_component

@@ -8,44 +8,44 @@ from django.utils.timezone import now
 from example.models import Post
 from moneyed import Money
 
-from unfold.contrib.forms.widgets import ArrayWidget, WysiwygWidget
-from unfold.sites import UnfoldAdminSite
-from unfold.widgets import (
-    UnfoldAdminAutocompleteWidget,
-    UnfoldAdminBigIntegerFieldWidget,
-    UnfoldAdminCheckboxSelectMultipleWidget,
-    UnfoldAdminColorInputWidget,
-    UnfoldAdminDateWidget,
-    UnfoldAdminDecimalFieldWidget,
-    UnfoldAdminEmailInputWidget,
-    UnfoldAdminExpandableTextareaWidget,
-    UnfoldAdminFileFieldWidget,
-    UnfoldAdminImageFieldWidget,
-    UnfoldAdminImageSmallFieldWidget,
-    UnfoldAdminIntegerFieldWidget,
-    UnfoldAdminIntegerRangeWidget,
-    UnfoldAdminLocationWidget,
-    UnfoldAdminMoneyWidget,
-    UnfoldAdminMultipleAutocompleteWidget,
-    UnfoldAdminNullBooleanSelectWidget,
-    UnfoldAdminPasswordWidget,
-    UnfoldAdminRadioSelectWidget,
-    UnfoldAdminSelect2MultipleWidget,
-    UnfoldAdminSelect2Widget,
-    UnfoldAdminSelectMultipleWidget,
-    UnfoldAdminSelectWidget,
-    UnfoldAdminSingleDateWidget,
-    UnfoldAdminSingleTimeWidget,
-    UnfoldAdminSplitDateTimeVerticalWidget,
-    UnfoldAdminSplitDateTimeWidget,
-    UnfoldAdminTextareaWidget,
-    UnfoldAdminTextInputWidget,
-    UnfoldAdminTimeWidget,
-    UnfoldAdminURLInputWidget,
-    UnfoldAdminUUIDInputWidget,
-    UnfoldBooleanSwitchWidget,
-    UnfoldBooleanWidget,
-    UnfoldForeignKeyRawIdWidget,
+from tabler.contrib.forms.widgets import ArrayWidget, WysiwygWidget
+from tabler.sites import TablerAdminSite
+from tabler.widgets import (
+    TablerAdminAutocompleteWidget,
+    TablerAdminBigIntegerFieldWidget,
+    TablerAdminCheckboxSelectMultipleWidget,
+    TablerAdminColorInputWidget,
+    TablerAdminDateWidget,
+    TablerAdminDecimalFieldWidget,
+    TablerAdminEmailInputWidget,
+    TablerAdminExpandableTextareaWidget,
+    TablerAdminFileFieldWidget,
+    TablerAdminImageFieldWidget,
+    TablerAdminImageSmallFieldWidget,
+    TablerAdminIntegerFieldWidget,
+    TablerAdminIntegerRangeWidget,
+    TablerAdminLocationWidget,
+    TablerAdminMoneyWidget,
+    TablerAdminMultipleAutocompleteWidget,
+    TablerAdminNullBooleanSelectWidget,
+    TablerAdminPasswordWidget,
+    TablerAdminRadioSelectWidget,
+    TablerAdminSelect2MultipleWidget,
+    TablerAdminSelect2Widget,
+    TablerAdminSelectMultipleWidget,
+    TablerAdminSelectWidget,
+    TablerAdminSingleDateWidget,
+    TablerAdminSingleTimeWidget,
+    TablerAdminSplitDateTimeVerticalWidget,
+    TablerAdminSplitDateTimeWidget,
+    TablerAdminTextareaWidget,
+    TablerAdminTextInputWidget,
+    TablerAdminTimeWidget,
+    TablerAdminURLInputWidget,
+    TablerAdminUUIDInputWidget,
+    TablerBooleanSwitchWidget,
+    TablerBooleanWidget,
+    TablerForeignKeyRawIdWidget,
 )
 
 
@@ -54,37 +54,37 @@ from unfold.widgets import (
     [
         ArrayWidget,
         WysiwygWidget,
-        UnfoldAdminTextInputWidget,
-        UnfoldAdminURLInputWidget,
-        UnfoldAdminColorInputWidget,
-        UnfoldAdminUUIDInputWidget,
-        UnfoldAdminIntegerRangeWidget,
-        UnfoldAdminEmailInputWidget,
-        UnfoldAdminImageFieldWidget,
-        UnfoldAdminFileFieldWidget,
-        UnfoldAdminImageSmallFieldWidget,
-        UnfoldAdminDateWidget,
-        UnfoldAdminSingleDateWidget,
-        UnfoldAdminTimeWidget,
-        UnfoldAdminSingleTimeWidget,
-        UnfoldAdminTextareaWidget,
-        UnfoldAdminExpandableTextareaWidget,
-        UnfoldAdminIntegerFieldWidget,
-        UnfoldAdminDecimalFieldWidget,
-        UnfoldAdminBigIntegerFieldWidget,
-        UnfoldAdminNullBooleanSelectWidget,
-        UnfoldAdminSelectWidget,
-        UnfoldAdminSelectMultipleWidget,
-        UnfoldBooleanWidget,
-        UnfoldBooleanSwitchWidget,
-        UnfoldAdminPasswordWidget,
-        UnfoldAdminRadioSelectWidget,
-        UnfoldAdminAutocompleteWidget,
-        UnfoldAdminMultipleAutocompleteWidget,
-        UnfoldAdminSelect2Widget,
-        UnfoldAdminSelect2MultipleWidget,
-        UnfoldAdminCheckboxSelectMultipleWidget,
-        UnfoldAdminLocationWidget,
+        TablerAdminTextInputWidget,
+        TablerAdminURLInputWidget,
+        TablerAdminColorInputWidget,
+        TablerAdminUUIDInputWidget,
+        TablerAdminIntegerRangeWidget,
+        TablerAdminEmailInputWidget,
+        TablerAdminImageFieldWidget,
+        TablerAdminFileFieldWidget,
+        TablerAdminImageSmallFieldWidget,
+        TablerAdminDateWidget,
+        TablerAdminSingleDateWidget,
+        TablerAdminTimeWidget,
+        TablerAdminSingleTimeWidget,
+        TablerAdminTextareaWidget,
+        TablerAdminExpandableTextareaWidget,
+        TablerAdminIntegerFieldWidget,
+        TablerAdminDecimalFieldWidget,
+        TablerAdminBigIntegerFieldWidget,
+        TablerAdminNullBooleanSelectWidget,
+        TablerAdminSelectWidget,
+        TablerAdminSelectMultipleWidget,
+        TablerBooleanWidget,
+        TablerBooleanSwitchWidget,
+        TablerAdminPasswordWidget,
+        TablerAdminRadioSelectWidget,
+        TablerAdminAutocompleteWidget,
+        TablerAdminMultipleAutocompleteWidget,
+        TablerAdminSelect2Widget,
+        TablerAdminSelect2MultipleWidget,
+        TablerAdminCheckboxSelectMultipleWidget,
+        TablerAdminLocationWidget,
     ],
 )
 def test_widgets_custom_css_class(widget_class):
@@ -98,8 +98,8 @@ def test_widgets_custom_css_class(widget_class):
 
     # Render the widget
     if widget_class in (
-        UnfoldAdminRadioSelectWidget,
-        UnfoldAdminCheckboxSelectMultipleWidget,
+        TablerAdminRadioSelectWidget,
+        TablerAdminCheckboxSelectMultipleWidget,
     ):
         widget = widget_class(
             attrs={
@@ -118,11 +118,11 @@ def test_widgets_custom_css_class(widget_class):
         rendered = widget.render("test_field", "test value")
 
     # Default Tailwind classes are still present
-    if widget_class == UnfoldBooleanSwitchWidget:
+    if widget_class == TablerBooleanSwitchWidget:
         assert "appearance-none" in rendered
         assert "bg-base-300" in rendered
         assert "cursor-pointer" in rendered
-    elif widget_class == UnfoldAdminTextInputWidget:
+    elif widget_class == TablerAdminTextInputWidget:
         assert "border" in rendered
         assert "border-base-" in rendered
         assert "bg-white" in rendered
@@ -132,7 +132,7 @@ def test_widgets_custom_css_class(widget_class):
 
 
 def test_widgets_prefix_suffix():
-    widget = UnfoldAdminTextInputWidget(
+    widget = TablerAdminTextInputWidget(
         attrs={
             "prefix": "prefix",
             "prefix_icon": "dashboard",
@@ -149,7 +149,7 @@ def test_widgets_prefix_suffix():
 
 
 def test_widgets_money():
-    widget = UnfoldAdminMoneyWidget(
+    widget = TablerAdminMoneyWidget(
         attrs={
             "class": "my-custom-class",
         }
@@ -159,9 +159,9 @@ def test_widgets_money():
 
 
 def test_widgets_foreign_key_raw_id():
-    widget = UnfoldForeignKeyRawIdWidget(
+    widget = TablerForeignKeyRawIdWidget(
         rel=Post._meta.get_field("user").remote_field,
-        admin_site=UnfoldAdminSite(),
+        admin_site=TablerAdminSite(),
         attrs={
             "class": "my-custom-class",
         },
@@ -173,8 +173,8 @@ def test_widgets_foreign_key_raw_id():
 @pytest.mark.parametrize(
     "widget_class",
     [
-        UnfoldAdminSplitDateTimeWidget,
-        UnfoldAdminSplitDateTimeVerticalWidget,
+        TablerAdminSplitDateTimeWidget,
+        TablerAdminSplitDateTimeVerticalWidget,
     ],
 )
 def test_widgets_split_datetime(widget_class):
@@ -188,7 +188,7 @@ def test_widgets_split_datetime(widget_class):
 
 
 def test_widgets_split_datetime_vertical_labels():
-    widget = UnfoldAdminSplitDateTimeVerticalWidget(
+    widget = TablerAdminSplitDateTimeVerticalWidget(
         date_label="Custom date label",
         time_label="Custom time label",
         attrs={
@@ -200,8 +200,8 @@ def test_widgets_split_datetime_vertical_labels():
     assert "Custom time label" in rendered
 
 
-def test_unfold_admin_money_widget_when_moneywidget_not_available(monkeypatch):
-    import unfold.widgets as widgets_modified
+def test_tabler_admin_money_widget_when_moneywidget_not_available(monkeypatch):
+    import tabler.widgets as widgets_modified
 
     real_import = builtins.__import__
 
@@ -215,13 +215,13 @@ def test_unfold_admin_money_widget_when_moneywidget_not_available(monkeypatch):
     importlib.reload(widgets_modified)
 
     with pytest.raises(
-        widgets_modified.UnfoldException, match="django-money not installed"
+        widgets_modified.TablerException, match="django-money not installed"
     ):
-        widgets_modified.UnfoldAdminMoneyWidget()
+        widgets_modified.TablerAdminMoneyWidget()
 
 
-def test_unfold_admin_location_widget_when_locationwidget_not_available(monkeypatch):
-    import unfold.widgets as widgets_modified
+def test_tabler_admin_location_widget_when_locationwidget_not_available(monkeypatch):
+    import tabler.widgets as widgets_modified
 
     real_import = builtins.__import__
 
@@ -235,14 +235,14 @@ def test_unfold_admin_location_widget_when_locationwidget_not_available(monkeypa
     importlib.reload(widgets_modified)
 
     with pytest.raises(
-        widgets_modified.UnfoldException, match="django-location-field not installed"
+        widgets_modified.TablerException, match="django-location-field not installed"
     ):
-        widgets_modified.UnfoldAdminLocationWidget()
+        widgets_modified.TablerAdminLocationWidget()
 
 
 def test_widgets_array():
     widget = ArrayWidget(
-        widget_class=UnfoldAdminTextInputWidget,
+        widget_class=TablerAdminTextInputWidget,
         attrs={
             "class": "my-custom-class",
         },
@@ -255,7 +255,7 @@ def test_widgets_array():
 
 def test_widgets_array_no_value():
     widget = ArrayWidget(
-        widget_class=UnfoldAdminTextInputWidget,
+        widget_class=TablerAdminTextInputWidget,
         attrs={
             "class": "my-custom-class",
         },

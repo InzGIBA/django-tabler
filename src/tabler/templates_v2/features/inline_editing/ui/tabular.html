@@ -1,0 +1,41 @@
+{# Tabular inline formset. Variables: inline: {title, formset, fields, headers} #}
+<div class="card mb-3">
+  <div class="card-header">
+    <h3 class="card-title">{{ inline.title }}</h3>
+  </div>
+  {{ inline.management_form }}
+  <div class="table-responsive">
+    <table class="table table-vcenter card-table">
+      <thead>
+        <tr>
+          {% for header in inline.headers %}
+            <th>{{ header }}</th>
+          {% endfor %}
+          {% if inline.can_delete %}<th class="w-1">{{ trans('Delete') }}</th>{% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for form in inline.formset %}
+          <tr{% if form.errors %} class="table-danger"{% endif %}>
+            {% for field in form.visible_fields %}
+              <td>
+                {{ field.html }}
+                {% if field.errors %}
+                  <div class="invalid-feedback d-block">{{ field.errors | join(', ') }}</div>
+                {% endif %}
+              </td>
+            {% endfor %}
+            {% if inline.can_delete %}
+              <td>
+                <input type="checkbox" class="form-check-input" name="{{ form.DELETE.html_name }}">
+              </td>
+            {% endif %}
+            {% for field in form.hidden_fields %}
+              {{ field.html }}
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>

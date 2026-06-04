@@ -1,5 +1,5 @@
 [project]
-name = "django-unfold"
+name = "django-tabler"
 version = "0.95.0"
 description = "Modern Django Admin"
 authors = []
@@ -24,14 +24,14 @@ classifiers = [
     "Environment :: Web Environment",
     "Intended Audience :: Developers",
 ]
-dependencies = ["django>=5.1"]
+dependencies = ["django>=5.1", "minijinja>=2.0"]
 
 [project.urls]
-Homepage = "https://unfoldadmin.com"
-Documentation = "https://unfoldadmin.com/docs/"
-Repository = "https://github.com/unfoldadmin/django-unfold"
-Issues = "https://github.com/unfoldadmin/django-unfold/issues"
-Changelog = "https://github.com/unfoldadmin/django-unfold/blob/main/CHANGELOG.md"
+Homepage = "https://tableradmin.com"
+Documentation = "https://tableradmin.com/docs/"
+Repository = "https://github.com/tableradmin/django-tabler"
+Issues = "https://github.com/tableradmin/django-tabler/issues"
+Changelog = "https://github.com/tableradmin/django-tabler/blob/main/CHANGELOG.md"
 
 [dependency-groups]
 dev = [
@@ -60,13 +60,13 @@ dev = [
 default-groups = ["dev"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/unfold"]
+include = ["src/tabler"]
 
 [tool.hatch.build.targets.wheel]
-include = ["src/unfold"]
+include = ["src/tabler"]
 
 [tool.hatch.build.targets.wheel.sources]
-"src/unfold" = "unfold"
+"src/tabler" = "tabler"
 
 [build-system]
 requires = ["hatchling"]
@@ -118,7 +118,7 @@ upload_to_vcs_release = false
 addopts = [
     "--strict-config",
     "--strict-markers",
-    "--cov=unfold",
+    "--cov=tabler",
     "--reuse-db",
     "--no-migrations",
     "--ds=example.settings",
@@ -133,10 +133,10 @@ fail_under = 95.5
 sort = "-miss"
 
 [tool.coverage.paths]
-source = ["src/unfold"]
+source = ["src/tabler"]
 
 [tool.ty.src]
-include = ["src/unfold"] # TODO: include tests
+include = ["src/tabler"] # TODO: include tests
 
 [tool.ty.rules]
 possibly-missing-attribute = "ignore" # TODO: remove once all errors are fixed

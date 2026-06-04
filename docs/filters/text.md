@@ -1,12 +1,12 @@
 ---
 title: Text filter
 order: 1
-description: Implement powerful text-based filtering in Django Unfold's admin interface with FieldTextFilter for simple field searches and TextFilter for complex custom filtering logic, complete with examples and configuration options.
+description: Implement powerful text-based filtering in Django Tabler's admin interface with FieldTextFilter for simple field searches and TextFilter for complex custom filtering logic, complete with examples and configuration options.
 ---
 
 # Text filters
 
-The text input field provides a flexible filtering mechanism that allows users to search using any string they input. Unfold offers two distinct variants of this filter: `FieldTextFilter` and `TextFilter`, each serving different use cases.
+The text input field provides a flexible filtering mechanism that allows users to search using any string they input. Tabler offers two distinct variants of this filter: `FieldTextFilter` and `TextFilter`, each serving different use cases.
 
 The `FieldTextFilter` is straightforward to implement, requiring only a model field name. It automatically performs a case-insensitive search (using `__icontains`) on the specified field. Configuration is minimal - you simply need to add a tuple containing the model field name and `FieldTextFilter` to your `list_filter` configuration, like this: `("model_field_name", FieldTextFilter)`.
 
@@ -19,8 +19,8 @@ from django.contrib import admin
 from django.contrib.auth.models import User
 from django.core.validators import EMPTY_VALUES
 from django.utils.translation import gettext_lazy as _
-from unfold.admin import ModelAdmin
-from unfold.contrib.filters.admin import TextFilter, FieldTextFilter
+from tabler.admin import ModelAdmin
+from tabler.contrib.filters.admin import TextFilter, FieldTextFilter
 
 class CustomTextFilter(TextFilter):
     title = _("Custom filter")

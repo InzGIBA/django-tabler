@@ -3,12 +3,12 @@ from django.templatetags.static import static
 from django.test.client import RequestFactory
 from django.test.utils import override_settings
 
-from unfold.settings import CONFIG_DEFAULTS
-from unfold.sites import UnfoldAdminSite
+from tabler.settings import CONFIG_DEFAULTS
+from tabler.sites import TablerAdminSite
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "SITE_ICON": lambda request: static("icon.svg"),
@@ -16,7 +16,7 @@ from unfold.sites import UnfoldAdminSite
     }
 )
 def test_site_branding_correct_callback_site_icon():
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     request.user = AnonymousUser()
     context = admin_site.each_context(request)
@@ -24,7 +24,7 @@ def test_site_branding_correct_callback_site_icon():
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "SITE_ICON": "hardcoded-icon.svg",
@@ -32,7 +32,7 @@ def test_site_branding_correct_callback_site_icon():
     }
 )
 def test_site_branding_correct_string_site_icon():
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     request.user = AnonymousUser()
     context = admin_site.each_context(request)
@@ -40,7 +40,7 @@ def test_site_branding_correct_string_site_icon():
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "SITE_ICON": {
@@ -51,7 +51,7 @@ def test_site_branding_correct_string_site_icon():
     }
 )
 def test_site_branding_correct_mode_site_icon():
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     request.user = AnonymousUser()
     context = admin_site.each_context(request)
@@ -62,7 +62,7 @@ def test_site_branding_correct_mode_site_icon():
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "SITE_ICON": {
@@ -72,7 +72,7 @@ def test_site_branding_correct_mode_site_icon():
     }
 )
 def test_site_branding_incorrect_mode_site_icon():
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     request.user = AnonymousUser()
     context = admin_site.each_context(request)
@@ -80,7 +80,7 @@ def test_site_branding_incorrect_mode_site_icon():
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "SITE_LOGO": lambda request: static("logo.svg"),
@@ -88,7 +88,7 @@ def test_site_branding_incorrect_mode_site_icon():
     }
 )
 def test_site_branding_correct_callback_site_logo():
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     request.user = AnonymousUser()
     context = admin_site.each_context(request)
@@ -96,7 +96,7 @@ def test_site_branding_correct_callback_site_logo():
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "SITE_LOGO": "hardcoded-logo.svg",
@@ -104,7 +104,7 @@ def test_site_branding_correct_callback_site_logo():
     }
 )
 def test_site_branding_correct_string_site_logo():
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     request.user = AnonymousUser()
     context = admin_site.each_context(request)
@@ -112,7 +112,7 @@ def test_site_branding_correct_string_site_logo():
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "SITE_LOGO": {
@@ -123,7 +123,7 @@ def test_site_branding_correct_string_site_logo():
     }
 )
 def test_site_branding_correct_mode_site_logo():
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     request.user = AnonymousUser()
     context = admin_site.each_context(request)
@@ -135,7 +135,7 @@ def test_site_branding_correct_mode_site_logo():
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "SITE_LOGO": {
@@ -145,7 +145,7 @@ def test_site_branding_correct_mode_site_logo():
     }
 )
 def test_site_branding_incorrect_mode_site_logo():
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     request.user = AnonymousUser()
     context = admin_site.each_context(request)
@@ -153,7 +153,7 @@ def test_site_branding_incorrect_mode_site_logo():
 
 
 @override_settings(
-    UNFOLD={
+    TABLER={
         **CONFIG_DEFAULTS,
         **{
             "SITE_FAVICONS": [
@@ -168,7 +168,7 @@ def test_site_branding_incorrect_mode_site_logo():
     }
 )
 def test_site_branding_favicons():
-    admin_site = UnfoldAdminSite()
+    admin_site = TablerAdminSite()
     request = RequestFactory().get("/rand")
     request.user = AnonymousUser()
     context = admin_site.each_context(request)

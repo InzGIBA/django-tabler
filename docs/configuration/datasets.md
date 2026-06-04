@@ -15,8 +15,8 @@ When implementing a Dataset, you need to handle permissions explicitly in your q
 ```python
 # admin.py
 
-from unfold.admin import ModelAdmin
-from unfold.datasets import BaseDataset
+from tabler.admin import ModelAdmin
+from tabler.datasets import BaseDataset
 
 
 class SomeDatasetAdmin(ModelAdmin):

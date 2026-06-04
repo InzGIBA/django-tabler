@@ -1,14 +1,14 @@
 ---
 title: Multi-language
 order: 14
-description: Learn how to configure multi-language support in Django Unfold admin panel with language switching, URL patterns, middleware setup, and internationalization settings for a fully localized admin interface.
+description: Learn how to configure multi-language support in Django Tabler admin panel with language switching, URL patterns, middleware setup, and internationalization settings for a fully localized admin interface.
 ---
 
 # Multi-language support
 
 To enable multi-language support in your Django admin interface, you'll need to make several configuration changes in your settings. First, add the `django.middleware.locale.LocaleMiddleware` to your `MIDDLEWARE` setting - this middleware handles language selection based on user preferences. Next, enable internationalization by setting `USE_I18N = True`. You'll also need to specify your default language using `LANGUAGE_CODE` and define the available languages in the `LANGUAGES` setting. Once you've made these configuration changes, your Django admin site will be fully prepared to handle multiple languages and provide language-switching capabilities to your users.
 
-[![Unfold site dropdown](/static/docs/configuration/unfold-multilanguage.webp)](/static/docs/configuration/unfold-multilanguage.webp)
+[![Tabler site dropdown](/static/docs/configuration/tabler-multilanguage.webp)](/static/docs/configuration/tabler-multilanguage.webp)
 
 ```python
 # settings.py
@@ -47,19 +47,19 @@ urlpatterns = (
 )
 ```
 
-To display the language selector in the admin, you need to add `UNFOLD = {"SHOW_LANGUAGES": True,}` to your `settings.py` file. The language selector will be displayed in the top right corner of the admin.
+To display the language selector in the admin, you need to add `TABLER = {"SHOW_LANGUAGES": True,}` to your `settings.py` file. The language selector will be displayed in the top right corner of the admin.
 
 ```python
 # settings.py
 
-UNFOLD = {
+TABLER = {
     "SHOW_LANGUAGES": True,
 }
 ```
 
 ## Overriding language options
 
-By default, Django Unfold will automatically detect and display all available languages configured in your Django project's `LANGUAGES` setting. However, there are scenarios where you might want to customize which languages appear in the language selector or how they are presented to users. Django Unfold provides flexible configuration options that allow you to override the default language detection behavior and provide your own custom list of languages for the navigation interface.
+By default, Django Tabler will automatically detect and display all available languages configured in your Django project's `LANGUAGES` setting. However, there are scenarios where you might want to customize which languages appear in the language selector or how they are presented to users. Django Tabler provides flexible configuration options that allow you to override the default language detection behavior and provide your own custom list of languages for the navigation interface.
 
 This customization capability is particularly useful when you want to:
 
@@ -74,7 +74,7 @@ The language override functionality gives you complete control over both the lan
 ```python
 from django.utils.translation import get_language_info
 
-UNFOLD = {
+TABLER = {
     "LANGUAGES": {
         # Hardcoded list of languages
         "navigation": [

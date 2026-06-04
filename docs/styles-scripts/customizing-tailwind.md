@@ -1,16 +1,16 @@
 ---
 title: Customizing Tailwind stylesheet
 order: 1
-description: Configure and customize Tailwind CSS in your Django project to match Unfold's design system, with detailed steps for color schemes, dark mode support, and component styling for a cohesive admin interface.
+description: Configure and customize Tailwind CSS in your Django project to match Tabler's design system, with detailed steps for color schemes, dark mode support, and component styling for a cohesive admin interface.
 ---
 
 # Loading Tailwind stylesheet in Django project
 
 When creating a custom dashboard or adding custom components, you may need to add your own styles to provide styling for new elements. The way styles can be loaded is described in the previous section. Once the styles are loaded, you can write CSS selectors with properties. This is sufficient if you don't need to use Tailwind.
 
-For Unfold version 0.56 and above, we strongly recommend writing your own custom CSS styles directly rather than attempting to set up and configure Tailwind in your project. This approach is simpler, more maintainable, and helps avoid potential conflicts with Unfold's built-in Tailwind configuration. By writing custom CSS, you maintain full control over your styling while ensuring compatibility with Unfold's existing design system.
+For Tabler version 0.56 and above, we strongly recommend writing your own custom CSS styles directly rather than attempting to set up and configure Tailwind in your project. This approach is simpler, more maintainable, and helps avoid potential conflicts with Tabler's built-in Tailwind configuration. By writing custom CSS, you maintain full control over your styling while ensuring compatibility with Tabler's existing design system.
 
-## Tailwind 4.x for Unfold 0.57+
+## Tailwind 4.x for Tabler 0.57+
 
 Tailwind 4 introduces a significant change in how configuration is managed. Unlike previous versions that relied on a separate `tailwind.config.js` file, Tailwind 4 consolidates all settings and configurations directly within your main CSS file. This new approach simplifies the setup process and provides a more streamlined development experience.
 
@@ -29,7 +29,7 @@ Create a new `styles.css` file in your project directory and add a single import
 @import 'tailwindcss';
 ```
 
-After setting up your configuration, compile the styles using the CLI tool. The resulting CSS file can then be added to your `UNFOLD["STYLES"]` settings to apply your custom Tailwind styles across the admin interface.
+After setting up your configuration, compile the styles using the CLI tool. The resulting CSS file can then be added to your `TABLER["STYLES"]` settings to apply your custom Tailwind styles across the admin interface.
 
 ```sh
 npx @tailwindcss/cli -i styles.css -o your_project/static/css/styles.css --minify
@@ -41,7 +41,7 @@ npx @tailwindcss/cli -i styles.css -o your_project/static/css/styles.css --minif
 from django.templatetags.static import static
 
 
-UNFOLD = {
+TABLER = {
     "STYLES": [
         lambda request: static("css/styles.css"),
     ],
@@ -50,7 +50,7 @@ UNFOLD = {
 
 
 
-## Tailwind 3.x for Unfold below 0.56
+## Tailwind 3.x for Tabler below 0.56
 
 Before starting with the Tailwind configuration at the project level, you need to install Tailwind CSS into your project by running `npm install tailwindcss` in the project directory. Don't forget to add `package.json` and `package-lock.json` to your repository.
 
@@ -66,7 +66,7 @@ module.exports = {
   content: ["./your_project/**/*.{html,py,js}"],
   theme: {
     extend: {
-      // Colors that match with UNFOLD["COLORS"] settings
+      // Colors that match with TABLER["COLORS"] settings
       colors: {
         base: {
           50: "rgb(var(--color-base-50) / <alpha-value>)",
@@ -123,7 +123,7 @@ Next, create a `styles.css` file in your project's root directory. This file wil
 }
 ```
 
-Once the configuration file is set up, you can compile the styles which can be loaded into the admin using the **STYLES** key in the **UNFOLD** dictionary.
+Once the configuration file is set up, you can compile the styles which can be loaded into the admin using the **STYLES** key in the **TABLER** dictionary.
 
 ```bash
 # One-time build with minified output

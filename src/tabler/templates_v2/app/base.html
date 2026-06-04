@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="{{ lang | default('en') }}" data-bs-theme="{{ theme | default('light') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>{% block title %}{{ site_title | default('Admin') }}{% endblock %}</title>
+  <!-- Tabler CSS -->
+  <link rel="stylesheet" href="{{ static('tabler/css/tabler.min.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  {% block body %}
+  <div class="page">
+    {% block page %}{% endblock %}
+  </div>
+  {% endblock %}
+  <!-- Tabler JS (Bootstrap 5) -->
+  <script src="{{ static('tabler/js/tabler.min.js') }}" defer></script>
+  <!-- HTMX for partial updates -->
+  <script src="{{ static('tabler/js/htmx.js') }}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

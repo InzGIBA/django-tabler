@@ -1,19 +1,19 @@
 ---
 title: Loading styles and scripts
 order: 0
-description: Configure and manage custom CSS and JavaScript files in Django Unfold admin interface through settings.py, with guidance on static file handling and deployment best practices.
+description: Configure and manage custom CSS and JavaScript files in Django Tabler admin interface through settings.py, with guidance on static file handling and deployment best practices.
 ---
 
 # Loading styles and scripts
 
-Custom styles, such as those needed for a custom dashboard, can be loaded by configuring the **STYLES** key within the **UNFOLD** dictionary in your settings.py file. This key accepts a list of either strings or lambda functions, and the specified files will be loaded across all pages. For JavaScript files, you can use the same approach by utilizing the **SCRIPTS** key.
+Custom styles, such as those needed for a custom dashboard, can be loaded by configuring the **STYLES** key within the **TABLER** dictionary in your settings.py file. This key accepts a list of either strings or lambda functions, and the specified files will be loaded across all pages. For JavaScript files, you can use the same approach by utilizing the **SCRIPTS** key.
 
 ```python
 # settings.py
 
 from django.templatetags.static import static
 
-UNFOLD = {
+TABLER = {
     "STYLES": [
         lambda request: static("css/styles.css"),
     ],
