@@ -88,7 +88,8 @@ def test_actions_list_restores_selected_action(admin_client):
 
     assert 'x-init="action = $el.value"' in content
     assert 'x-on:pageshow.window="action = $el.value"' in content
-    assert '<button type="submit" x-show="action"' in content
+    assert 'type="submit"' in content
+    assert 'x-show="action"' in content
 
 
 @pytest.mark.django_db
@@ -284,7 +285,7 @@ def test_actions_row_variant(client, admin_user):
         response.content.decode(),
     )
     assert button is not None
-    assert "bg-green-600" in button.group(0)
+    assert "btn-success" in button.group(0)
 
 
 @pytest.mark.django_db
@@ -683,7 +684,7 @@ def test_submit_line_variant(client, admin_user):
         response.content.decode(),
     )
     assert button is not None
-    assert "bg-green-600" in button.group(0)
+    assert "btn-success" in button.group(0)
 
 
 @pytest.mark.django_db

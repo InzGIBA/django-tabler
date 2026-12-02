@@ -1,0 +1,17 @@
+{
+	"name": "django-tabler",
+	"description": "Modern Django Admin based on Tabler.io",
+	"private": true,
+	"license": "MIT",
+	"scripts": {
+		"assets:install": "npm install",
+		"assets:copy": "npm run assets:copy:css && npm run assets:copy:js",
+		"assets:copy:css": "mkdir -p src/tabler/static/tabler/css && cp node_modules/@tabler/core/dist/css/tabler.min.css node_modules/@tabler/core/dist/css/tabler.rtl.min.css src/tabler/static/tabler/css/",
+		"assets:copy:js": "mkdir -p src/tabler/static/tabler/js && cp node_modules/@tabler/core/dist/js/tabler.min.js src/tabler/static/tabler/js/",
+		"styles:build": "cp src/tabler/styles.css src/tabler/static/tabler/css/styles.css"
+	},
+	"dependencies": {
+		"@tabler/core": "1.8.0",
+		"@tabler/icons": "3.55.0"
+	}
+}

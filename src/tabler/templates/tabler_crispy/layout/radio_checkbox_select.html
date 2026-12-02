@@ -1,17 +1,17 @@
 {% load crispy_forms_filters l10n %}
 
-<div class="flex flex-col gap-2 {% if field_class %}{{ field_class }}{% endif %}"{% if flat_attrs %} {{ flat_attrs }}{% endif %}>
+<div class="form-check-group d-flex flex-column gap-2{% if 'form-horizontal' in form_class %} pt-2{% endif %}{% if field.errors %} errors{% endif %}{% if field_class %} {{ field_class }}{% endif %}"{% if flat_attrs %} {{ flat_attrs }}{% endif %}>
     {% for group, options, index in field|optgroups %}
         {% if group %}
-            <strong>{{ group }}</strong>
+            <div class="form-label mb-0">{{ group }}</div>
         {% endif %}
 
         {% for option in options %}
-            <div>
-                <label for="{{ option.attrs.id }}" class="flex flex-row items-center gap-2">
-                    <input type="{{ option.type }}" class="{% if field.errors %}errors{% endif %} {% if option.type == "radio" %}{{ form_classes.radio }}{% else %}{{ form_classes.checkbox }}{% endif %}" name="{{ field.html_name }}" value="{{ option.value|unlocalize }}" {% include "tabler_crispy/layout/attrs.html" with widget=option %}>
+            <div class="form-check mb-0">
+                <label for="{{ option.attrs.id }}" class="form-check-label d-flex align-items-center gap-2 mb-0">
+                    <input type="{{ option.type }}" class="form-check-input{% if field.errors %} is-invalid{% endif %} {% if option.type == "radio" %}{{ form_classes.radio }}{% else %}{{ form_classes.checkbox }}{% endif %}" name="{{ field.html_name }}" value="{{ option.value|unlocalize }}" {% include "tabler_crispy/layout/attrs.html" with widget=option %}>
 
-                    {{ option.label|unlocalize }}
+                    <span>{{ option.label|unlocalize }}</span>
                 </label>
             </div>
         {% endfor %}

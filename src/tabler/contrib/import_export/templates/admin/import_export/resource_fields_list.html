@@ -13,10 +13,10 @@
                 {{ fields_list.0.1|join:", " }}
             </code>
         {% else %}
-            <div class="flex flex-col gap-1 mt-2">
+            <div class="d-flex flex-column gap-1 mt-2">
                 {% for resource, fields in fields_list %}
                     <div>
-                        <span class="font-semibold">{{ resource }}</span>:
+                        <span class="fw-medium">{{ resource }}</span>:
                         <code>
                             {{ fields|join:", " }}
                         </code>

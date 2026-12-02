@@ -2,13 +2,14 @@
 FSD-aware Template Loader for Minijinja.
 Discovers templates following Feature-Sliced Design directory structure.
 """
+
 import os
 from pathlib import Path
+
 from django.apps import apps
 
-
 # FSD layer order (for resolution priority)
-FSD_LAYERS = ['app', 'pages', 'widgets', 'features', 'entities', 'shared']
+FSD_LAYERS = ["app", "pages", "widgets", "features", "entities", "shared"]
 
 
 class FSDTemplateLoader:
@@ -29,7 +30,7 @@ class FSDTemplateLoader:
             dirs = list(self.dirs)
             if self.app_dirs:
                 for app_config in apps.get_app_configs():
-                    template_dir = os.path.join(app_config.path, 'templates')
+                    template_dir = os.path.join(app_config.path, "templates")
                     if os.path.isdir(template_dir):
                         dirs.append(template_dir)
             self._template_dirs = dirs
@@ -43,7 +44,7 @@ class FSDTemplateLoader:
         for template_dir in self.template_dirs:
             filepath = os.path.join(template_dir, template_name)
             if os.path.isfile(filepath):
-                with open(filepath, 'r', encoding='utf-8') as f:
+                with open(filepath, encoding="utf-8") as f:
                     return f.read()
         return None
 
@@ -53,18 +54,18 @@ class FSDTemplateLoader:
         Yields (template_name, source) tuples.
         """
         seen = set()
-        for template_dir in self.template_dirs:
-            template_dir = Path(template_dir)
+        for raw_dir in self.template_dirs:
+            template_dir = Path(raw_dir)
             if not template_dir.exists():
                 continue
-            for filepath in template_dir.rglob('*.html'):
+            for filepath in template_dir.rglob("*.html"):
                 # Template name is relative to the template directory
                 name = str(filepath.relative_to(template_dir))
                 # Normalize path separators
-                name = name.replace(os.sep, '/')
+                name = name.replace(os.sep, "/")
                 if name not in seen:
                     seen.add(name)
-                    with open(filepath, 'r', encoding='utf-8') as f:
+                    with open(filepath, encoding="utf-8") as f:
                         yield name, f.read()
 
     def validate_fsd_import(self, from_template, to_template):
@@ -86,7 +87,7 @@ class FSDTemplateLoader:
 
     def _get_layer(self, template_name):
         """Extract FSD layer from template path."""
-        parts = template_name.split('/')
+        parts = template_name.split("/")
         if parts and parts[0] in FSD_LAYERS:
             return parts[0]
         return None

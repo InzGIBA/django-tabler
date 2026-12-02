@@ -325,7 +325,7 @@ def test_navigation_badge_rendered(admin_client):
     response = admin_client.get(reverse("admin:index"))
     assert response.status_code == HTTPStatus.OK
     assert "hello badge" in response.content.decode()
-    assert "sidebar-badge" in response.content.decode()
+    assert "nav-badge" in response.content.decode()
 
 
 @override_settings(
@@ -352,7 +352,7 @@ def test_navigation_badge_string_properly_rendered(admin_client):
     response = admin_client.get(reverse("admin:index"))
     assert response.status_code == HTTPStatus.OK
     assert "badge callback" in response.content.decode()
-    assert "sidebar-badge" in response.content.decode()
+    assert "nav-badge" in response.content.decode()
 
 
 @override_settings(
@@ -561,5 +561,5 @@ def test_navigation_subnavigation_rendered(admin_client):
     assert "Parent Title" in content
     assert "Visible Subitem" in content
     assert "Hidden Subitem" not in content
-    assert "x-data=\"{'subnavigationOpen':" in content
-    assert "subnavigationOpen = !subnavigationOpen" in content
+    assert 'data-bs-toggle="dropdown"' in content
+    assert "nav-link-title" in content

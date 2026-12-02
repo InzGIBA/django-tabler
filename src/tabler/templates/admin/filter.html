@@ -1,8 +1,8 @@
 {% load i18n tabler %}
 
-<div class="flex gap-2 {% if horizontal %}flex-row items-center{% else %}flex-col{% endif %}">
+<div class="changelist-filter-item">
     {% if not horizontal %}
-        <h3 class="font-semibold text-important">
+        <h6 class="subheader mb-2">
             {% if has_label %}
                 {% if label %}
                     {{ label }}
@@ -10,7 +10,7 @@
             {% else %}
                 {% blocktranslate with filter_title=title %} By {{ filter_title }} {% endblocktranslate %}
             {% endif %}
-        </h3>
+        </h6>
     {% endif %}
 
     {% for choice in choices %}
@@ -20,46 +20,38 @@
     {% endfor %}
 
     {% if horizontal %}
-        <nav class="border border-base-200 flex flex-col font-medium shadow-xs gap-0.5 p-1 rounded-default text-important w-full dark:border-base-700 md:w-auto lg:flex-row *:flex *:flex-row *:gap-1 *:font-medium *:whitespace-nowrap *:items-center *:px-2.5 *:py-[4px] *:rounded-default *:hover:bg-base-50 *:dark:hover:bg-white/[.06] [&>.active]:bg-base-100 [&>.active]:dark:bg-base-700 [&>.active]:hover:bg-base-100 [&>.active]:dark:hover:bg-base-700">
+        <nav class="nav nav-pills nav-pills-sm">
             {% if has_label %}
                 {% if label %}
-                    <span class="font-semibold text-important hover:!bg-transparent">
-                        {{ label }}
-                    </span>
+                    <span class="nav-link disabled">{{ label }}</span>
                 {% endif %}
             {% else %}
-                <span class="font-semibold text-important hover:!bg-transparent">
-                    {% blocktranslate with filter_title=title %} By {{ filter_title }} {% endblocktranslate %}
-                </span>
+                <span class="nav-link disabled">{% blocktranslate with filter_title=title %} By {{ filter_title }} {% endblocktranslate %}</span>
             {% endif %}
 
             {% for choice in choices %}
-                <a href="{{ choice.query_string|iriencode }}" title="{{ choice.display }}" class="{% if choice.selected %}active{% endif %}">
+                <a href="{{ choice.query_string|iriencode }}" title="{{ choice.display }}" class="nav-link{% if choice.selected %} active{% endif %}">
                     {{ choice.display }}
                 </a>
             {% endfor %}
         </nav>
     {% else %}
         {% if spec|class_name == "BooleanFieldListFilter" or spec.horizontal %}
-            <ul class="border border-base-200 flex min-w-20 rounded-default shadow-xs text-default dark:border-base-700 w-full dark:bg-base-900">
+            <div class="btn-group w-100" role="group">
                 {% for choice in choices %}
-                    <li class="basis-1/3 border-e border-base-200 grow truncate last:border-e-0 dark:border-base-700 {% if choice.selected %}font-semibold text-primary-600 dark:text-primary-500 {% else %}hover:text-base-700 dark:hover:text-base-200{% endif %}">
-                        <a href="{{ choice.query_string|iriencode }}" title="{{ choice.display }}" class="block py-2 text-center hover:text-primary-600 dark:hover:text-primary-500">
-                            {{ choice.display }}
-                        </a>
-                    </li>
+                    <a href="{{ choice.query_string|iriencode }}" title="{{ choice.display }}" class="btn btn-sm{% if choice.selected %} btn-primary{% endif %} text-truncate">
+                        {{ choice.display }}
+                    </a>
                 {% endfor %}
-            </ul>
+            </div>
         {% else %}
-            <ul class="border border-base-200 flex rounded-default shadow-xs dark:border-base-700 dark:bg-base-900 {% if horizontal %}flex-row{% else %}flex-col{% endif %}">
+            <div class="list-group list-group-flush list-group-borderless">
                 {% for choice in choices %}
-                    <li class="border-base-200 dark:border-base-700 {% if horizontal %}border-r last:border-r-0{% else %}border-b last:border-b-0{% endif %} {% if choice.selected %}font-semibold text-primary-600 dark:text-primary-500 {% else %}hover:text-base-700 dark:hover:text-base-200{% endif %}">
-                        <a href="{{ choice.query_string|iriencode }}" title="{{ choice.display }}" class="block px-3 py-2 truncate hover:text-primary-600 dark:hover:text-primary-500">
-                            {{ choice.display }}
-                        </a>
-                    </li>
+                    <a href="{{ choice.query_string|iriencode }}" title="{{ choice.display }}" class="list-group-item list-group-item-action d-flex align-items-center{% if choice.selected %} active{% endif %}">
+                        <span class="text-truncate">{{ choice.display }}</span>
+                    </a>
                 {% endfor %}
-            </ul>
+            </div>
         {% endif %}
     {% endif %}
 </div>

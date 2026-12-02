@@ -41,7 +41,7 @@
 
             {% block form_top %}{% endblock %}
 
-            <div class="flex flex-col gap-6">
+            <div class="d-flex flex-column gap-3">
                 {% if is_popup %}
                     <input type="hidden" name="{{ is_popup_var }}" value="1">
                 {% endif %}
@@ -51,7 +51,7 @@
                 {% endif %}
 
                 {% if errors or adminform.form.non_field_errors %}
-                    <div class="flex flex-col gap-4 *:mb-0">
+                    <div class="d-flex flex-column gap-2">
                         {% include "tabler/helpers/messages/errornote.html" with errors=errors %}
                         {% include "tabler/helpers/messages/error.html" with errors=adminform.form.non_field_errors %}
                     </div>
@@ -92,7 +92,7 @@
         </form>
 
         {% if datasets and datasets|length > 0 %}
-            <div class="flex flex-col {% if errors or adminform.form.non_field_errors %}mt-6{% endif %}">
+            <div class="d-flex flex-column gap-3{% if errors or adminform.form.non_field_errors %} mt-3{% endif %}">
                 {% for dataset in datasets %}
                     {{ dataset.contents }}
                 {% endfor %}

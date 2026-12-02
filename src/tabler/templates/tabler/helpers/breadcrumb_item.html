@@ -1,7 +1,6 @@
-
-<li class="text-xs">
+<li class="breadcrumb-item{% if not link %} active{% endif %}">
     {% if link %}
-        <a href="{{ link }}">{{ name }}</a> <span class="mx-2 text-base-200 dark:text-base-600">/</span>
+        <a href="{{ link }}">{{ name }}</a>
     {% else %}
         {{ name }}
     {% endif %}

@@ -6,8 +6,8 @@
 
         {% include "admin/import_export/resource_fields_list.html" with import_or_export="import" %}
 
-        <fieldset class="border border-base-200 mb-8 rounded-default p-3 shadow-xs dark:border-base-800">
-            <div class="flex flex-col gap-3 mb-3 *:mb-0">
+        <fieldset class="card import-export-form">
+            <div class="card-body">
                 {% for field in form %}
                     {% if field.field.widget.attrs.readonly %}
                         {% include "tabler/helpers/field_readonly.html" with title=field.label value=field.field.value outline=1 %}
@@ -19,7 +19,7 @@
                 {% endfor %}
             </div>
 
-            <div class="border-t border-base-200 flex justify-end -mx-3 pt-3 px-3 dark:border-base-800">
+            <div class="card-footer d-flex justify-content-end">
                 {% component "tabler/components/button.html" with submit=1 %}
                     {% trans "Submit" %}
                 {% endcomponent %}

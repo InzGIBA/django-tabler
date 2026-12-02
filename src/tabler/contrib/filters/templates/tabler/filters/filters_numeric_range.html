@@ -1,16 +1,30 @@
-{% load i18n %}
+{% load i18n tabler %}
 
 {% with choices.0 as choice %}
-    <div class="flex flex-col">
-        <h3 class="font-semibold mb-2 text-font-important-light dark:text-font-important-dark">{% blocktranslate with filter_title=title %} By {{ filter_title }} {% endblocktranslate %}</h3>
+    {% capture as filter_title silent %}{% if has_label %}{% if label %}{{ label }}{% endif %}{% else %}{% blocktranslate with filter_title=title %} By {{ filter_title }} {% endblocktranslate %}{% endif %}{% endcapture %}
 
-        <div class="flex flex-row gap-4">
+    <div class="changelist-filter-item{% if horizontal %} d-flex flex-wrap align-items-center gap-2{% endif %}">
+        {% if filter_title|cut:" " %}
+            {% if horizontal %}
+                <span class="subheader mb-0">{{ filter_title }}</span>
+            {% else %}
+                <h6 class="subheader mb-2">{{ filter_title }}</h6>
+            {% endif %}
+        {% endif %}
+
+        <div class="changelist-filter-fields d-flex flex-wrap{% if not horizontal %} flex-nowrap w-100{% endif %} gap-2">
             {% for field in choice.form %}
-                <div class="group relative w-1/2{% if field.errors %} errors{% endif %}">
-                    {{ field }}
+                {% if field.label %}
+                    <div class="{% if not horizontal %}w-50{% endif %}">
+                        {% include "tabler/helpers/field.html" with field=field %}
+                    </div>
+                {% else %}
+                    <div class="flex-grow-1{% if not horizontal %} w-50{% endif %}{% if field.errors %} errors{% endif %}">
+                        {{ field }}
 
-                    {% include "tabler/helpers/form_errors.html" with errors=field.errors %}
-                </div>
+                        {% include "tabler/helpers/form_errors.html" with errors=field.errors %}
+                    </div>
+                {% endif %}
             {% endfor %}
         </div>
     </div>

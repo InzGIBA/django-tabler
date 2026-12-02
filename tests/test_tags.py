@@ -460,12 +460,12 @@ def test_tags_do_component():
 @pytest.mark.parametrize(
     "variant, css_class",
     [
-        (ActionVariant.DEFAULT, "bg-white"),
-        (ActionVariant.PRIMARY, "bg-primary-600"),
-        (ActionVariant.SUCCESS, "bg-green-600"),
-        (ActionVariant.INFO, "bg-blue-600"),
-        (ActionVariant.WARNING, "bg-orange-600"),
-        (ActionVariant.DANGER, "bg-red-600"),
+        (ActionVariant.DEFAULT, "btn "),
+        (ActionVariant.PRIMARY, "btn-primary"),
+        (ActionVariant.SUCCESS, "btn-success"),
+        (ActionVariant.INFO, "btn-info"),
+        (ActionVariant.WARNING, "btn-warning"),
+        (ActionVariant.DANGER, "btn-danger"),
     ],
 )
 def test_tags_do_component_button_variant(variant, css_class):
@@ -693,7 +693,7 @@ def test_tags_action_item_classes(rf):
         )
     )
 
-    assert "border-base-200" in response
+    assert "page-action" in response
 
 
 @pytest.mark.django_db
@@ -715,7 +715,7 @@ def test_tags_action_item_classes_existing_variant_as_string(rf):
         )
     )
 
-    assert "border-primary-700" in response
+    assert "page-action-primary" in response
 
 
 @pytest.mark.django_db
@@ -737,7 +737,7 @@ def test_tags_action_item_classes_non_existing_variant(rf):
         )
     )
 
-    assert "border-base-200" in response
+    assert "page-action" in response
 
 
 @pytest.mark.django_db
@@ -1402,13 +1402,13 @@ def test_tags_paginator_number(rf, user_factory):
 
     response = template.render(RequestContext(request, {"cl": cl, "i": 1}))
     assert (
-        '<span class="font-medium text-primary-600">1</span>'
+        '<li class="page-item active"><a class="page-link" href="#" onclick="return false;">1</a></li>'
         in response.replace("\n", "").strip()
     )
 
     response = template.render(RequestContext(request, {"cl": cl, "i": 2}))
     assert (
-        '<a href="?p=2" x-data x-on:click.prevent="window.location.href = $el.href + window.location.hash">2</a>'
+        '<a href="?p=2" class="page-link" x-data x-on:click.prevent="window.location.href = $el.href + window.location.hash">2</a></li>'
         in response
     )
 

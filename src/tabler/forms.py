@@ -53,24 +53,7 @@ class ActionForm(forms.Form):
         label="",
         widget=TablerAdminSelectWidget(
             {
-                "class": " ".join(
-                    [
-                        "group-[.changelist-actions]:appearance-none",
-                        "group-[.changelist-actions]:!bg-white/20",
-                        "group-[.changelist-actions]:font-medium",
-                        "group-[.changelist-actions]:grow",
-                        "group-[.changelist-actions]:px-2",
-                        "group-[.changelist-actions]:py-1",
-                        "group-[.changelist-actions]:pe-8",
-                        "group-[.changelist-actions]:rounded-default",
-                        "group-[.changelist-actions]:!text-current",
-                        "group-[.changelist-actions]:truncate",
-                        "group-[.changelist-actions]:!outline-primary-400",
-                        "group-[.changelist-actions]:dark:!outline-primary-700",
-                        "group-[.changelist-actions]:*:text-base-700",
-                        "group-[.changelist-actions]:lg:w-72",
-                    ]
-                ),
+                "class": "changelist-action-select",
                 "aria-label": _("Select action to run"),
                 "x-init": "action = $el.value",
                 "x-model": "action",
@@ -133,7 +116,7 @@ class UserChangeForm(BaseUserChangeForm):
             self.fields["password"].help_text = _(
                 "Raw passwords are not stored, so there is no way to see this "
                 "user’s password, but you can change the password using "
-                '<a href="{}" class="text-primary-600 dark:text-primary-500">this form</a>.'
+                '<a href="{}" class="link-primary">this form</a>.'
             )
 
             password = self.fields.get("password")

@@ -132,7 +132,8 @@ def test_tabler_admin_readonly_field_boolean(user_factory):
         is_first=True,
         model_admin=UserAdmin(get_user_model(), TablerAdminSite()),
     )
-    assert "check_small" in readonly_field.contents()
+    assert "status-dot" in readonly_field.contents()
+    assert "status-green" in readonly_field.contents()
 
 
 @pytest.mark.django_db
@@ -332,7 +333,7 @@ def test_tabler_admin_field():
     admin_field = TablerAdminField(form=ExampleForm(), field="username", is_first=True)
     assert (
         admin_field.label_tag()
-        == '<label class="block font-semibold mb-2 text-font-important-light text-sm dark:text-font-important-dark required" for="id_username">Username<span class="text-red-600 dark:text-red-500">*</span></label>'
+        == '<label class="form-label required" for="id_username">Username</label>'
     )
 
 

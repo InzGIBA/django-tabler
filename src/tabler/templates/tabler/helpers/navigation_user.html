@@ -1,36 +1,31 @@
-<div class="border-t border-base-200 px-6 py-3 relative dark:border-base-800 group-[.rail]:px-0" x-data="{ openUserLinks: false }">
-    <nav class="absolute bg-white border border-base-200 flex flex-col leading-none py-1 rounded-default shadow-lg bottom-[73px] left-3 right-3 z-50 dark:bg-base-800 dark:border-base-700 group-[.rail]:w-[260px]" x-cloak x-show="openUserLinks" x-transition x-on:click.outside="openUserLinks = false">
-        {% include "tabler/helpers/theme_switch.html" %}
+{% load i18n tabler %}
 
-        {% include "tabler/helpers/language_switch.html" %}
+<div class="navbar-footer">
+    <ul class="navbar-nav">
+        <li class="nav-item dropup">
+            <a href="#" class="nav-link" role="button" data-bs-toggle="dropdown" aria-label="{% trans 'Open user menu' %}">
+                {% include "tabler/helpers/avatar.html" with user=request.user size="sm" %}
 
-        {% if extra_userlinks %}
-            {{ extra_userlinks }}
-        {% endif %}
+                <div class="nav-link-title">
+                    <div class="text-truncate">{{ request.user.get_full_name|default:request.user.get_username }}</div>
 
-        {% include "tabler/helpers/account_links.html" %}
-    </nav>
-
-    <div class="cursor-pointer flex flex-row gap-3 items-center justify-center min-h-[64px] -mx-6 -my-3 px-6 py-3 hover:bg-base-100 dark:hover:bg-base-800 group-[.rail]:px-0 group-[.rail]:mx-0"
-         x-on:click="if (!$event.target.closest('a')) { openUserLinks = !openUserLinks }"
-         x-bind:class="{'bg-base-100 dark:bg-base-800': openUserLinks}">
-
-        {% include "tabler/helpers/avatar.html" with user=request.user %}
-
-        <div class="flex flex-col select-none min-w-0 group-[.rail]:hidden">
-            <div class="font-semibold text-important tracking-tight truncate">
-                {{ request.user.get_full_name|default:request.user.get_username }}
-            </div>
-
-            {% if request.user.email %}
-                <div class="text-subtle text-xs truncate">
-                    {{ request.user.email }}
+                    {% if request.user.email %}
+                        <div class="small text-secondary text-truncate">{{ request.user.email }}</div>
+                    {% endif %}
                 </div>
-            {% endif %}
-        </div>
+            </a>
 
-        <span class="material-symbols-outlined group-[.rail]:hidden ml-auto select-none text-font-default-light dark:text-font-default-dark rtl:ml-0 rtl:mr-auto">
-            unfold_more
-        </span>
-    </div>
+            <div class="dropdown-menu">
+                {% include "tabler/helpers/theme_switch.html" %}
+
+                {% include "tabler/helpers/language_switch.html" %}
+
+                {% if extra_userlinks %}
+                    {{ extra_userlinks }}
+                {% endif %}
+
+                {% include "tabler/helpers/account_links.html" %}
+            </div>
+        </li>
+    </ul>
 </div>

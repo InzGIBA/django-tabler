@@ -3,32 +3,34 @@
 {% load admin_list i18n tabler %}
 
 {% block base %}
-    <div id="page" class="flex max-w-full min-h-screen {% element_classes 'page' %}">
+    <div id="page" class="page{% if is_popup %} page-popup{% endif %}{% element_classes 'page' %}">
         {% if not is_popup and is_nav_sidebar_enabled %}
             {% block nav-sidebar %}
                 {% include "admin/nav_sidebar.html" %}
             {% endblock %}
+
+            {% if sidebar_show_all_applications %}
+                {% include "tabler/helpers/app_list_offcanvas.html" with app_list=available_apps %}
+            {% endif %}
         {% endif %}
 
-        <div id="main" class="bg-white flex flex-col grow min-w-0 dark:bg-base-900 {% element_classes 'main' %} {% if is_popup %}pt-4{% endif %}">
+        {% if not is_popup %}
             {% block header %}
-                {% if not is_popup %}
-                    {% include "tabler/helpers/header.html" %}
-                {% endif %}
+                {% include "tabler/helpers/header.html" %}
+            {% endblock %}
+        {% endif %}
+
+        <div id="main" class="page-wrapper">
+            {% block page_header %}
+                {% include "tabler/helpers/page_header.html" %}
             {% endblock %}
 
-            {% block messages %}
-                {% if messages %}
-                    <div class="px-4">
-                        <div class="{% if not cl.model_admin.list_fullwidth and is_fullwidth != "1" %}container{% endif %} mx-auto {% element_classes 'messages' %}">
-                            {% include "tabler/helpers/messages.html" %}
-                        </div>
-                    </div>
-                {% endif %}
-            {% endblock messages %}
+            <div class="page-body">
+                <div id="content" class="{% container_class %} {% block coltype %}colM{% endblock %} {% element_classes 'content' %}">
+                    {% block messages %}
+                        {% include "tabler/helpers/messages.html" %}
+                    {% endblock messages %}
 
-            <div class="@container px-4 pb-4 grow">
-                <div id="content" class="{% if not cl.model_admin.list_fullwidth and is_fullwidth != "1" and not is_popup %}container{% endif %} mx-auto {% block coltype %}colM{% endblock %} {% element_classes 'content' %}">
                     {% if cl %}
                         {% tab_list "changelist" cl.opts %}
                     {% elif opts %}
@@ -45,7 +47,9 @@
                 </div>
             </div>
 
-            {% block footer %}{% endblock %}
+            <div class="{% container_class %}">
+                {% block footer %}{% endblock %}
+            </div>
         </div>
     </div>
 {% endblock %}

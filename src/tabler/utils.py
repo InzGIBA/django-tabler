@@ -164,8 +164,8 @@ def prettify_json(data: Any, encoder: Any) -> SafeString | None:
     response = json.dumps(data, sort_keys=True, indent=4, cls=encoder)
 
     return mark_safe(
-        f'<div class="block dark:hidden">{format_response(response, "colorful")}</div>'
-        f'<div class="hidden dark:block">{format_response(response, "monokai")}</div>'
+        f'<div class="d-block hide-theme-dark">{format_response(response, "colorful")}</div>'
+        f'<div class="d-block hide-theme-light">{format_response(response, "monokai")}</div>'
     )
 
 
@@ -187,8 +187,8 @@ def prettify_traceback(traceback: str) -> SafeString | None:
         return highlight(response, PythonTracebackLexer(), formatter)
 
     return mark_safe(
-        f'<div class="block dark:hidden">{format_response(traceback, "colorful")}</div>'
-        f'<div class="hidden dark:block">{format_response(traceback, "monokai")}</div>'
+        f'<div class="d-block hide-theme-dark">{format_response(traceback, "colorful")}</div>'
+        f'<div class="d-block hide-theme-light">{format_response(traceback, "monokai")}</div>'
     )
 
 

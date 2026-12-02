@@ -1,11 +1,15 @@
 {% load tabler tabler_list i18n %}
 
-<div class="flex flex-row gap-4">
-    <a {% if cl.page_num != 1 %}href="{% infinite_paginator_url cl cl.page_num|add:-1 %}"{% endif %} class="{% if cl.page_num != 1 %}hover:text-primary-600 dark:hover:text-primary-500{% else %}text-subtle{% endif %}">
+<ul class="pagination pagination-sm m-0">
+    <li class="page-item{% if cl.page_num == 1 %} disabled{% endif %}">
+        {% if cl.page_num != 1 %}<a class="page-link" href="{% infinite_paginator_url cl cl.page_num|add:-1 %}">{% else %}<span class="page-link">{% endif %}
         {% trans "Previous" %}
-    </a>
+        {% if cl.page_num != 1 %}</a>{% else %}</span>{% endif %}
+    </li>
 
-    <a {% if cl.result_list|length == cl.paginator.per_page %}href="{% infinite_paginator_url cl cl.page_num|add:1 %}"{% endif %} class="{% if cl.result_list|length and cl.result_list|length == cl.paginator.per_page %}hover:text-primary-600 dark:hover:text-primary-500{% else %}text-subtle{% endif %}">
+    <li class="page-item{% if cl.result_list|length != cl.paginator.per_page %} disabled{% endif %}">
+        {% if cl.result_list|length == cl.paginator.per_page %}<a class="page-link" href="{% infinite_paginator_url cl cl.page_num|add:1 %}">{% else %}<span class="page-link">{% endif %}
         {% trans "Next" %}
-    </a>
-</div>
+        {% if cl.result_list|length == cl.paginator.per_page %}</a>{% else %}</span>{% endif %}
+    </li>
+</ul>

@@ -227,12 +227,12 @@ class TablerAdminField(helpers.AdminField):
             classes.append("required")
 
         attrs: dict[str, str | bool] = {"class": " ".join(classes)} if classes else {}
-        required = mark_safe('<span class="text-red-600 dark:text-red-500">*</span>')
 
+        # The asterisk is drawn by Tabler via the `required` class on the label.
         return self.field.label_tag(
             contents=mark_safe(contents),
             attrs=attrs,
-            label_suffix=required if self.field.field.required else "",
+            label_suffix="",
         )
 
 

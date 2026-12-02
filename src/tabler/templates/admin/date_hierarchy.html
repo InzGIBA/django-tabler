@@ -1,12 +1,14 @@
+{% load i18n tabler %}
+
 {% if show %}
-    <div class="mb-4">
-        <ul class="toplinks flex flex-wrap -mx-2">
+    <nav class="date-hierarchy" aria-label="{% trans 'Date hierarchy' %}">
+        <ul class="list-inline list-inline-dots m-0 d-flex flex-wrap align-items-center">
             {% block date-hierarchy-toplinks %}
                 {% block date-hierarchy-back %}
                     {% if back %}
-                        <li class="date-back px-2">
-                            <a href="{{ back.link }}" class="flex group items-center hover:text-primary-600 dark:hover:text-primary-500">
-                                <span class="material-symbols-outlined md-16 mr-2 text-base-400 group-hover:text-primary-600 dark:group-hover:text-primary-500 rtl:mr-0 rtl:ml-2 rtl:-scale-x-100">arrow_back</span> {{ back.title }}
+                        <li class="date-back list-inline-item">
+                            <a href="{{ back.link }}" class="d-inline-flex align-items-center">
+                                {% tabler_icon "arrow-left" css_class="icon-inline me-1" %}{{ back.title }}
                             </a>
                         </li>
                     {% endif %}
@@ -14,20 +16,16 @@
 
                 {% block date-hierarchy-choices %}
                     {% for choice in choices %}
-                        <li class="px-2">
+                        <li class="list-inline-item">
                             {% if choice.link %}
-                                <a href="{{ choice.link }}" class="hover:text-primary-600 dark:hover:text-primary-500">
-                            {% endif %}
-
-                            {{ choice.title }}
-
-                            {% if choice.link %}
-                                </a>
+                                <a href="{{ choice.link }}">{{ choice.title }}</a>
+                            {% else %}
+                                <span class="text-secondary">{{ choice.title }}</span>
                             {% endif %}
                         </li>
                     {% endfor %}
                 {% endblock %}
             {% endblock %}
         </ul>
-    </div>
+    </nav>
 {% endif %}

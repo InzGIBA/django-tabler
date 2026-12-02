@@ -16,9 +16,9 @@
   {% if label %}
     <label class="form-label{% if required %} required{% endif %}" for="id_{{ name }}">{{ label }}</label>
   {% endif %}
-  <input type="{{ type | default('text') }}" 
-         class="form-control{% if error %} is-invalid{% endif %}" 
-         name="{{ name }}" 
+  <input type="{{ type | default('text') }}"
+         class="form-control{% if error %} is-invalid{% endif %}"
+         name="{{ name }}"
          id="id_{{ name }}"
          value="{{ value | default('') }}"
          {% if placeholder %}placeholder="{{ placeholder }}"{% endif %}

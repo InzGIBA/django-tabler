@@ -1,5 +1,5 @@
 {% load tabler %}
 
-<label for="{{ field.id_for_label }}" class="block {% if field.field.widget|class_name != "TablerBooleanWidget" %}font-semibold text-important whitespace-nowrap{% endif %}">
-    {% if has_label %}{% if label %}{{ label }}{% endif %}{% else %}{{ field.label }}{% endif %}{% if field.field.required %}<span class="text-red-600 dark:text-red-500">*</span>{% endif %}
+<label for="{{ field.id_for_label }}" class="{% if field.field.widget|class_name != "TablerBooleanWidget" %}form-label{% else %}form-check-label{% endif %}{% if field.field.required %} required{% endif %}">
+    {% if has_label %}{% if label %}{{ label }}{% endif %}{% else %}{{ field.label }}{% endif %}
 </label>

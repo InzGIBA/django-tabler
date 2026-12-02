@@ -142,7 +142,7 @@ class FormFieldModelAdminMixin(BaseModelAdmin):
                 request,
                 format_html(
                     _(
-                        'Field <strong class="font-semibold">{field_name}</strong> is not an autocomplete field. Please add it to the `autocomplete_fields` list.'
+                        'Field <strong class="fw-semibold">{field_name}</strong> is not an autocomplete field. Please add it to the `autocomplete_fields` list.'
                     ),  # ty:ignore[invalid-argument-type]
                     field_name=missing_field,
                 ),

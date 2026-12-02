@@ -1,41 +1,51 @@
 {% load tabler %}
 
-<fieldset class="module relative {% if stacked == 1 %}border-s border-base-200 ms-3 dark:before:bg-striped-dark dark:border-base-800  before:content-[''] before:block before:h-full before:bg-striped before:absolute before:-start-3 before:top-0 before:w-3{% endif %} {% if fieldset.classes %} {{ fieldset.classes }}{% endif %}" {% if stacked != 1 %}x-show="activeTab == 'general'"{% endif %}>
-    {% if fieldset.is_collapsible %}<details><summary>{% endif %}
+{% if stacked == 1 %}
+    <fieldset class="form-fieldset form-fieldset-nested{% if fieldset.classes %} {{ fieldset.classes }}{% endif %}">
+        {% if fieldset.is_collapsible %}<details>{% endif %}
 
-    {% if stacked == 1 %}
         {% if fieldset.name or fieldset.description %}
-            <div class="bg-base-50 border-b border-base-200 flex flex-row gap-3 px-3 py-2 dark:border-base-800 dark:bg-white/[.02] {% if forloop.counter0 > 0 %}border-t{% endif %}">
-                {% if fieldset.name %}
-                    <h2 class="font-semibold text-important {% if fieldset.is_collapsible %}cursor-pointer{% endif %}">
-                        {{ fieldset.name }}
-                    </h2>
-                {% endif %}
+            {% if fieldset.is_collapsible %}<summary class="form-fieldset-nested-header">{% else %}<div class="form-fieldset-nested-header">{% endif %}
+            {% if fieldset.name %}
+                <span class="form-fieldset-title">{{ fieldset.name }}</span>
+            {% endif %}
 
-                {% if fieldset.description %}
-                    <div class="leading-relaxed max-w-4xl text-subtle">
-                        {{ fieldset.description|safe }}
-                    </div>
-                {% endif %}
-            </div>
+            {% if fieldset.description %}
+                <span class="form-fieldset-description text-secondary">{{ fieldset.description|safe }}</span>
+            {% endif %}
+            {% if fieldset.is_collapsible %}</summary>{% else %}</div>{% endif %}
         {% endif %}
-    {% elif fieldset.name and "tab" not in fieldset.classes %}
-        {% include "tabler/helpers/inline_heading.html" with title=fieldset.name clickable=fieldset.is_collapsible %}
-    {% endif %}
 
-    {% if fieldset.is_collapsible %}</summary>{% endif %}
-
-    {% if stacked != 1 and fieldset.description %}
-        <div class="leading-relaxed max-w-4xl text-subtle {% if fieldset_tab %}mt-3 px-3{% else %}mb-4{% endif %}">
-            {{ fieldset.description|safe }}
+        <div class="{% fieldset_rows_classes %}">
+            {% for line in fieldset %}
+                {% include "tabler/helpers/fieldset_row.html" %}
+            {% endfor %}
         </div>
-    {% endif %}
 
-    <div class="{% fieldset_rows_classes %}">
-        {% for line in fieldset %}
-            {% include "tabler/helpers/fieldset_row.html" %}
-        {% endfor %}
-    </div>
+        {% if fieldset.name and fieldset.is_collapsible %}</details>{% endif %}
+    </fieldset>
+{% else %}
+    <fieldset class="form-fieldset card{% if fieldset_tab %} card-tabpane{% endif %}{% if fieldset.classes %} {{ fieldset.classes }}{% endif %}" {% if stacked != 1 %}x-show="activeTab == 'general'"{% endif %}>
+        {% if fieldset.is_collapsible %}<details>{% endif %}
 
-    {% if fieldset.name and fieldset.is_collapsible %}</details>{% endif %}
-</fieldset>
+        {% if fieldset.name and "tab" not in fieldset.classes or fieldset.description %}
+            {% if fieldset.is_collapsible %}<summary class="card-header form-fieldset-header">{% else %}<div class="card-header form-fieldset-header">{% endif %}
+            {% if fieldset.name and "tab" not in fieldset.classes %}
+                <h2 class="card-title">{{ fieldset.name|capfirst }}</h2>
+            {% endif %}
+
+            {% if fieldset.description %}
+                <div class="card-subtitle text-secondary">{{ fieldset.description|safe }}</div>
+            {% endif %}
+            {% if fieldset.is_collapsible %}</summary>{% else %}</div>{% endif %}
+        {% endif %}
+
+        <div class="card-body {% if not fieldset.description %}pt-3{% endif %} {% fieldset_rows_classes %}">
+            {% for line in fieldset %}
+                {% include "tabler/helpers/fieldset_row.html" %}
+            {% endfor %}
+        </div>
+
+        {% if fieldset.is_collapsible %}</details>{% endif %}
+    </fieldset>
+{% endif %}

@@ -1,18 +1,18 @@
 {% load admin_urls i18n import_export_tags tabler %}
 
 {% block confirm_import_form %}
-    <form action="{% url opts|admin_urlname:"process_import" %}" method="post">
+    <form action="{% url opts|admin_urlname:"process_import" %}" method="post" class="import-export-confirm">
         {% csrf_token %}
 
         {{ confirm_form.as_p }}
 
         {% capture as message silent %}
-            <div class="flex flex-row gap-1">
-                <p class="grow">
+            <div class="d-flex flex-wrap align-items-center gap-2 w-100">
+                <p class="mb-0 flex-grow-1">
                     {% trans "Below is a preview of data to be imported. If you are satisfied with the results, click 'Confirm import'" %}
                 </p>
 
-                {% component "tabler/components/button.html" with submit=1 variant="primary" class="ml-auto -mr-1.5 -my-1" size="xs" %}
+                {% component "tabler/components/button.html" with submit=1 variant="primary" class="ms-auto me-n4" size="xs" %}
                     {% trans "Confirm import" %}
                 {% endcomponent %}
             </div>

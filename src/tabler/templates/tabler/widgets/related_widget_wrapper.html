@@ -1,54 +1,43 @@
-{% load i18n static %}
+{% load i18n tabler %}
 
-<div class="flex-col items-center w-full">
-    <div class="flex flex-row related-widget-wrapper" data-id="related-widget-wrapper-{{ name }}" {% if not model_has_limit_choices_to %} data-model-ref="{{ model }}"{% endif %}>
+<div class="form-widget-related d-flex flex-column w-100">
+    <div class="related-widget-wrapper d-flex align-items-center gap-2 flex-grow-1" data-id="related-widget-wrapper-{{ name }}" {% if not model_has_limit_choices_to %} data-model-ref="{{ model }}"{% endif %}>
         {{ rendered_widget }}
 
         {% block links %}
             {% spaceless %}
                 {% if not is_hidden %}
                     {% if can_add_related or can_change_related or can_delete_related or can_view_related %}
-                        <div x-data="{ openRelatedWidgetWrapper: false }">
-                            <div class="bg-white border border-base-200 cursor-pointer flex items-center h-[38px] justify-center ms-2 rounded-default select-none shadow-xs shrink-0 text-base-400 text-sm w-[38px] hover:text-base-700 dark:bg-base-900 dark:border-base-700 dark:text-base-500 dark:hover:text-base-200 focus:outline-2 focus:-outline-offset-2 focus:outline-primary-600"
-                                 x-ref="relatedWidgetWrapper{{ name }}"
-                                 x-on:click="openRelatedWidgetWrapper = !openRelatedWidgetWrapper">
-                                <span class="material-symbols-outlined">more_vert</span>
+                        <div class="dropdown">
+                            <button type="button" class="btn btn-icon" data-bs-toggle="dropdown" aria-label="{% blocktranslate with model_name=model %}Actions for selected {{ model_name }}{% endblocktranslate %}">
+                                {% tabler_icon "dots-vertical" %}
+                            </button>
+
+                            <div class="dropdown-menu dropdown-menu-end" id="related-widget-wrapper-{{ name }}">
+                                {% if can_change_related %}
+                                    <a class="dropdown-item related-widget-wrapper-link change-related" id="change_id_{{ name }}" data-href-template="{{ change_related_template_url }}?{{ url_params }}" data-popup="yes" title="{% blocktranslate %}Change selected {{ model }}{% endblocktranslate %}">
+                                        {% tabler_icon "pencil" css_class="dropdown-item-icon" %} {% blocktranslate %}Change selected {{ model }}{% endblocktranslate %}
+                                    </a>
+                                {% endif %}
+
+                                {% if can_add_related %}
+                                    <a class="dropdown-item related-widget-wrapper-link add-related" data-popup="yes" id="add_id_{{ name }}" href="{{ add_related_url }}?{{ url_params }}" title="{% blocktranslate %}Add another {{ model }}{% endblocktranslate %}">
+                                        {% tabler_icon "plus" css_class="dropdown-item-icon" %} {% blocktranslate %}Add another {{ model }}{% endblocktranslate %}
+                                    </a>
+                                {% endif %}
+
+                                {% if can_view_related %}
+                                    <a class="dropdown-item related-widget-wrapper-link view-related" id="view_id_{{ name }}" data-href-template="{{ change_related_template_url }}?{{ view_related_url_params }}" title="{% blocktranslate %}View selected {{ model }}{% endblocktranslate %}">
+                                        {% tabler_icon "eye" css_class="dropdown-item-icon" %} {% blocktranslate %}View selected {{ model }}{% endblocktranslate %}
+                                    </a>
+                                {% endif %}
+
+                                {% if can_delete_related %}
+                                    <a class="dropdown-item related-widget-wrapper-link delete-related text-danger" id="delete_id_{{ name }}" data-href-template="{{ delete_related_template_url }}?{{ url_params }}" data-popup="yes" title="{% blocktranslate %}Delete selected {{ model }}{% endblocktranslate %}">
+                                        {% tabler_icon "trash" css_class="dropdown-item-icon" %} {% blocktranslate %}Delete selected {{ model }}{% endblocktranslate %}
+                                    </a>
+                                {% endif %}
                             </div>
-
-                            <template x-teleport="body">
-                                <nav class="bg-white border border-base-200 flex flex-col py-1 rounded-default shadow-lg top-7 z-50 w-56 dark:bg-base-800 dark:border-base-700 *:opacity-50 *:[&[href]]:opacity-100 *:flex *:items-center *:gap-2 *:mx-1 *:px-3 *:py-2 *:max-h-[30px] *:truncate *:rounded-default *:hover:bg-base-100 *:dark:hover:bg-base-700 *:dark:hover:text-base-200"
-                                     id="related-widget-wrapper-{{ name }}"
-                                     x-cloak
-                                     x-transition
-                                     x-on:click.outside="openRelatedWidgetWrapper = false"
-                                     x-on:keydown.escape="openRelatedWidgetWrapper = false"
-                                     x-anchor.bottom-end.offset.4="$refs['relatedWidgetWrapper{{ name }}']"
-                                     x-show="openRelatedWidgetWrapper">
-                                    {% if can_change_related %}
-                                        <a class=" related-widget-wrapper-link change-related" id="change_id_{{ name }}" data-href-template="{{ change_related_template_url }}?{{ url_params }}" data-popup="yes" title="{% blocktranslate %}Change selected {{ model }}{% endblocktranslate %}">
-                                            <span class="material-symbols-outlined -ml-1.5 text-icon rtl:ml-0 rtl:-mr-1.5">edit</span> <span class="grow truncate">{% blocktranslate %}Change selected {{ model }}{% endblocktranslate %}</span>
-                                        </a>
-                                    {% endif %}
-
-                                    {% if can_add_related %}
-                                        <a class="related-widget-wrapper-link add-related" data-popup="yes" id="add_id_{{ name }}" href="{{ add_related_url }}?{{ url_params }}" title="{% blocktranslate %}Add another {{ model }}{% endblocktranslate %}">
-                                            <span class="material-symbols-outlined -ml-1.5 text-icon rtl:ml-0 rtl:-mr-1.5">add</span> <span class="grow truncate">{% blocktranslate %}Add another {{ model }}{% endblocktranslate %}</span>
-                                        </a>
-                                    {% endif %}
-
-                                    {% if can_view_related %}
-                                        <a class="related-widget-wrapper-link view-related" id="view_id_{{ name }}" data-href-template="{{ change_related_template_url }}?{{ view_related_url_params }}" title="{% blocktranslate %}View selected {{ model }}{% endblocktranslate %}">
-                                            <span class="material-symbols-outlined -ml-1.5 text-icon rtl:ml-0 rtl:-mr-1.5">visibility</span> <span class="grow truncate">{% blocktranslate %}View selected {{ model }}{% endblocktranslate %}</span>
-                                        </a>
-                                    {% endif %}
-
-                                    {% if can_delete_related %}
-                                        <a class="related-widget-wrapper-link delete-related text-red-600 hover:text-red-600 dark:!text-red-500 dark:hover:!text-red-500" id="delete_id_{{ name }}" data-href-template="{{ delete_related_template_url }}?{{ url_params }}" data-popup="yes" title="{% blocktranslate %}Delete selected {{ model }}{% endblocktranslate %}">
-                                            <span class="material-symbols-outlined -ml-1.5 text-icon text-red-600 dark:text-red-500 rtl:ml-0 rtl:-mr-1.5">delete</span> <span class="grow truncate">{% blocktranslate %}Delete selected {{ model }}{% endblocktranslate %}</span>
-                                        </a>
-                                    {% endif %}
-                                </nav>
-                            </template>
                         </div>
                     {% endif %}
                 {% endif %}

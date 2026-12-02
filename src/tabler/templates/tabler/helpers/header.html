@@ -1,21 +1,13 @@
-{% load tabler %}
+{% load i18n tabler %}
 
-<div class="bg-white border-b border-base-200 mb-4 px-4 z-40 dark:bg-base-900 dark:border-base-800 dark:text-font-default-dark {% element_classes 'header' %}">
-    <div class="{% if not cl.model_admin.list_fullwidth and is_fullwidth != "1" and not is_popup %}container{% endif %} flex items-center h-16 mx-auto py-4 {% element_classes 'header_inner' %}">
-        <div id="header-inner" class="flex items-center relative w-full">
-            <div class="flex items-center w-full">
-                {% block usertools %}
-                    {% if has_permission %}
-                        {% block welcome-msg %}
-                            {% include 'tabler/helpers/welcomemsg.html' %}
-                        {% endblock %}
-
-                        {% block userlinks %}
-                            {% include 'tabler/helpers/userlinks.html' %}
-                        {% endblock %}
-                    {% endif %}
+<header class="navbar navbar-expand-md d-none d-lg-flex d-print-none" id="header">
+    <div class="{% container_class %}">
+        {% block usertools %}
+            {% if has_permission %}
+                {% block userlinks %}
+                    {% include 'tabler/helpers/userlinks.html' %}
                 {% endblock %}
-            </div>
-        </div>
+            {% endif %}
+        {% endblock %}
     </div>
-</div>
+</header>

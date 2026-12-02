@@ -37,12 +37,15 @@ class CrispyFormView(TablerModelAdminViewMixin, FormView):
 def demo_dashboard(request):
     """Demo view to test the new Tabler + Minijinja UI."""
     import os
-    from django.conf import settings
 
     # Use the Minijinja backend configured in TEMPLATES
     template_dir = os.path.join(
-        os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))),
-        "src", "tabler", "templates_v2",
+        os.path.dirname(
+            os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        ),
+        "src",
+        "tabler",
+        "templates_v2",
     )
     params = {
         "NAME": "minijinja",
@@ -62,16 +65,36 @@ def demo_dashboard(request):
             {
                 "title": "Main",
                 "items": [
-                    {"title": "Dashboard", "url": "/demo/", "icon": "home", "active": True},
-                    {"title": "Users", "url": "/admin/auth/user/", "icon": "users", "active": False},
-                    {"title": "Settings", "url": "#", "icon": "settings", "active": False},
+                    {
+                        "title": "Dashboard",
+                        "url": "/demo/",
+                        "icon": "home",
+                        "active": True,
+                    },
+                    {
+                        "title": "Users",
+                        "url": "/admin/auth/user/",
+                        "icon": "users",
+                        "active": False,
+                    },
+                    {
+                        "title": "Settings",
+                        "url": "#",
+                        "icon": "settings",
+                        "active": False,
+                    },
                 ],
             },
             {
                 "title": "Content",
                 "items": [
                     {"title": "Posts", "url": "#", "icon": "article", "active": False},
-                    {"title": "Categories", "url": "#", "icon": "category", "active": False},
+                    {
+                        "title": "Categories",
+                        "url": "#",
+                        "icon": "category",
+                        "active": False,
+                    },
                 ],
             },
         ],
@@ -83,8 +106,16 @@ def demo_dashboard(request):
             {
                 "name": "Authentication",
                 "models": [
-                    {"name": "Users", "admin_url": "/admin/auth/user/", "add_url": "/admin/auth/user/add/"},
-                    {"name": "Groups", "admin_url": "/admin/auth/group/", "add_url": "/admin/auth/group/add/"},
+                    {
+                        "name": "Users",
+                        "admin_url": "/admin/auth/user/",
+                        "add_url": "/admin/auth/user/add/",
+                    },
+                    {
+                        "name": "Groups",
+                        "admin_url": "/admin/auth/group/",
+                        "add_url": "/admin/auth/group/add/",
+                    },
                 ],
             },
             {

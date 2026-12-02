@@ -1,7 +1,13 @@
 {% if form_show_errors and field.errors %}
-    <ul class="errorlist">
-        {% for error in field.errors %}
-            <li id="error_{{ forloop.counter }}_{{ field.auto_id }}" class="mt-2 text-red-600 text-xs dark:text-red-500">{{ error }}</li>
-        {% endfor %}
-    </ul>
+    <div class="invalid-feedback d-block">
+        {% if field.errors|length == 1 %}
+            {% for error in field.errors %}<div id="error_{{ forloop.counter }}_{{ field.auto_id }}">{{ error }}</div>{% endfor %}
+        {% else %}
+            <ul class="errorlist mb-0 ps-3">
+                {% for error in field.errors %}
+                    <li id="error_{{ forloop.counter }}_{{ field.auto_id }}">{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
 {% endif %}

@@ -1,16 +1,31 @@
-{% load i18n %}
+{% load i18n tabler %}
 
 {% with choices.0 as choice %}
-    <div class="flex flex-col">
-        <h3 class="font-semibold mb-2 text-font-important-light dark:text-font-important-dark">{% blocktranslate with filter_title=title %} By {{ filter_title }} {% endblocktranslate %}</h3>
+    {% capture as filter_title silent %}{% if has_label %}{% if label %}{{ label }}{% endif %}{% else %}{% blocktranslate with filter_title=title %} By {{ filter_title }} {% endblocktranslate %}{% endif %}{% endcapture %}
 
-        <div class="flex flex-col space-y-2">
+    <div class="changelist-filter-item{% if horizontal %} d-flex flex-wrap align-items-center gap-2{% endif %}">
+        {% if filter_title|cut:" " %}
+            {% if horizontal %}
+                <span class="subheader mb-0">{{ filter_title }}</span>
+            {% else %}
+                <h6 class="subheader mb-2">{{ filter_title }}</h6>
+            {% endif %}
+        {% endif %}
+
+        <div class="changelist-filter-fields d-flex{% if horizontal %} flex-row flex-wrap{% else %} flex-column{% endif %} gap-2{% if not horizontal %} w-100{% endif %}">
             {% for field in choice.form %}
-                <div class="flex flex-row flex-wrap group relative{% if field.errors %} errors{% endif %}">
-                    {{ field }}
+                {% if field.label %}
+                    {% include "tabler/helpers/field.html" with field=field %}
+                {% else %}
+                    <div class="{% if field.errors %}errors {% endif %}form-field d-flex flex-column">
+                        {# Plain date inputs: the widget wrapper hosts the calendar shortcut icon #}
+                        <div class="form-widget form-widget-datetime">
+                            {{ field }}
+                        </div>
 
-                    {% include "tabler/helpers/form_errors.html" with errors=field.errors %}
-                </div>
+                        {% include "tabler/helpers/form_errors.html" with errors=field.errors %}
+                    </div>
+                {% endif %}
             {% endfor %}
         </div>
     </div>

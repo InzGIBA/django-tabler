@@ -7,29 +7,31 @@
         <input type="hidden" name="{{ pagination_key }}" value="{{ page_obj.number }}" />
 
         {% if page_obj.paginator.count and page_obj.paginator.num_pages > 1 %}
-            <div class="inline-pagination flex items-center gap-2 ms-auto">
-                {% for i in elided_page_range %}
-                    {% if i == page_obj.paginator.ELLIPSIS %}
-                        <span>{{ page_obj.paginator.ELLIPSIS }}</span>
-                    {% elif i == page_obj.number %}
-                        <span class="font-medium text-primary-600">{{ i }}</span>
-                    {% else %}
-                        <a class="cursor-pointer"
-                           hx-get="?{% querystring_params pagination_key i %}{% if has_tab %}#{{ inline_admin_formset.formset.prefix|slugify }}{% endif %}"
-                           hx-push-url="true"
-                           hx-swap="outerHTML"
-                           hx-select="#{{ inline_admin_formset.formset.prefix }}-data"
-                           hx-target="#{{ inline_admin_formset.formset.prefix }}-data">
-                            {{ i }}
-                        </a>
-                    {% endif %}
-                {% endfor %}
+            <div class="inline-pagination d-flex align-items-center gap-2 ms-auto">
+                <ul class="pagination pagination-sm m-0">
+                    {% for i in elided_page_range %}
+                        {% if i == page_obj.paginator.ELLIPSIS %}
+                            <li class="page-item disabled"><span class="page-link">{{ page_obj.paginator.ELLIPSIS }}</span></li>
+                        {% elif i == page_obj.number %}
+                            <li class="page-item active"><a class="page-link" href="#" onclick="return false;">{{ i }}</a></li>
+                        {% else %}
+                            <li class="page-item">
+                                <a class="page-link"
+                                   hx-get="?{% querystring_params pagination_key i %}{% if has_tab %}#{{ inline_admin_formset.formset.prefix|slugify }}{% endif %}"
+                                   hx-push-url="true"
+                                   hx-swap="outerHTML"
+                                   hx-select="#{{ inline_admin_formset.formset.prefix }}-data"
+                                   hx-target="#{{ inline_admin_formset.formset.prefix }}-data">{{ i }}</a>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+                </ul>
 
-                <div>-</div>
+                <span class="text-secondary">-</span>
 
-                <div>
+                <span class="text-secondary">
                     {{ page_obj.paginator.count }} {% if page_obj.paginator.count == 1 %}{{ inline_admin_formset.opts.verbose_name }}{% else %}{{ inline_admin_formset.opts.verbose_name_plural }}{% endif %}
-                </div>
+                </span>
             </div>
         {% endif %}
     {% endif %}

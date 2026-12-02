@@ -1,44 +1,43 @@
-{% load i18n %}
+{% load i18n tabler %}
 
 {% if widget.attrs.accept == 'image/*' and widget.is_initial %}
-    <div class="mb-4 max-w-48">
-        <a href="{{ widget.value.url }}" target="_blank">
-            <img src="{{ widget.value.url }}" alt="{% trans 'Image preview' %}" class="block rounded-default" />
+    <div class="mb-2">
+        <a href="{{ widget.value.url }}" target="_blank" rel="noopener">
+            <img src="{{ widget.value.url }}" alt="{% trans 'Image preview' %}" class="rounded-3" style="max-height: 12rem" />
         </a>
     </div>
 {% endif %}
 
-<div class="{{ widget.file_wrapper_class }}">
+<div class="{{ widget.file_wrapper_class }}{% if widget.is_initial and not widget.required %} has-clear{% endif %}">
     {% if widget.is_initial and not widget.required %}
-        <div class="bg-base-50 border-e border-base-200 flex flex-none items-center self-stretch px-3 dark:bg-white/[.02] dark:border-base-700 dark:text-font-default-dark">
-            <label for="{{ widget.checkbox_id }}" class="flex items-center">
+        <div class="form-file-clear">
+            <label class="form-check m-0" for="{{ widget.checkbox_id }}">
                 <input type="checkbox"{% if widget.class %} class="{{ widget.class }}"{% endif %} name="{{ widget.checkbox_name }}" id="{{ widget.checkbox_id }}" />
 
-                <span class="ms-2">
-                    {{ widget.clear_checkbox_label }}
-                </span>
+                <span class="form-check-label small">{{ widget.clear_checkbox_label }}</span>
             </label>
         </div>
     {% endif %}
 
-    <label for="{{ widget.attrs.id }}" class="flex grow min-w-0 relative">
-        <input type="text" aria-label="{% trans 'Choose file to upload' %}" value="{% if widget.value %}{{ widget.value.url }}{% else %}{% trans 'Choose file to upload' %}{% endif %}" disabled class="grow font-medium w-0 min-w-0 px-3 py-2 text-ellipsis">
-        <span class="absolute cursor-pointer left-0 bottom-0 top-0 right-0"></span>
+    <label for="{{ widget.attrs.id }}" class="form-file-label flex-grow-1">
+        <input type="text" aria-label="{% trans 'Choose file to upload' %}" value="{% if widget.value %}{{ widget.value.url }}{% else %}{% trans 'Choose file to upload' %}{% endif %}" disabled class="form-control" data-file-path>
+
+        <span class="form-file-hit"></span>
     </label>
 
-    <div class="bg-white flex flex-none items-center leading-none self-stretch dark:bg-base-900">
-        <div class="opacity-0 overflow-hidden w-[0px]">
-            <input type="{{ widget.type }}" name="{{ widget.name }}" {% include "django/forms/widgets/attrs.html" %} />
+    <div class="form-file-actions">
+        <div class="form-file-input-hidden">
+            <input type="{{ widget.type }}" name="{{ widget.name }}" class="{{ widget.file_input_class }}" {% include "django/forms/widgets/attrs.html" %} />
         </div>
 
         {% if widget.is_initial %}
-            <a href="{{ widget.value.url }}" class="border-e border-base-200 cursor-pointer text-base-400 px-3 hover:text-base-700 dark:border-base-700 dark:text-base-500 dark:hover:text-base-200" target="_blank">
-                <span class="block material-symbols-outlined">download</span>
+            <a href="{{ widget.value.url }}" class="btn form-file-action" target="_blank" rel="noopener" title="{% trans 'Download' %}" aria-label="{% trans 'Download' %}">
+                {% tabler_icon "download" %}
             </a>
         {% endif %}
 
-        <label for="{{ widget.attrs.id }}" class="cursor-pointer text-base-400 px-3 hover:text-base-700 dark:text-base-500 dark:hover:text-base-200">
-            <span class="block material-symbols-outlined">upload</span>
+        <label for="{{ widget.attrs.id }}" class="btn form-file-action form-file-upload cursor-pointer" title="{% trans 'Upload' %}">
+            {% tabler_icon "upload" %}
         </label>
     </div>
 </div>

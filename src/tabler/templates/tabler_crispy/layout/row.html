@@ -1,3 +1,3 @@
-<div {% if div.css_id %}id="{{ div.css_id }}"{% endif %} class="flex flex-col gap-5 grow lg:flex-row {{ div.css_class|default:'' }}" {{ div.flat_attrs }}>
+<div {% if div.css_id %}id="{{ div.css_id }}"{% endif %} class="row g-3 mt-0{% if div.css_class %} {{ div.css_class }}{% endif %}" {{ div.flat_attrs }}>
     {{ fields|safe }}
 </div>

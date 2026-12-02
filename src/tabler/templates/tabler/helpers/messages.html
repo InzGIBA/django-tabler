@@ -1,19 +1,19 @@
+{% load tabler %}
+
 {% if messages %}
-    <ul class="flex flex-col gap-3 mb-4">
+    <div class="messages d-flex flex-column gap-2 mb-3 {% element_classes 'messages' %}">
         {% for message in messages %}
-            <li class="*:mb-0!">
-                {% if message.level == DEFAULT_MESSAGE_LEVELS.INFO %}
-                    {% include "tabler/helpers/messages/info.html" with message=message %}
-                {% elif message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
-                    {% include "tabler/helpers/messages/success.html" with message=message %}
-                {% elif message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
-                    {% include "tabler/helpers/messages/warning.html" with message=message %}
-                {% elif message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
-                    {% include "tabler/helpers/messages/error.html" with message=message %}
-                {% else %}
-                    {% include "tabler/helpers/messages/debug.html" with message=message %}
-                {% endif %}
-            </li>
+            {% if message.level == DEFAULT_MESSAGE_LEVELS.INFO %}
+                {% include "tabler/helpers/messages/info.html" with message=message %}
+            {% elif message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+                {% include "tabler/helpers/messages/success.html" with message=message %}
+            {% elif message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+                {% include "tabler/helpers/messages/warning.html" with message=message %}
+            {% elif message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
+                {% include "tabler/helpers/messages/error.html" with message=message %}
+            {% else %}
+                {% include "tabler/helpers/messages/debug.html" with message=message %}
+            {% endif %}
         {% endfor %}
-    </ul>
+    </div>
 {% endif %}

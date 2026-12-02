@@ -119,13 +119,11 @@ def test_widgets_custom_css_class(widget_class):
 
     # Default Tailwind classes are still present
     if widget_class == TablerBooleanSwitchWidget:
-        assert "appearance-none" in rendered
-        assert "bg-base-300" in rendered
-        assert "cursor-pointer" in rendered
+        assert "form-check-input" in rendered
+        assert "form-switch" in rendered
     elif widget_class == TablerAdminTextInputWidget:
-        assert "border" in rendered
-        assert "border-base-" in rendered
-        assert "bg-white" in rendered
+        assert "form-control" in rendered
+        assert "form-widget-input" in rendered
 
     # Custom class is added to the widget
     assert CUSTOM_CSS_CLASS in rendered

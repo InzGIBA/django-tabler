@@ -1,28 +1,32 @@
-{% load tabler %}
+{% load i18n tabler %}
 
-<div class="border-b border-base-200 flex gap-3 items-center h-[65px] mb-4 dark:border-base-800 px-3 group-[.rail]:px-0 {% element_classes 'navigation_header' %}">
-    <div class="bg-transparent flex font-semibold gap-3 justify-center grow min-w-0 h-[64px] items-center px-3 {% if site_dropdown %}cursor-pointer -mx-3 px-6 hover:bg-base-100 dark:hover:bg-white/[.06] group-[.rail]:mx-0 group-[.rail]:px-0{% endif %}"
-         {% if site_dropdown %}
-             x-on:click="siteDropdownOpen = !siteDropdownOpen"
-             x-bind:class="{'bg-base-100 dark:bg-white/[.06]': siteDropdownOpen, 'bg-transparent': !siteDropdownOpen}"
-         {% endif %}
-    >
+<div class="navbar-brand navbar-brand-autodark{% if site_dropdown %} dropdown{% endif %} {% element_classes "navigation_header" %}">
+    <a {% if site_dropdown %}href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"{% else %}href="{% url 'admin:index' %}"{% endif %} class="d-flex align-items-center gap-2 text-decoration-none">
         {% if site_logo %}
             {% include "tabler/helpers/site_logo.html" %}
-        {% elif branding %}
+        {% elif site_icon %}
             {% include "tabler/helpers/site_icon.html" %}
         {% endif %}
 
-        {% if site_dropdown %}
-            <span class="material-symbols-outlined ml-auto select-none text-default rtl:ml-0 rtl:mr-auto group-[.rail]:hidden">
-                unfold_more
-            </span>
-        {% endif %}
-    </div>
+        <span class="navbar-brand-text d-flex flex-column lh-1 text-truncate">
+            <span class="navbar-brand-title">{% include "tabler/helpers/site_branding.html" %}</span>
 
-    <span class="absolute bg-white border border-base-200 flex items-center justify-center -right-11 material-symbols-outlined block cursor-pointer rounded-full h-[32px] w-[32px] xl:hidden! dark:bg-base-900 dark:border-base-800 hover:text-base-700 dark:hover:text-base-200" x-on:click="sidebarToggle()">
-        left_panel_close
-    </span>
+            {% if site_subheader %}
+                <span class="navbar-brand-subtitle text-secondary mt-1">{{ site_subheader }}</span>
+            {% endif %}
+        </span>
+
+        {% if site_dropdown %}
+            <span class="text-secondary">{% tabler_icon "chevron-down" css_class="icon-inline" %}</span>
+        {% endif %}
+    </a>
 
     {% include "tabler/helpers/site_dropdown.html" %}
+
+    {% if not sidebar_rail %}
+        <button type="button" class="btn btn-action btn-sm d-none d-lg-inline-flex sidebar-fold-toggle" x-on:click="sidebarToggle(); applySidebarState()" x-bind:class="{'is-folded': !sidebarOpen}" x-bind:aria-pressed="sidebarOpen ? 'false' : 'true'" data-bs-toggle="tooltip" data-bs-placement="bottom" title="{% trans 'Toggle sidebar' %}" aria-label="{% trans 'Toggle sidebar' %}">
+            {% tabler_icon "layout-sidebar-left-collapse" css_class="sidebar-fold-icon-collapse" %}
+            {% tabler_icon "layout-sidebar-left-expand" css_class="sidebar-fold-icon-expand" %}
+        </button>
+    {% endif %}
 </div>

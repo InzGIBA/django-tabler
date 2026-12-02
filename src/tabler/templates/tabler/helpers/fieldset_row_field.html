@@ -1,8 +1,8 @@
-<div class="lg:min-w-56 lg:w-56 lg:h-[38px] lg:flex lg:items-center lg:self-start lg:leading-[38px] lg:*:m-0">
+<div class="form-row-label">
     {{ field.label_tag }}
 </div>
 
-<div class="grow relative">
+<div class="form-row-field">
     {% if field.is_readonly %}
         {% include "tabler/helpers/field_readonly_value.html" %}
     {% else %}
@@ -13,9 +13,5 @@
         {% include "tabler/helpers/help_text.html" with help_text=field.field.help_text %}
     {% endif %}
 
-    {% if field.errors %}
-        <div class="mt-2 text-red-600 text-xs dark:text-red-500">
-            {{ field.errors }}
-        </div>
-    {% endif %}
+    {% include "tabler/helpers/form_errors.html" with errors=field.errors %}
 </div>

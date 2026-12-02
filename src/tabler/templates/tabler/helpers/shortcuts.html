@@ -1,133 +1,116 @@
-{% load i18n %}
+{% load i18n tabler %}
 
 {% if request.user.is_staff %}
-    <div class="flex flex-col fixed inset-0 p-4 lg:p-32 z-[1000]" x-show="shortcutsOpen" x-transition x-transition:leave.duration.0ms x-cloak x-trap.noautofocus.noscroll="shortcutsOpen" x-on:keydown.escape.window="shortcutsOpen = false">
-        <div class="bg-white dark:bg-base-800 flex flex-col max-w-3xl min-h-0 mx-auto overflow-hidden rounded-default shadow-lg w-full" x-on:click.outside="shortcutsOpen = false">
-            <div class="border-b border-base-200 flex flex-col gap-2 px-4 py-3 dark:border-base-700">
-                <h1 class="font-semibold text-base text-important tracking-tight">
-                    {% trans "Available shortcuts" %}
-                </h1>
+    <div class="tabler-modal" x-show="shortcutsOpen" x-transition.opacity.duration.150ms x-transition:leave.duration.0ms x-cloak x-trap.noautofocus.noscroll="shortcutsOpen" x-on:keydown.escape.window="shortcutsOpen = false">
+        <div class="card shortcuts-panel shadow-lg" x-on:click.outside="shortcutsOpen = false">
+            <div class="card-header">
+                <h1 class="card-title">{% trans "Available shortcuts" %}</h1>
             </div>
 
-            <div class="flex flex-col gap-4 p-4 overflow-y-auto scrollbar-default">
-                <div>
-                    <h2 class="font-semibold mb-2 text-important">
-                        {% trans "Global shortcuts" %}
-                    </h2>
+            <div class="card-body p-0 overflow-auto">
+                <div class="p-3 d-flex flex-column gap-3">
+                    <div>
+                        <h2 class="subheader">{% trans "Global shortcuts" %}</h2>
 
-                    <ul class="border border-base-200 rounded-default shadow-xs dark:border-base-700 *:border-b *:border-base-200 *:last:border-b-0 *:flex *:flex-row *:justify-between *:items-center *:gap-2 *:px-3 *:py-2 *:last:border-b-0 dark:*:border-base-700">
-                        <li>
-                            <span>{% trans "Open command tool" %}</span>
+                        <ul class="list-group list-group-flush shortcuts-list">
+                            <li class="list-group-item d-flex align-items-center justify-content-between gap-2">
+                                <span>{% trans "Open command tool" %}</span>
 
-                            <span>
-                                {% if 'Macintosh' in request.META.HTTP_USER_AGENT %}
-                                    {% include "tabler/helpers/shortcut.html" with icon="keyboard_command_key" shortcut="k" %}
-                                {% else %}
-                                    {% include "tabler/helpers/shortcut.html" with icon="keyboard_control_key" shortcut="k" %}
-                                {% endif %}
-                            </span>
-                        </li>
+                                <span>
+                                    {% if 'Macintosh' in request.META.HTTP_USER_AGENT %}
+                                        {% include "tabler/helpers/shortcut.html" with icon="keyboard_command_key" shortcut="k" %}
+                                    {% else %}
+                                        {% include "tabler/helpers/shortcut.html" with icon="keyboard_control_key" shortcut="k" %}
+                                    {% endif %}
+                                </span>
+                            </li>
 
-                        <li>
-                            <span>{% trans "Open shortcuts list" %}</span>
-                            <span>
-                                {% include "tabler/helpers/shortcut.html" with icon="shift" shortcut="?" %}
-                            </span>
-                        </li>
+                            <li class="list-group-item d-flex align-items-center justify-content-between gap-2">
+                                <span>{% trans "Open shortcuts list" %}</span>
+                                <span>
+                                    {% include "tabler/helpers/shortcut.html" with icon="shift" shortcut="?" %}
+                                </span>
+                            </li>
 
-                        <li>
-                            <span>{% trans "Toggle sidebar" %}</span>
-                            <span>
-                                {% include "tabler/helpers/shortcut.html" with shortcut="[" %}
-                            </span>
-                        </li>
+                            <li class="list-group-item d-flex align-items-center justify-content-between gap-2">
+                                <span>{% trans "Toggle sidebar" %}</span>
+                                <span>
+                                    {% include "tabler/helpers/shortcut.html" with shortcut="[" %}
+                                </span>
+                            </li>
 
-                        <li>
-                            <span>{% trans "Toggle dark/light mode" %}</span>
-                            <span>
-                                {% if 'Macintosh' in request.META.HTTP_USER_AGENT %}
-                                    {% include "tabler/helpers/shortcut.html" with icon="keyboard_command_key" shortcut="e" %}
-                                {% else %}
-                                    {% include "tabler/helpers/shortcut.html" with icon="keyboard_control_key" shortcut="e" %}
-                                {% endif %}
-                            </span>
-                        </li>
-                    </ul>
-                </div>
+                            <li class="list-group-item d-flex align-items-center justify-content-between gap-2">
+                                <span>{% trans "Toggle dark/light mode" %}</span>
+                                <span>
+                                    {% if 'Macintosh' in request.META.HTTP_USER_AGENT %}
+                                        {% include "tabler/helpers/shortcut.html" with icon="keyboard_command_key" shortcut="e" %}
+                                    {% else %}
+                                        {% include "tabler/helpers/shortcut.html" with icon="keyboard_control_key" shortcut="e" %}
+                                    {% endif %}
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
 
-                <div>
-                    <h2 class="font-semibold mb-2 text-important">
-                        {% trans "Changelist shortcuts" %}
-                    </h2>
+                    <div>
+                        <h2 class="subheader">{% trans "Changelist shortcuts" %}</h2>
 
-                    <ul class="border border-base-200 rounded-default shadow-xs dark:border-base-700 *:border-b *:border-base-200 *:last:border-b-0 *:flex *:flex-row *:justify-between *:items-center *:gap-2 *:px-3 *:py-2 *:last:border-b-0 dark:*:border-base-700">
-                        <li>
-                            <span>{% trans "Toggle filter" %}</span>
-                            <span>
-                                {% include "tabler/helpers/shortcut.html" with shortcut="f" %}
-                            </span>
-                        </li>
+                        <ul class="list-group list-group-flush shortcuts-list">
+                            <li class="list-group-item d-flex align-items-center justify-content-between gap-2">
+                                <span>{% trans "Toggle filter" %}</span>
+                                <span>
+                                    {% include "tabler/helpers/shortcut.html" with shortcut="f" %}
+                                </span>
+                            </li>
 
-                        <li>
-                            <span>{% trans "Create new record" %}</span>
-                            <span>
-                                {% include "tabler/helpers/shortcut.html" with shortcut="c" %}
-                            </span>
-                        </li>
-                    </ul>
-                </div>
+                            <li class="list-group-item d-flex align-items-center justify-content-between gap-2">
+                                <span>{% trans "Create new record" %}</span>
+                                <span>
+                                    {% include "tabler/helpers/shortcut.html" with shortcut="c" %}
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
 
-                <div>
-                    <h2 class="font-semibold mb-2 text-important">
-                        {% trans "Command tool shortcuts" %}
-                    </h2>
+                    <div>
+                        <h2 class="subheader">{% trans "Command tool shortcuts" %}</h2>
 
-                    <ul class="border border-base-200 rounded-default shadow-xs dark:border-base-700 *:border-b *:border-base-200 *:last:border-b-0 *:flex *:flex-row *:justify-between *:items-center *:gap-2 *:px-3 *:py-2 *:last:border-b-0 dark:*:border-base-700">
-                        <li>
-                            <span>
-                                {% trans "Navigate" %}
-                            </span>
+                        <ul class="list-group list-group-flush shortcuts-list">
+                            <li class="list-group-item d-flex align-items-center justify-content-between gap-2">
+                                <span>{% trans "Navigate" %}</span>
 
-                            <span class="flex flex-row items-center gap-2">
-                                {% include "tabler/helpers/shortcut.html" with icon="arrow_downward_alt" %}
-                                {% include "tabler/helpers/shortcut.html" with icon="arrow_upward_alt" %}
-                            </span>
-                        </li>
+                                <span class="d-flex align-items-center gap-1">
+                                    {% include "tabler/helpers/shortcut.html" with icon="arrow_downward_alt" %}
+                                    {% include "tabler/helpers/shortcut.html" with icon="arrow_upward_alt" %}
+                                </span>
+                            </li>
 
-                        <li>
-                            <span>
-                                {% trans "Open selection" %}
-                            </span>
+                            <li class="list-group-item d-flex align-items-center justify-content-between gap-2">
+                                <span>{% trans "Open selection" %}</span>
+                                <span>
+                                    {% include "tabler/helpers/shortcut.html" with icon="keyboard_return" %}
+                                </span>
+                            </li>
 
-                            <span>
-                                {% include "tabler/helpers/shortcut.html" with icon="keyboard_return" %}
-                            </span>
-                        </li>
+                            <li class="list-group-item d-flex align-items-center justify-content-between gap-2">
+                                <span>{% trans "Open selection in new tab" %}</span>
+                                <span>
+                                    {% if 'Macintosh' in request.META.HTTP_USER_AGENT %}
+                                        {% include "tabler/helpers/shortcut.html" with icon="keyboard_command_keykeyboard_return" %}
+                                    {% else %}
+                                        {% include "tabler/helpers/shortcut.html" with icon="keyboard_control_keykeyboard_return" %}
+                                    {% endif %}
+                                </span>
+                            </li>
 
-                        <li>
-                            <span>
-                                {% trans "Open selection in new tab" %}
-                            </span>
-
-                            <span>
-                                {% if 'Macintosh' in request.META.HTTP_USER_AGENT %}
-                                    {% include "tabler/helpers/shortcut.html" with icon="keyboard_command_keykeyboard_return" %}
-                                {% else %}
-                                    {% include "tabler/helpers/shortcut.html" with icon="keyboard_control_keykeyboard_return" %}
-                                {% endif %}
-                            </span>
-                        </li>
-
-                        <li>
-                            <span>
-                                {% trans "Clear" %}
-                            </span>
-
-                            <span>
-                                {% include "tabler/helpers/shortcut.html" with shortcut="esc" %}
-                            </span>
-                        </li>
-                    </ul>
+                            <li class="list-group-item d-flex align-items-center justify-content-between gap-2">
+                                <span>{% trans "Clear" %}</span>
+                                <span>
+                                    {% include "tabler/helpers/shortcut.html" with shortcut="esc" %}
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>

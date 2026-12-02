@@ -14,8 +14,8 @@
 
 {% block content %}
     <div id="content-main" class="constance">
-        <div id="changelist" class="flex flex-col gap-8 w-full">
-            <form id="changelist-form" action="" method="post" enctype="multipart/form-data" novalidate class="flex flex-col gap-8 w-full">
+        <div id="changelist" class="d-flex flex-column gap-3 w-100">
+            <form id="changelist-form" action="" method="post" enctype="multipart/form-data" novalidate class="d-flex flex-column gap-3 w-100">
                 {% csrf_token %}
 
                 {% include "tabler/helpers/form_errors.html" with errors=form.non_field_errors %}
@@ -24,30 +24,26 @@
                     {{ field }}
                 {% endfor %}
 
-                <div class="border border-base-200 rounded-default overflow-x-auto scrollbar-default dark:border-base-800">
-                    <table class="w-full border-collapse">
-                        {% if fieldsets %}
-                            {% for fieldset in fieldsets %}
-                                {% with config_values=fieldset.config_values %}
-                                    {% include "admin/constance/includes/results_list.html" %}
-                                {% endwith %}
-                            {% endfor %}
-                        {% else %}
-                            {% include "admin/constance/includes/results_list.html" %}
-                        {% endif %}
+                <div class="card mb-0">
+                    <div class="table-responsive">
+                        <table class="table table-vcenter card-table constance-table">
+                            {% if fieldsets %}
+                                {% for fieldset in fieldsets %}
+                                    {% with config_values=fieldset.config_values %}
+                                        {% include "admin/constance/includes/results_list.html" %}
+                                    {% endwith %}
+                                {% endfor %}
+                            {% else %}
+                                {% include "admin/constance/includes/results_list.html" %}
+                            {% endif %}
+                        </table>
+                    </div>
 
-                        <tfoot>
-                            <tr>
-                                <td class="border-t border-base-200 px-3 py-2 dark:border-base-800" colspan="100">
-                                    <div class="flex justify-end">
-                                        {% component "tabler/components/button.html" with submit=1 %}
-                                            {% trans "Save" %}
-                                        {% endcomponent %}
-                                    </div>
-                                </td>
-                            </tr>
-                        </tfoot>
-                    </table>
+                    <div class="card-footer d-flex justify-content-end">
+                        {% component "tabler/components/button.html" with submit=1 %}
+                            {% trans "Save" %}
+                        {% endcomponent %}
+                    </div>
                 </div>
             </form>
         </div>

@@ -1,6 +1,6 @@
 {% extends "admin/object_history.html" %}
 
-{% load  i18n %}
+{% load i18n tabler %}
 
 {% block content %}
     {% if not revert_disabled %}
@@ -10,21 +10,27 @@
 
     {% if page_obj.object_list %}
         {% include object_history_list_template %}
-        <div class="bg-base-50 flex my-4 items-center p-3 rounded-default dark:bg-base-800">
-            {% if pagination_required %}
-                {% for i in page_range %}
-                    <span class="pr-4">
-                        {% if i == page_obj.paginator.ELLIPSIS %}
-                            {{ page_obj.paginator.ELLIPSIS }}
-                        {% elif i == page_obj.number %}
-                            <span class="font-medium text-primary-600">{{ i }}</span>
-                        {% else %}
-                            <a href="?{{ page_var }}={{ i }}" {% if i == page_obj.paginator.num_pages %} class="end" {% endif %}>{{ i }}</a>
-                        {% endif %}
-                    </span>
-                {% endfor %}
-            {% endif %}
-            {{ page_obj.paginator.count }} {% blocktranslate count counter=page_obj.paginator.count %}entry{% plural %}entries{% endblocktranslate %}
+
+        <div class="card">
+            <div class="card-body d-flex flex-wrap align-items-center gap-2 py-2">
+                {% if pagination_required %}
+                    <ul class="pagination pagination-sm m-0">
+                        {% for i in page_range %}
+                            {% if i == page_obj.paginator.ELLIPSIS %}
+                                <li class="page-item disabled"><span class="page-link">{{ page_obj.paginator.ELLIPSIS }}</span></li>
+                            {% elif i == page_obj.number %}
+                                <li class="page-item active"><a class="page-link" href="#" onclick="return false;">{{ i }}</a></li>
+                            {% else %}
+                                <li class="page-item"><a class="page-link{% if i == page_obj.paginator.num_pages %} end{% endif %}" href="?{{ page_var }}={{ i }}">{{ i }}</a></li>
+                            {% endif %}
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+
+                <span class="text-secondary">
+                    {{ page_obj.paginator.count }} {% blocktranslate count counter=page_obj.paginator.count %}entry{% plural %}entries{% endblocktranslate %}
+                </span>
+            </div>
         </div>
     {% else %}
         {% trans "This object doesn't have a change history." as message %}

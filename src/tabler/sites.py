@@ -1,10 +1,12 @@
 import copy
 import hashlib
+import os
 import time
 from collections.abc import Callable
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from urllib.parse import parse_qs, urlparse
 
+from django.conf import settings
 from django.contrib.admin import AdminSite
 from django.core.cache import cache
 from django.core.paginator import Paginator
@@ -19,6 +21,9 @@ from django.utils.module_loading import import_string
 from tabler.dataclasses import DropdownItem, Favicon, SearchResult
 from tabler.settings import get_config
 from tabler.utils import convert_color
+
+if TYPE_CHECKING:
+    from tabler.engine.backend import MinijinjaBackend
 
 
 class TablerAdminSite(AdminSite):
@@ -47,7 +52,10 @@ class TablerAdminSite(AdminSite):
         )
 
     def render_minijinja(
-        self, request: HttpRequest, template_name: str, context: dict[str, Any] | None = None
+        self,
+        request: HttpRequest,
+        template_name: str,
+        context: dict[str, Any] | None = None,
     ) -> HttpResponse:
         """Render a template using the Minijinja backend."""
         backend = self._get_minijinja_backend()
@@ -66,8 +74,6 @@ class TablerAdminSite(AdminSite):
         """Get or create the Minijinja template backend."""
         if not hasattr(self, "_minijinja_backend"):
             from tabler.engine.backend import MinijinjaBackend
-            from django.conf import settings
-            import os
 
             # Configure the backend
             template_dir = os.path.join(os.path.dirname(__file__), "templates_v2")
@@ -116,6 +122,9 @@ class TablerAdminSite(AdminSite):
             "theme": self._get_config("THEME", request),
             "border_radius": self._get_config("BORDER_RADIUS", request),
             "colors": self._get_colors("COLORS", request),
+            # Whether COLORS is present in settings: Tabler defaults are kept otherwise
+            "colors_customized": "COLORS"
+            in (getattr(settings, self.settings_name, None) or {}),
             "environment": self._get_config("ENVIRONMENT", request),
             "environment_title_prefix": self._get_config(
                 "ENVIRONMENT_TITLE_PREFIX", request

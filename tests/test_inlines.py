@@ -527,7 +527,7 @@ def test_nested_inline_without_parent_permissions(
         Permission.objects.get(codename="change_invoice"),
     )
     response = client.get(reverse("admin:example_user_change", args=(staff_user.pk,)))
-    assert "Parent Test Invoice</div>" in response.content.decode()
+    assert "Parent Test Invoice</span>" in response.content.decode()
     assert 'value="Nested Test Invoice Item"' in response.content.decode()
     assert "<span>Add another Invoice item</span>" in response.content.decode()
     assert "<span>Add another Invoice</span>" not in response.content.decode()
@@ -543,8 +543,8 @@ def test_nested_inline_without_parent_permissions(
     )
     response = client.get(reverse("admin:example_user_change", args=(staff_user.pk,)))
 
-    assert "Parent Test Invoice</div>" in response.content.decode()
-    assert "Nested Test Invoice Item</div>" in response.content.decode()
+    assert "Parent Test Invoice</span>" in response.content.decode()
+    assert "Nested Test Invoice Item</span>" in response.content.decode()
     assert 'value="Parent Test Invoice"' not in response.content.decode()
     assert 'value="Nested Test Invoice Item"' not in response.content.decode()
     assert "<span>Add another Invoice item</span>" not in response.content.decode()

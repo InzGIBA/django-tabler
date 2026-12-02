@@ -1,21 +1,13 @@
 {% load admin_modify admin_urls i18n %}
 
 {% if inline_admin_form.original or inline_admin_form.show_url %}
-    <tr class="border-b border-base-200 dark:border-base-800 bg-base-50 dark:bg-white/[.02] lg:bg-transparent lg:border-0 dark:lg:bg-transparent!">
+    <tr class="inline-title-row">
         <td colspan="{{ inline_admin_form|cell_count }}">
             {% if inline_admin_formset.opts.show_title %}
                 {% if inline_admin_form.original or inline_admin_form.show_url %}
-                    <p class="group/title flex font-medium items-center px-3 text-xs py-2 lg:pb-0 lg:pt-2">
+                    <p class="inline-title d-flex align-items-center gap-2 m-0 small">
                         {% if inline_admin_form.original %}
-                            <span class="{% if inline_admin_form.form.nested_formsets and inline_admin_formset.opts.ordering_field %}ms-[12px]{% endif %}">
-                                {% with inline_title=inline_admin_form.original.get_inline_title %}
-                                    {% if inline_title %}
-                                        {{ inline_title }}
-                                    {% else %}
-                                        {{ inline_admin_form.original }}
-                                    {% endif %}
-                                {% endwith %}
-                            </span>
+                            <span class="fw-medium">{% with inline_title=inline_admin_form.original.get_inline_title %}{% if inline_title %}{{ inline_title }}{% else %}{{ inline_admin_form.original }}{% endif %}{% endwith %}</span>
                         {% endif %}
 
                         {% include "tabler/helpers/edit_inline/inline_links.html" %}

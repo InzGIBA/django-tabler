@@ -1,19 +1,24 @@
 {% load i18n tabler %}
 
-<nav id="nav-sidebar-inner" class="bg-base-50 flex flex-col min-h-screen dark:text-font-default-dark dark:bg-base-950/20 {% element_classes 'navigation_inner' %}">
-    {% include "tabler/helpers/navigation_header.html" %}
-
-    {% include "tabler/helpers/search.html" %}
-
+<div id="nav-sidebar-inner" class="d-flex flex-column flex-grow-1 {% element_classes 'navigation_inner' %}">
     {% if sidebar_navigation|length > 0 %}
-        {% if sidebar_rail %}
-            {% include "tabler/helpers/app_rail.html" with app_list=available_apps %}
-        {% else %}
-            {% include "tabler/helpers/app_list.html" with app_list=available_apps %}
-        {% endif %}
+        {% include "tabler/helpers/app_list.html" with app_list=available_apps %}
     {% else %}
         {% include "admin/app_list.html" with app_list=available_apps show_changelinks=False %}
     {% endif %}
 
-    {% include "tabler/helpers/navigation_user.html" %}
-</nav>
+    {% if sidebar_show_search %}
+        <ul class="navbar-nav d-lg-none">
+            <li class="nav-item">
+                <a href="#" class="nav-link" x-on:click.prevent="$dispatch('opencommand')">
+                    <span class="nav-link-icon">{% tabler_icon "search" %}</span>
+                    <span class="nav-link-title">{% trans "Search apps and models..." %}</span>
+                </a>
+            </li>
+        </ul>
+    {% endif %}
+
+    <div class="navbar-side">
+        {% include "tabler/helpers/app_list_all.html" with app_list=available_apps %}
+    </div>
+</div>

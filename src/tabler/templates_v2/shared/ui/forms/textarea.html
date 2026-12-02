@@ -6,8 +6,8 @@
   {% if label %}
     <label class="form-label{% if required %} required{% endif %}" for="id_{{ name }}">{{ label }}</label>
   {% endif %}
-  <textarea class="form-control{% if error %} is-invalid{% endif %}" 
-            name="{{ name }}" 
+  <textarea class="form-control{% if error %} is-invalid{% endif %}"
+            name="{{ name }}"
             id="id_{{ name }}"
             rows="{{ rows | default(4) }}"
             {% if placeholder %}placeholder="{{ placeholder }}"{% endif %}

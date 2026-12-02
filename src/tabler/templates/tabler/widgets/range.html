@@ -1,11 +1,9 @@
-<div class="flex flex-row items-center max-w-2xl">
+<div class="form-widget d-flex align-items-center gap-2">
     {% for widget in widget.subwidgets %}
         {% include widget.template_name %}
 
         {% if forloop.first %}
-            <div class="px-4 text-base-300">
-                -
-            </div>
+            <span class="text-secondary">-</span>
         {% endif %}
     {% endfor %}
 </div>

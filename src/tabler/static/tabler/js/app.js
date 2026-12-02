@@ -110,7 +110,7 @@ function openPopupInModal() {
 				} else {
 					data.openModal = true;
 					data.modalContentClasses =
-						"max-w-7xl border border-transparent dark:border-base-800";
+						"modal-xl";
 
 					Alpine.nextTick(() => {
 						const height = iframeDoc.body.scrollHeight;
@@ -168,47 +168,102 @@ function isFilterModalOpen() {
 	return false;
 }
 
+function resolveCssColor(variable, fallback = "#999999") {
+	// Tabler variables may hold light-dark()/color-mix() expressions which are not
+	// usable in canvas: resolve them through a probe element.
+	const probe = document.createElement("span");
+	probe.style.display = "none";
+	probe.style.color = `var(${variable}, ${fallback})`;
+	document.body.appendChild(probe);
+	const color = getComputedStyle(probe).color;
+	probe.remove();
+
+	return color || fallback;
+}
+
 function theme(defaultTheme = "auto") {
 	const themeLocked = defaultTheme !== "auto";
+	const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+	const storage = {
+		get(key) {
+			try {
+				return localStorage.getItem(key);
+			} catch {
+				return null;
+			}
+		},
+		set(key, value) {
+			try {
+				localStorage.setItem(key, value);
+			} catch {
+				// Storage blocked by the browser: the choice applies to this page only.
+			}
+		},
+	};
 
 	return {
-		sidebarWidth: localStorage.getItem("sidebarWidth") || 288,
-		sidebarOpen() {
-			if (window.innerWidth <= 1280) {
-				return false;
-			} else {
-				const sidebarOpenValue = localStorage.getItem("sidebarOpen");
-
-				if (sidebarOpenValue === null) {
-					return true;
-				}
-				return sidebarOpenValue !== "0";
-			}
-		},
+		sidebarWidth: Number(storage.get("sidebarWidth")) || 288,
+		sidebarOpen: true,
 		sidebarToggle() {
 			this.sidebarOpen = !this.sidebarOpen;
-
-			if (window.innerWidth > 1280) {
-				localStorage.setItem("sidebarOpen", this.sidebarOpen ? "1" : "0");
-			}
+			storage.set("sidebarOpen", this.sidebarOpen ? "1" : "0");
 		},
-		siteDropdownOpen: false,
 		shortcutsOpen: false,
 		openCommandResults: false,
 		openModal: false,
 		modalContentClasses: "",
 		filterOpen: false,
 		filterModalOpen: false,
-		openAllApplications: false,
 		adminTheme: themeLocked
 			? defaultTheme
-			: localStorage.getItem("adminTheme") || defaultTheme,
+			: storage.get("adminTheme") || defaultTheme,
 		init() {
 			this.$watch("filterOpen", (value) => {
 				if (isFilterModalOpen()) {
 					this.filterModalOpen = !!value;
 				}
 			});
+
+			if (window.innerWidth >= 992 && storage.get("sidebarOpen") === "0") {
+				this.sidebarOpen = false;
+			}
+
+			this.applySidebarState();
+
+			prefersDark.addEventListener("change", () => {
+				if (this.adminTheme === "auto") {
+					this.applyTheme();
+				}
+			});
+		},
+		resolvedTheme() {
+			if (this.adminTheme === "auto") {
+				return prefersDark.matches ? "dark" : "light";
+			}
+
+			return this.adminTheme === "dark" ? "dark" : "light";
+		},
+		applyTheme() {
+			document.documentElement.setAttribute(
+				"data-bs-theme",
+				this.resolvedTheme(),
+			);
+		},
+		// Folded sidebar (Tabler `data-bs-sidebar`) and the custom width: an inline
+		// width would beat the folded width, so it is only set while expanded.
+		applySidebarState() {
+			const documentElement = document.documentElement;
+
+			if (this.sidebarOpen) {
+				documentElement.removeAttribute("data-bs-sidebar");
+				documentElement.style.setProperty(
+					"--tblr-sidebar-width",
+					`${this.sidebarWidth}px`,
+				);
+			} else {
+				documentElement.setAttribute("data-bs-sidebar", "folded-hover");
+				documentElement.style.removeProperty("--tblr-sidebar-width");
+			}
 		},
 		switchTheme(theme) {
 			if (themeLocked) {
@@ -216,30 +271,17 @@ function theme(defaultTheme = "auto") {
 			}
 
 			this.adminTheme = theme;
-			localStorage.setItem("adminTheme", theme);
+			storage.set("adminTheme", theme);
+			this.applyTheme();
 		},
 		themeBindings: {
 			["x-resize.window"]() {
-				if (window.innerWidth <= 1280) {
-					this.sidebarOpen = false;
+				// Below the lg breakpoint the sidebar is a Bootstrap collapse.
+				if (window.innerWidth < 992) {
+					document.documentElement.removeAttribute("data-bs-sidebar");
 				} else {
-					this.sidebarOpen =
-						localStorage.getItem("sidebarOpen") === "0" ? false : true;
+					this.applySidebarState();
 				}
-			},
-			["x-bind:class"]() {
-				if (
-					this.adminTheme === "dark" ||
-					(this.adminTheme === "auto" && window.parent.matchMedia("(prefers-color-scheme: dark)").matches)
-				) {
-					return "dark";
-				}
-
-				if (this.adminTheme === "light") {
-					return "light";
-				}
-
-				return "";
 			},
 			["x-on:keydown.window"](event) {
 				const isInput =
@@ -263,7 +305,10 @@ function theme(defaultTheme = "auto") {
 
 				if (!event.metaKey && !event.ctrlKey && event.key === "[") {
 					event.preventDefault();
-					this.sidebarToggle();
+					if (window.innerWidth >= 992) {
+						this.sidebarToggle();
+						this.applySidebarState();
+					}
 				}
 
 				if (!event.metaKey && !event.ctrlKey && event.key === "f") {
@@ -291,7 +336,9 @@ function theme(defaultTheme = "auto") {
 
 					event.preventDefault();
 
-					this.switchTheme(this.adminTheme === "light" ? "dark" : "light");
+					this.switchTheme(
+						this.resolvedTheme() === "light" ? "dark" : "light",
+					);
 				}
 			},
 		},
@@ -694,8 +741,8 @@ function numericRangeFilter() {
 				to ${gradientDirection},
 				transparent 0%,
 				transparent ${(fromPosition / rangeDistance) * 100}%,
-				var(--color-primary-500) ${(fromPosition / rangeDistance) * 100}%,
-				var(--color-primary-500) ${(toPosition / rangeDistance) * 100}%,
+				var(--tblr-primary) ${(fromPosition / rangeDistance) * 100}%,
+				var(--tblr-primary) ${(toPosition / rangeDistance) * 100}%,
 				transparent ${(toPosition / rangeDistance) * 100}%,
 				transparent 100%)`;
 			}
@@ -723,21 +770,28 @@ function numericRangeFilter() {
 /*************************************************************
  * Class watcher
  *************************************************************/
-const watchClassChanges = (selector, callback) => {
+const watchClassChanges = (selector, callback, attributeName = "class") => {
 	const body = document.querySelector(selector);
+
+	if (!body) {
+		return;
+	}
 
 	const observer = new MutationObserver((mutationsList) => {
 		for (const mutation of mutationsList) {
 			if (
 				mutation.type === "attributes" &&
-				mutation.attributeName === "class"
+				mutation.attributeName === attributeName
 			) {
 				callback();
 			}
 		}
 	});
 
-	observer.observe(body, { attributes: true, attributeFilter: ["class"] });
+	observer.observe(body, {
+		attributes: true,
+		attributeFilter: [attributeName],
+	});
 };
 
 /*************************************************************
@@ -788,10 +842,9 @@ function fileInputUpdatePath() {
 
 			input.addEventListener("change", (e) => {
 				const parts = e.target.value.split("\\");
-				const placeholder =
-					input.parentNode.parentNode.parentNode.querySelector(
-						"input[type=text]",
-					);
+				const placeholder = input
+							.closest(".form-file")
+							?.querySelector("[data-file-path]");
 				placeholder.setAttribute("value", parts[parts.length - 1]);
 			});
 
@@ -947,19 +1000,7 @@ const renderCharts = () => {
 	const charts = [];
 
 	const changeDarkModeSettings = () => {
-		const hasDarkClass = document
-			.querySelector("html")
-			.classList.contains("dark");
-
-		const baseColorDark = getComputedStyle(document.documentElement)
-			.getPropertyValue("--color-base-700")
-			.trim();
-
-		const baseColorLight = getComputedStyle(document.documentElement)
-			.getPropertyValue("--color-base-300")
-			.trim();
-
-		const borderColor = hasDarkClass ? baseColorDark : baseColorLight;
+		const borderColor = resolveCssColor("--tblr-border-color");
 
 		for (const chart of charts) {
 			if (chart.options.scales.x) {
@@ -1004,10 +1045,7 @@ const renderCharts = () => {
 					}
 				} else if (dataset?.[colorProp]?.startsWith("var(")) {
 					const cssVar = dataset[colorProp].match(/var\((.*?)\)/)[1];
-					const color = getComputedStyle(document.documentElement)
-						.getPropertyValue(cssVar)
-						.trim();
-					dataset[colorProp] = color;
+					dataset[colorProp] = resolveCssColor(cssVar);
 				}
 			};
 
@@ -1031,7 +1069,7 @@ const renderCharts = () => {
 				},
 			};
 		}
-		Chart.defaults.font.family = "Inter";
+		Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
 		Chart.defaults.font.size = 12;
 
 		const chartConfig = {
@@ -1056,7 +1094,7 @@ const renderCharts = () => {
 
 	watchClassChanges("html", () => {
 		changeDarkModeSettings();
-	});
+	}, "data-bs-theme");
 };
 
 /*************************************************************

@@ -1,25 +1,23 @@
-{% load i18n %}
+{% load i18n tabler %}
 
-<div class="flex flex-col gap-3" {% if inline_admin_formset.is_collapsible and nested_inline %}x-data="{ open: {% if inline_admin_formset.errors %}true{% else %}false{% endif %} }"{% endif%}>
+<div class="formset-wrapper d-flex flex-column gap-3" {% if inline_admin_formset.is_collapsible and nested_inline %}x-data="{ open: {% if inline_admin_formset.errors %}true{% else %}false{% endif %} }"{% endif %}>
     {% include "tabler/helpers/edit_inline/inline_nested_heading.html" %}
 
-    <div class="formset-wrapper border border-base-200 overflow-x-auto relative shadow-xs dark:border-base-800 rounded-default scrollbar-default{% if nested_inline %}bg-white dark:bg-base-900{% endif %}" {% if inline_admin_formset.is_collapsible and nested_inline %}x-show="open"{% endif %}>
+    <div class="formset-wrapper-table{% if nested_inline %} card-body p-0{% endif %}" {% if inline_admin_formset.is_collapsible and nested_inline %}x-show="open"{% endif %}>
         {{ inline_admin_formset.formset.management_form }}
 
         {% include "tabler/helpers/edit_inline/inline_errors.html" %}
 
-        <table id="{{ inline_admin_formset.formset.prefix }}-data" class="bg-white dark:bg-base-900 formset group/formset-{% if nested_inline %}nested{% else %}parent{% endif %} w-full {% if nested_inline %}nested-formset{% endif %}" {% if inline_admin_formset.opts.ordering_field %}data-ordering-field="{{ inline_admin_formset.opts.ordering_field }}" x-sort.ghost x-sort:config="{preventOnFilter: false, filter: '.template', onMove: moveRecords, onEnd: sortRecords}"{% endif %} data-inline-formset="{{ inline_admin_formset.inline_formset_data }}">
-            {% include "tabler/helpers/edit_inline/tabular_heading.html" %}
+        <div class="table-responsive">
+            <table id="{{ inline_admin_formset.formset.prefix }}-data" class="formset table table-vcenter card-table mb-0 {% if nested_inline %}formset-nested nested-formset{% else %}formset-parent{% endif %}" {% if inline_admin_formset.opts.ordering_field %}data-ordering-field="{{ inline_admin_formset.opts.ordering_field }}" x-sort.ghost x-sort:config="{preventOnFilter: false, filter: '.template', onMove: moveRecords, onEnd: sortRecords}"{% endif %} data-inline-formset="{{ inline_admin_formset.inline_formset_data }}">
+                {% include "tabler/helpers/edit_inline/tabular_heading.html" %}
 
-            {% for inline_admin_form in inline_admin_formset %}
-                {% include "tabler/helpers/edit_inline/tabular_group.html" %}
-            {% endfor %}
+                {% for inline_admin_form in inline_admin_formset %}
+                    {% include "tabler/helpers/edit_inline/tabular_group.html" %}
+                {% endfor %}
 
-            {% include "tabler/helpers/edit_inline/tabular_footer.html" %}
-        </table>
+                {% include "tabler/helpers/edit_inline/tabular_footer.html" %}
+            </table>
+        </div>
     </div>
-
-    {% if nested_inline and not forloop.last %}
-        <div class="bg-base-200 h-px -mx-3 dark:bg-base-800"></div>
-    {% endif %}
 </div>

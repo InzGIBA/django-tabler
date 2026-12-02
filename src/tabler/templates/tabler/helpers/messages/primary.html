@@ -1,3 +1,6 @@
-<div class="mb-3 px-3 py-2.5 leading-[18px] rounded-default bg-primary-100 text-primary-700 dark:bg-primary-500/20 dark:text-primary-400 {% if class %} {{ class }}{% endif %}">
+{% load tabler %}
+
+<div class="alert alert-primary {% if class %} {{ class }}{% endif %}" role="alert">
+    <div class="alert-icon">{% tabler_icon "info-circle" %}</div>
     {{ message }}
 </div>

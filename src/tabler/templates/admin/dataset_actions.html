@@ -1,9 +1,9 @@
 {% load i18n tabler %}
 
-<div class="actions flex flex-col gap-3 ml-auto order-last lg:order-none lg:flex-row lg:items-center">
+<div class="actions d-flex flex-column flex-sm-row flex-wrap align-items-sm-center gap-2">
     {% if actions_selection_counter %}
-        <div class="bg-base-100 flex flex-row h-9.5 items-center px-3 rounded-md shadow-sm truncate dark:bg-white/[.04] lg:bg-transparent dark:lg:!bg-transparent lg:px-0 lg:shadow-none">
-            <span class="action-counter text-sm" data-actions-icnt="{{ cl.result_list|length }}">
+        <div class="d-flex align-items-center">
+            <span class="action-counter text-secondary" data-actions-icnt="{{ cl.result_list|length }}">
                 {{ selection_note }}
             </span>
 
@@ -13,14 +13,14 @@
                 </span>
 
                 {% if not cl.model_admin.list_disable_select_all %}
-                    <span class="question ml-2 hidden text-primary-600 dark:text-primary-500">
+                    <span class="question hidden ms-2">
                         <a href="#" title="{% translate "Click here to select the objects across all pages" %}">
                             {% blocktranslate with cl.result_count as total_count %}Select all {{ total_count }} {{ module_name }}{% endblocktranslate %}
                         </a>
                     </span>
 
-                    <span class="clear hidden text-red-600">
-                        <a href="#">
+                    <span class="clear hidden ms-2">
+                        <a href="#" class="link-danger">
                             {% translate "Clear selection" %}
                         </a>
                     </span>
@@ -29,10 +29,10 @@
         </div>
     {% endif %}
 
-    <div class="flex flex-col gap-2 lg:flex-row">
+    <div class="d-flex flex-wrap align-items-center gap-2">
         {% for field in action_form %}
             {% if field.label %}
-                <label>
+                <label class="form-label m-0">
                     {{ field.label }}
             {% endif %}
 
@@ -45,9 +45,9 @@
 
         {% trans "Run the selected action" as title %}
         {% with "dataset-"|add:dataset.model_name|add:"-group" as form_id %}
-            {% component "tabler/components/button.html" with submit=1 name="index" value=action_index|default:0 form=form_id extra_attrs='x-show="action"' title=title %}
+            <button type="submit" name="index" value="{{ action_index|default:0 }}" form="{{ form_id }}" class="btn btn-primary" x-show="action" title="{{ title }}">
                 {% trans "Run" %}
-            {% endcomponent %}
+            </button>
         {% endwith %}
     </div>
 </div>

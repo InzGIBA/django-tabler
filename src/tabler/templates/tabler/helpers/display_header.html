@@ -1,30 +1,27 @@
-{% load i18n %}
+{% load i18n tabler %}
 
-<span class="flex gap-4 items-center">
+<div class="d-flex align-items-center gap-3">
     {% if value.3 and value.3.path %}
         {% if value.3.as_background %}
-            <span class="block bg-center bg-contain bg-no-repeat {% if not value.3.width %}w-16{% endif %} {% if not value.3.height %}h-12{% endif %}" style="background-image: url({{ value.3.path }}); {% if value.3.height %}height: {{ value.3.height }}px;{% endif %} {% if value.3.width %}width: {{ value.3.width }}px;{% endif %}">
-            </span>
+            <span class="display-header-image{% if not value.3.width %} w-16{% endif %}{% if not value.3.height %} h-12{% endif %}" style="background-image: url({{ value.3.path }});{% if value.3.height %} height: {{ value.3.height }}px;{% endif %}{% if value.3.width %} width: {{ value.3.width }}px;{% endif %}"></span>
         {% else %}
-            <span class="bg-center bg-cover bg-white flex font-medium justify-center overflow-hidden dark:bg-base-900 dark:border-base-700 {% if value.3.squared %}rounded{% else %}rounded-full{% endif %}{% if not value.3.borderless %} border{% endif %}{% if not value.3.width or not value.3.height %} h-8 max-w-8 min-w-8{% endif %}">
-                <img loading="lazy" src="{{ value.3.path }}" class="max-w-none object-cover" {% if value.3.width %}width="{{ value.3.width }}"{% endif %} {% if value.3.height %}height="{{ value.3.height }}"{% endif %} alt="{% trans "Record picture" %}" />
+            <span class="avatar{% if not value.3.borderless %} avatar-bordered{% endif %}" style="{% if not value.3.width or not value.3.height %}width: 2rem; height: 2rem;{% endif %}{% if value.3.squared %}border-radius: var(--tblr-border-radius);{% endif %}">
+                <img loading="lazy" src="{{ value.3.path }}" class="object-fit-cover"{% if value.3.width %} width="{{ value.3.width }}"{% endif %}{% if value.3.height %} height="{{ value.3.height }}"{% endif %} alt="{% trans "Record picture" %}" />
             </span>
         {% endif %}
     {% elif value.2 %}
-        <span class="bg-white border border-base-200 flex font-medium h-8 justify-center items-center rounded-full text-xs uppercase w-8 dark:bg-base-900 dark:border-base-700">
+        <span class="avatar avatar-size-sm" style="{% if not value.2.squared %}border-radius: 100rem;{% endif %}">
             {{ value.2 }}
         </span>
     {% endif %}
 
-    <span class="flex flex-col text-start">
+    <div class="d-flex flex-column text-start min-w-0">
         {% if value.0 %}
-            <strong class="block font-normal">{{ value.0 }}</strong>
+            <span class="d-block fw-medium text-truncate">{{ value.0 }}</span>
         {% endif %}
 
         {% if value.1 %}
-            <p class="text-base-500">
-                {{ value.1 }}
-            </p>
+            <span class="text-secondary text-truncate">{{ value.1 }}</span>
         {% endif %}
-    </span>
+    </div>
 </div>

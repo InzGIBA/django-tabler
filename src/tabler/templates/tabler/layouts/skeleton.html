@@ -15,23 +15,45 @@
 {% capture as is_fullwidth silent %}{% block is_fullwidth %}{{ is_fullwidth|default:'' }}{% endblock %}{% endcapture %}
 
 <!DOCTYPE html>
-<html lang="{{ LANGUAGE_CODE|default:"en-us" }}" dir="{{ LANGUAGE_BIDI|yesno:"rtl,ltr,auto" }}" {% if theme %}class="{{ theme }}"{% endif %} x-data="theme({% if theme %}'{{ theme }}'{% endif %})" x-bind="themeBindings" x-cloak>
+<html lang="{{ LANGUAGE_CODE|default:"en-us" }}" dir="{{ LANGUAGE_BIDI|yesno:"rtl,ltr,auto" }}" data-bs-navbar-position="combined" data-bs-theme="{{ theme|default:'light' }}" x-data="theme({% if theme %}'{{ theme }}'{% endif %})" x-bind="themeBindings" x-cloak>
     <head>
+        <meta charset="utf-8">
         <title>{{ environment_title_prefix|default:"" }} {% block title %}{% endblock %}</title>
 
-        <link href="{% static "tabler/fonts/inter/styles.css" %}" rel="stylesheet">
-        <link href="{% static "tabler/fonts/material-symbols/styles.css" %}" rel="stylesheet">
+        <script>
+            (function () {
+                var configured = "{{ theme|default:'auto' }}";
+                var stored = null;
+                try { stored = localStorage.getItem("adminTheme"); } catch (e) {}
+                var theme = configured !== "auto" ? configured : (stored || configured);
+                if (theme === "auto") {
+                    theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+                }
+                document.documentElement.setAttribute("data-bs-theme", theme);
+            })();
+        </script>
+
+        {% if site_favicons %}
+            {% for favicon in site_favicons %}
+                <link {% if favicon.rel %}rel="{{ favicon.rel }}"{% endif %} {% if favicon.href %}href="{{ favicon.href }}"{% endif %} {% if favicon.type %}type="{{ favicon.type }}"{% endif %} {% if favicon.sizes %}sizes="{{ favicon.sizes }}"{% endif %}>
+            {% endfor %}
+        {% else %}
+            <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23206bc4'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23fff'/%3E%3C/svg%3E">
+        {% endif %}
 
         {% for style in styles %}
             <link href="{{ style }}" rel="stylesheet">
         {% endfor %}
 
-        {% for favicon in site_favicons %}
-            <link {% if favicon.rel %}rel="{{ favicon.rel }}"{% endif %} {% if favicon.href %}href="{{ favicon.href }}"{% endif %} {% if favicon.type %}type="{{ favicon.type }}"{% endif %} {% if favicon.sizes %}sizes="{{ favicon.sizes }}"{% endif %}>
-        {% endfor %}
-
+        {% if LANGUAGE_BIDI %}
+            <link href="{% static 'tabler/css/tabler.rtl.min.css' %}" rel="stylesheet">
+        {% else %}
+            <link href="{% static 'tabler/css/tabler.min.css' %}" rel="stylesheet">
+        {% endif %}
+        <link href="{% static 'tabler/fonts/material-symbols/styles.css' %}" rel="stylesheet">
         <link href="{% static 'tabler/css/styles.css' %}" rel="stylesheet">
 
+        <script src="{% static 'tabler/js/tabler.min.js' %}" defer></script>
         <script src="{% static 'tabler/js/alpine/alpine.anchor.js' %}" defer></script>
         <script src="{% static 'tabler/js/alpine/alpine.sort.js' %}" defer></script>
         <script src="{% static 'tabler/js/alpine/alpine.focus.js' %}" defer></script>
@@ -51,7 +73,7 @@
         <script src="{% static 'tabler/js/app.js' %}"></script>
 
         {% block responsive %}
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
         {% endblock %}
 
         {% block blockbots %}
@@ -59,22 +81,8 @@
         {% endblock %}
     </head>
 
-    <body class="antialiased bg-base-50 font-sans text-font-default-light text-sm dark:bg-base-900 dark:text-font-default-dark {% if is_popup %}popup {% endif %}{% block bodyclass %}{% endblock %}" data-admin-utc-offset="{% now "Z" %}" x-data="{ {% if opts %}activeTab: '{% tabs_primary_active inline_admin_formsets %}',{% endif %} }" x-init="activeTab = {% if opts %}getCurrentTab() || '{% tabs_primary_active inline_admin_formsets %}'{% else %}''{% endif %};">
-        {% if colors %}
-            <style id="tabler-theme-colors">
-                :root {
-                    {% if border_radius %}
-                        --border-radius: {{ border_radius }};
-                    {% endif %}
-
-                    {% for name, weights in colors.items %}
-                        {% for weight, value in weights.items %}
-                            --color-{{ name }}-{{ weight }}: {{ value }};
-                        {% endfor %}
-                    {% endfor %}
-                }
-            </style>
-        {% endif %}
+    <body class="antialiased{% if is_popup %} popup{% endif %}{% block bodyclass %}{% endblock %}" data-admin-utc-offset="{% now "Z" %}" x-data="{ {% if opts %}activeTab: '{% tabs_primary_active inline_admin_formsets %}',{% endif %} }" x-init="activeTab = {% if opts %}getCurrentTab() || '{% tabs_primary_active inline_admin_formsets %}'{% else %}''{% endif %};">
+        {% theme_variables %}
 
         {% block base %}{% endblock %}
 

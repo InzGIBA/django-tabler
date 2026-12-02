@@ -1,12 +1,5 @@
-<nav class="flex flex-row gap-0.5 overflow-hidden rounded-default {% if class %}{{ class }}{% endif %}">
+<nav class="component-tracker d-flex gap-1 overflow-hidden rounded-2{% if size == "md" %} h-4{% elif size == "sm" %} h-3{% else %} h-5{% endif %}{% if class %} {{ class }}{% endif %}">
     {% for item in data %}
-        <a {% if item.href %}href="{{ item.href }}"{% endif %} {% if item.tooltip %}title="{{ item.tooltip }}"{% endif %} class="px-px size-full {% if item.color %}{{ item.color }}{% else %}bg-base-300 dark:bg-base-400{% endif %} hover:opacity-50 {% if item.class %}{{ item.class }}{% endif %}
-                                                                                                                                 {% if size == "md" %}
-                                                                                                                                     h-6
-                                                                                                                                 {% elif size == "sm" %}
-                                                                                                                                     h-4
-                                                                                                                                 {% else %}
-                                                                                                                                     h-8
-                                                                                                                                 {% endif %}"></a>
+        <a {% if item.href %}href="{{ item.href }}"{% endif %} {% if item.tooltip %}title="{{ item.tooltip }}"{% endif %} class="flex-grow-1{% if item.color %} {{ item.color }}{% else %} bg-secondary-lt{% endif %}{% if item.class %} {{ item.class }}{% endif %}"></a>
     {% endfor %}
 </nav>

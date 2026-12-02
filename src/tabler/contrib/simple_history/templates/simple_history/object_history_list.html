@@ -1,173 +1,179 @@
-{% load i18n %}
+{% load i18n tabler %}
 {% load admin_urls %}
 {% load getattribute from getattributes %}
 
-<div class="border border-base-200 mb-3 overflow-auto scrollbar-default w-full rounded-default shadow-xs dark:border-base-800">
-    <table id="change-history" class="border-spacing-none border-separate w-full">
-        <thead class="font-semibold text-important whitespace-nowrap">
-            <tr class="*:font-semibold *:px-3 *:py-2 *:text-left">
-                <th>
-                    {% trans 'Date/time' %}
-                </th>
-
-                <th>
-                    {% trans 'Changed by' %}
-                </th>
-
-                <th>
-                    {% trans 'Object' %}
-                </th>
-
-                {% for column in history_list_display %}
+<div class="card">
+    <div class="table-responsive">
+        <table id="change-history" class="table table-vcenter table-hover card-table simple-history-table">
+            <thead>
+                <tr>
                     <th>
-                        {% trans column %}
+                        {% trans 'Date/time' %}
                     </th>
-                {% endfor %}
 
-                <th>
-                    {% trans 'Comment' %}
-                </th>
+                    <th>
+                        {% trans 'Changed by' %}
+                    </th>
 
-                <th>
-                    {% trans 'Change reason' %}
-                </th>
+                    <th>
+                        {% trans 'Object' %}
+                    </th>
 
-                <th>
-                    {% trans 'Changes' %}
-                </th>
-                <th></th>
-            </tr>
-        </thead>
+                    {% for column in history_list_display %}
+                        <th>
+                            {% trans column %}
+                        </th>
+                    {% endfor %}
 
-        {% for record in page_obj %}
-            <tbody x-data="{rowOpen: false}">
-                {% with has_history_delta_changes=record.history_delta_changes|length %}
-                    <tr class="data-row {% cycle '' 'bg-base-50 dark:bg-white/[.02]' %} {% if has_history_delta_changes %}cursor-pointer{% endif %} relative *:border-t *:border-base-200 *:font-normal *:px-3 *:py-2 *:text-left *:dark:border-base-800" {% if has_history_delta_changes %}x-on:click="if (!$event.target.closest('a')) { rowOpen = !rowOpen }"{% endif %}>
-                        <td class="whitespace-nowrap w-3xs h-[45px]">
-                            <div class="absolute bg-primary-600 -bottom-px left-0 -top-px w-0.5" x-show="rowOpen"></div>
+                    <th>
+                        {% trans 'Comment' %}
+                    </th>
 
-                            {{ record.history_date }}
-                        </td>
+                    <th>
+                        {% trans 'Change reason' %}
+                    </th>
 
-                        <td class="whitespace-nowrap">
-                            {% url admin_user_view record.history_user_id as admin_user_url %}
+                    <th>
+                        {% trans 'Changes' %}
+                    </th>
 
-                            {% if admin_user_url %}
-                                <a href="{{ admin_user_url }}" class="text-important">{{ record.history_user }}</a>
-                            {% else %}
-                                {{ record.history_user }}
-                            {% endif %}
-                        </td>
+                    <th></th>
+                </tr>
+            </thead>
 
-                        <td class="whitespace-nowrap">
-                            <a href="{% url opts|admin_urlname:'simple_history' object.pk record.pk %}" class="text-important">
-                                {{ record.history_object }}
-                            </a>
-                        </td>
+            {% for record in page_obj %}
+                <tbody x-data="{rowOpen: false}">
+                    {% with has_history_delta_changes=record.history_delta_changes|length %}
+                        <tr class="data-row{% cycle '' ' row-striped' %}{% if has_history_delta_changes %} cursor-pointer position-relative{% endif %}" {% if has_history_delta_changes %}x-on:click="if (!$event.target.closest('a')) { rowOpen = !rowOpen }"{% endif %}>
+                            <td class="text-nowrap">
+                                <div class="simple-history-row-indicator position-absolute top-0 start-0 bottom-0 bg-primary" x-show="rowOpen"></div>
 
-                        {% for column in history_list_display %}
-                            <td>
-                                {{ record|getattribute:column }}
+                                {{ record.history_date }}
                             </td>
-                        {% endfor %}
 
-                        <td>
-                            {{ record.get_history_type_display }}
-                        </td>
+                            <td class="text-nowrap">
+                                {% url admin_user_view record.history_user_id as admin_user_url %}
 
-                        <td>
-                            {% if record.history_change_reason %}
-                                {{ record.history_change_reason }}
-                            {% else %}
-                                -
-                            {% endif %}
-                        </td>
+                                {% if admin_user_url %}
+                                    <a href="{{ admin_user_url }}" class="text-important">{{ record.history_user }}</a>
+                                {% else %}
+                                    {{ record.history_user }}
+                                {% endif %}
+                            </td>
 
-                        <td>
-                            {% block history_delta_changes %}
-                                {% if has_history_delta_changes %}
-                                    <ul>
-                                        {% for change in record.history_delta_changes %}
-                                            {% include "tabler/helpers/label.html" with text=change.field %}
-                                        {% endfor %}
-                                    </ul>
+                            <td class="text-nowrap">
+                                <a href="{% url opts|admin_urlname:'simple_history' object.pk record.pk %}" class="text-important">
+                                    {{ record.history_object }}
+                                </a>
+                            </td>
+
+                            {% for column in history_list_display %}
+                                <td>
+                                    {{ record|getattribute:column }}
+                                </td>
+                            {% endfor %}
+
+                            <td>
+                                {{ record.get_history_type_display }}
+                            </td>
+
+                            <td>
+                                {% if record.history_change_reason %}
+                                    {{ record.history_change_reason }}
                                 {% else %}
                                     -
                                 {% endif %}
-                            {% endblock %}
-                        </td>
+                            </td>
 
-                        <td class="w-px">
-                            {% if has_history_delta_changes %}
-                                <span class="material-symbols-outlined select-none block! h-[18px] w-[18px] -rotate-90 transition-all" x-bind:class="rowOpen && 'rotate-0'">
-                                    expand_more
-                                </span>
-                            {% endif %}
-                        </td>
-                    </tr>
+                            <td>
+                                {% block history_delta_changes %}
+                                    {% if has_history_delta_changes %}
+                                        <ul class="list-unstyled d-flex flex-wrap gap-1 mb-0">
+                                            {% for change in record.history_delta_changes %}
+                                                <li>
+                                                    {% include "tabler/helpers/label.html" with text=change.field %}
+                                                </li>
+                                            {% endfor %}
+                                        </ul>
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                {% endblock %}
+                            </td>
 
-                    {% if has_history_delta_changes %}
-                        <tr class="*:border-t *:border-base-200 *:font-normal *:text-left *:dark:border-base-800" x-show="rowOpen">
-                            <td colspan="100" class="bg-base-200/10 border-t border-base-200 relative shadow-inner dark:border-base-800">
-                                <div class="absolute bg-primary-600 -bottom-px left-0 -top-px w-0.5"></div>
-
-                                <table class="w-full">
-                                    <thead class="border-b border-base-200 dark:border-base-700">
-                                        <tr class="*:font-semibold *:px-3 *:py-2 *:text-important *:text-left">
-                                            <th>
-                                                {% trans 'Field' %}
-                                            </th>
-
-                                            <th>
-                                                {% trans 'Old value' %}
-                                            </th>
-
-
-                                            <th>
-                                                {% trans 'New value' %}
-                                            </th>
-                                        </tr>
-                                    </thead>
-
-                                    {% for change in record.history_delta_changes %}
-                                        <tr class="border-b border-base-200 dark:border-base-700 last:border-b-0 *:px-3 *:py-2">
-                                            <td class="font-semibold text-important w-3xs">
-                                                {{ change.field }}
-                                            </td>
-
-                                            <td>
-                                                {% if change.old %}
-                                                    <span>
-                                                        {% if change.old == "None" %}
-                                                            <code>None</code>
-                                                        {% else %}
-                                                            {{ change.old }}
-                                                        {% endif %}
-                                                    </span>
-                                                {% else %}
-                                                    -
-                                                {% endif %}
-                                            </td>
-
-                                            <td>
-                                                {% if change.new %}
-                                                    {% if change.new == "None" %}
-                                                        <code>None</code>
-                                                    {% else %}
-                                                        {{ change.new }}
-                                                    {% endif %}
-                                                {% else %}
-                                                    -
-                                                {% endif %}
-                                            </td>
-                                        </tr>
-                                    {% endfor %}
-                                </table>
+                            <td class="w-1">
+                                {% if has_history_delta_changes %}
+                                    <span class="d-inline-flex text-secondary icon-rotate-transition user-select-none" x-bind:class="rowOpen && 'icon-rotate-90'">
+                                        {% tabler_icon "chevron-right" %}
+                                    </span>
+                                {% endif %}
                             </td>
                         </tr>
-                    {% endif %}
-                {% endwith %}
-            </tbody>
-        {% endfor %}
-    </table>
+
+                        {% if has_history_delta_changes %}
+                            <tr x-show="rowOpen">
+                                <td colspan="100" class="bg-surface-secondary p-3 position-relative">
+                                    <div class="simple-history-row-indicator position-absolute top-0 start-0 bottom-0 bg-primary"></div>
+
+                                    <table class="table table-sm table-vcenter mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>
+                                                    {% trans 'Field' %}
+                                                </th>
+
+                                                <th>
+                                                    {% trans 'Old value' %}
+                                                </th>
+
+                                                <th>
+                                                    {% trans 'New value' %}
+                                                </th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            {% for change in record.history_delta_changes %}
+                                                <tr>
+                                                    <td class="fw-medium text-important text-nowrap">
+                                                        {{ change.field }}
+                                                    </td>
+
+                                                    <td>
+                                                        {% if change.old %}
+                                                            <span>
+                                                                {% if change.old == "None" %}
+                                                                    <code>None</code>
+                                                                {% else %}
+                                                                    {{ change.old }}
+                                                                {% endif %}
+                                                            </span>
+                                                        {% else %}
+                                                            -
+                                                        {% endif %}
+                                                    </td>
+
+                                                    <td>
+                                                        {% if change.new %}
+                                                            {% if change.new == "None" %}
+                                                                <code>None</code>
+                                                            {% else %}
+                                                                {{ change.new }}
+                                                            {% endif %}
+                                                        {% else %}
+                                                            -
+                                                        {% endif %}
+                                                    </td>
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                        {% endif %}
+                    {% endwith %}
+                </tbody>
+            {% endfor %}
+        </table>
+    </div>
 </div>

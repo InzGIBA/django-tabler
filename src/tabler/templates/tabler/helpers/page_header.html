@@ -1,0 +1,25 @@
+{% load i18n tabler %}
+
+{% if not is_popup %}
+    <div class="page-header d-print-none">
+        <div class="{% container_class %}">
+            <div class="row g-2 align-items-center">
+                <div class="col">
+                    {% include 'tabler/helpers/welcomemsg.html' %}
+                </div>
+
+                <div class="col-12 col-md-auto ms-auto d-print-none">
+                    <div class="btn-list justify-content-md-end">
+                        {% block page-header-actions %}
+                            {% if nav_global_side %}
+                                {{ nav_global_side }}
+                            {% endif %}
+
+                            {% action_list %}
+                        {% endblock %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}

@@ -1,14 +1,12 @@
 {% load i18n %}
 
-<div class="border-base-200 border-t p-4 dark:border-base-800">
-    <h2 class="font-semibold mb-2 text-font-important-light dark:text-font-important-dark">
-        {% translate "Summary" %}
-    </h2>
+<div class="mt-4">
+    <h3 class="subheader">{% translate "Summary" %}</h3>
 
-    <ul class="leading-relaxed">
+    <ul class="list-inline mb-0">
         {% for model_name, object_count in model_count %}
-            <li>
-                {{ model_name|capfirst }}: {{ object_count }}
+            <li class="list-inline-item me-2 mb-1">
+                <span class="badge bg-secondary-lt text-secondary">{{ model_name|capfirst }}: {{ object_count }}</span>
             </li>
         {% endfor %}
     </ul>

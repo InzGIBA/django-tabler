@@ -1,11 +1,7 @@
 {% load i18n tabler %}
 
-<div class="flex flex-col gap-3 items-center w-full lg:flex-row">
-    {% component "tabler/components/button.html" with href="#" variant="default" class="cancel-link w-full lg:mb-0 lg:w-auto" %}
-        {% trans "No, take me back" %}
-    {% endcomponent %}
+<div class="btn-list w-100 mb-0">
+    <a href="#" class="btn cancel-link">{% trans "No, take me back" %}</a>
 
-    {% component "tabler/components/button.html" with submit=1 variant="danger" class="w-full lg:ml-auto lg:w-auto" %}
-        {% trans "Yes, I’m sure" %}
-    {% endcomponent %}
+    <button type="submit" class="btn btn-danger ms-auto">{% tabler_icon "trash" %} {% trans "Yes, I’m sure" %}</button>
 </div>

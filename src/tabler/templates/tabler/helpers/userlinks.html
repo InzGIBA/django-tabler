@@ -1,15 +1,29 @@
 {% load i18n static tabler %}
 
 {% if not is_popup %}
-    <div class="flex flex-row gap-3 items-center ml-auto">
+    <div class="navbar-nav flex-row order-md-last">
+        {% block search %}
+            {% if sidebar_show_search %}
+                {% include "tabler/helpers/search.html" %}
+            {% endif %}
+        {% endblock %}
+
         {% if environment %}
-            {% include "tabler/helpers/label.html" with text=environment.0 type=environment.1 %}
+            <div class="nav-item d-flex align-items-center me-3">
+                {% include "tabler/helpers/label.html" with text=environment.0 type=environment.1 %}
+            </div>
         {% endif %}
 
-        {% action_list %}
+        {% if not theme %}
+            <div class="nav-item d-none d-md-flex me-3">
+                <a href="#" class="nav-link px-0 hide-theme-dark" title="{% trans 'Enable dark mode' %}" data-bs-toggle="tooltip" data-bs-placement="bottom" x-on:click.prevent="switchTheme('dark')">
+                    {% tabler_icon "moon" %}
+                </a>
 
-        {% if nav_global_side %}
-            {{ nav_global_side }}
+                <a href="#" class="nav-link px-0 hide-theme-light" title="{% trans 'Enable light mode' %}" data-bs-toggle="tooltip" data-bs-placement="bottom" x-on:click.prevent="switchTheme('light')">
+                    {% tabler_icon "sun" %}
+                </a>
+            </div>
         {% endif %}
     </div>
 {% endif %}

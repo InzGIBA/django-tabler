@@ -2,8 +2,7 @@
 
 {% load i18n static tabler %}
 
-
-{% block bodyclass %}{{ block.super }}bg-base-50 login dark:bg-base-900{% endblock %}
+{% block bodyclass %} page-center{% endblock %}
 
 {% block nav-global %}{% endblock %}
 
@@ -14,18 +13,17 @@
 {% endblock %}
 
 {% block base %}
-    <div id="page" class="bg-white flex min-h-screen dark:bg-base-900 ">
-        <div class="flex grow items-center justify-center mx-auto px-4 relative">
-            <div class="w-full sm:w-96">
-                {% block content %}{% endblock %}
-            </div>
-
+    <div id="page" class="page page-center">
+        <div class="container container-tight py-4">
             {% include "tabler/helpers/unauthenticated_header.html" %}
+
+            {% include "tabler/helpers/unauthenticated_title.html" %}
+
+            {% block content %}{% endblock %}
         </div>
 
         {% if login_image %}
-            <div class="bg-cover grow hidden max-w-3xl xl:max-w-4xl xl:block" style="background-image: url('{{ login_image }}')">
-            </div>
+            <div class="page-cover d-none d-xl-block" style="background-image: url('{{ login_image }}')"></div>
         {% endif %}
     </div>
 {% endblock %}

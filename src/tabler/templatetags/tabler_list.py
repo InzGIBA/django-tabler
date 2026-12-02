@@ -45,30 +45,15 @@ LINK_CLASSES = [
 
 TABLE_CELL_CLASSES = [
     "align-middle",
-    "border-t",
-    "border-base-200",
     "font-normal",
-    "gap-4",
-    "items-center",
     "min-w-0",
-    "overflow-hidden",
-    "px-3",
-    "py-1.5",
-    "h-[45px]",
     "text-start",
-    "first:border-t",
-    "dark:border-base-800",
 ]
 
 TABLE_ACTION_CELL_CLASSES = [
     "action-checkbox",
     "align-middle",
-    "ps-3",
-    "py-2",
     "text-start",
-    "border-t",
-    "border-base-200",
-    "dark:border-base-800",
 ]
 
 
@@ -142,7 +127,7 @@ def result_headers(cl: ChangeList) -> Generator[dict[str, Any]]:  # noqa: PLR091
         sort_priority = 0
 
         if ordering_field and field_name == ordering_field and hide_ordering_field:
-            th_classes.append("!hidden")
+            th_classes.append("d-none")
 
         # Is it currently being sorted on?
         is_sorted = i in ordering_field_columns
@@ -234,7 +219,7 @@ def items_for_result(  # noqa: PLR0915, PLR0912
                 dropdown = getattr(attr, "dropdown", False)
 
                 if formatting == "price":
-                    row_classes.append("!text-end")
+                    row_classes.append("text-end")
                     row_classes.append("tabular-nums")
 
                 if label:
@@ -249,7 +234,7 @@ def items_for_result(  # noqa: PLR0915, PLR0912
                     result_repr = display_for_value(value, empty_value_display, boolean)
 
                 if isinstance(value, datetime.date | datetime.time):
-                    row_classes.append("nowrap")
+                    row_classes.append("text-nowrap")
             else:
                 if isinstance(f.remote_field, models.ManyToOneRel):
                     field_val = getattr(result, f.name)
@@ -262,7 +247,7 @@ def items_for_result(  # noqa: PLR0915, PLR0912
                 if isinstance(
                     f, models.DateField | models.TimeField | models.ForeignKey
                 ):
-                    row_classes.append("nowrap")
+                    row_classes.append("text-nowrap")
 
         # If list_display_links not defined, add the link tag to the first field
 
@@ -324,10 +309,10 @@ def items_for_result(  # noqa: PLR0915, PLR0912
                     )
                 )
 
-                row_classes += ["group", "errors"] if bf.errors else []
+                row_classes += ["errors"] if bf.errors else []
 
             if ordering_field and field_name == ordering_field and hide_ordering_field:
-                row_classes.append("!hidden")
+                row_classes.append("d-none")
 
             row_class = mark_safe(f' class="{" ".join(row_classes)}"')
 
@@ -431,13 +416,13 @@ def paginator_number(cl: ChangeList, i: str | int) -> str | SafeText:
         )
 
         return format_html(
-            '<a href="{}"{} x-data x-on:click.prevent="window.location.href = $el.href + window.location.hash">{}</a> ',
+            '<li class="page-item"><a href="{}" class="page-link" x-data '
+            'x-on:click.prevent="window.location.href = $el.href + window.location.hash">{}</a></li>',
             cl.get_query_string(
                 {
                     page_param: i,
                 }
             ),
-            mark_safe(' class="end"' if i == cl.paginator.num_pages else ""),
             i,
         )
 

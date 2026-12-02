@@ -6,20 +6,16 @@
         {% url changelist_url as resolved_changelist_url %}
 
         {% if resolved_changelist_url %}
-            <a href="{{ resolved_changelist_url }}" class="block h-[18px] me-3" title="{% trans "Go back" %}">
-                <span class="material-symbols-outlined rtl:-scale-x-100">
-                    arrow_back
-                </span>
+            <a href="{{ resolved_changelist_url }}" class="btn btn-icon btn-ghost-secondary page-back-button" title="{% trans 'Go back' %}" aria-label="{% trans 'Go back' %}">
+                {% tabler_icon "arrow-left" %}
             </a>
         {% endif %}
     {% elif opts and adminform %}
         {% url opts|admin_urlname:'changelist' as changelist_url %}
 
         {% if changelist_url %}
-            <a href="{% add_preserved_filters changelist_url %}" class="block h-[18px] me-3" title="{% trans "Go back" %}">
-                <span class="material-symbols-outlined rtl:-scale-x-100">
-                    arrow_back
-                </span>
+            <a href="{% add_preserved_filters changelist_url %}" class="btn btn-icon btn-ghost-secondary page-back-button" title="{% trans 'Go back' %}" aria-label="{% trans 'Go back' %}">
+                {% tabler_icon "arrow-left" %}
             </a>
         {% endif %}
     {% endif %}

@@ -1,12 +1,10 @@
 {% if widget.wrap_label %}
-    <label{% if widget.attrs.id %} for="{{ widget.attrs.id }}"{% endif %} class="flex flex-row items-center gap-2">
+    <label{% if widget.attrs.id %} for="{{ widget.attrs.id }}"{% endif %} class="form-check-label d-flex align-items-center gap-2 mb-0">
 {% endif %}
 
 {% include "django/forms/widgets/input.html" %}
 
 {% if widget.wrap_label %}
-    <span class="truncate">
-        {{ widget.label }}
-    </span>
+    <span>{{ widget.label }}</span>
     </label>
 {% endif %}

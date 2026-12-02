@@ -5,7 +5,7 @@
 {% set item_children = item.get('items') %}
 {% if item_children %}
 <li class="nav-item dropdown">
-  <a class="nav-link dropdown-toggle{% if item.active %} active{% endif %}" href="#navbar-{{ item.title | lower | replace(' ', '-') }}" 
+  <a class="nav-link dropdown-toggle{% if item.active %} active{% endif %}" href="#navbar-{{ item.title | lower | replace(' ', '-') }}"
      data-bs-toggle="dropdown" data-bs-auto-close="false" role="button" aria-expanded="{{ 'true' if item.active else 'false' }}">
     <span class="nav-link-icon d-md-none d-lg-inline-block">
       <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler" width="24" height="24" viewBox="0 0 24 24"

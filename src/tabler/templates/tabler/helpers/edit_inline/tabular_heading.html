@@ -1,17 +1,17 @@
-{% load i18n %}
+{% load i18n tabler %}
 
 <thead>
     <tr>
         {% for field in inline_admin_formset.fields %}
             {% if not field.widget.is_hidden %}
-                <th class="column-{{ field.name }}{% if field.required %} required{% endif %} align-middle border-b border-base-200 dark:border-base-800 font-semibold px-1.5 first:ps-3 last:pe-3 py-2 text-start text-font-important-light text-sm whitespace-nowrap dark:text-font-important-dark {% if inline_admin_formset.opts.ordering_field and field.name == inline_admin_formset.opts.ordering_field and inline_admin_formset.opts.hide_ordering_field %}hidden{% endif %}">
-                    <span class="flex flex-row items-center">
+                <th class="column-{{ field.name }}{% if field.required %} required{% endif %} text-nowrap{% if inline_admin_formset.opts.ordering_field and field.name == inline_admin_formset.opts.ordering_field and inline_admin_formset.opts.hide_ordering_field %} d-none{% endif %}">
+                    <span class="d-flex align-items-center">
                         <span>
-                            {{ field.label|capfirst }}{% if field.required %}<span class="text-red-600 dark:text-red-500">*</span>{% endif %}
+                            {{ field.label|capfirst }}{% if field.required %}<span class="asteriskField">*</span>{% endif %}
                         </span>
 
                         {% if field.help_text %}
-                            <span class="cursor-help material-symbols-outlined ml-2 text-icon rtl:ml-0 rtl:mr-2" title="{{ field.help_text|striptags }}">help</span>
+                            <span class="ms-1 text-secondary cursor-help" data-bs-toggle="tooltip" data-bs-placement="top" title="{{ field.help_text|striptags }}">{% tabler_icon "help-circle" css_class="icon-inline" %}</span>
                         {% endif %}
                     </span>
                 </th>
@@ -19,8 +19,7 @@
         {% endfor %}
 
         {% if inline_admin_formset.formset.can_delete and inline_admin_formset.has_delete_permission %}
-            <th class="align-middle border-b border-base-200 dark:border-base-800 font-semibold px-3 py-2 text-start text-font-important-light text-sm whitespace-nowrap lg:w-px dark:text-font-important-dark">
-            </th>
+            <th class="w-1"></th>
         {% endif %}
     </tr>
 </thead>

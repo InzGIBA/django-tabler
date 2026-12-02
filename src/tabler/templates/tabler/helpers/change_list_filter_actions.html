@@ -1,33 +1,25 @@
 {% load i18n tabler %}
 
 {% if cl.model_admin.list_filter_submit or cl.is_facets_optional or cl.has_active_filters %}
-    <div class="bg-white border-t border-base-200 flex flex-col gap-2 px-3 py-2.5 dark:bg-base-800 dark:border-base-700 {% if not cl.model_admin.list_filter_sheet %}2xl:pb-0 2xl:border-t-0! 2xl:bg-transparent! 2xl:px-0{% endif %}">
+    <div class="card-footer d-flex flex-column gap-2">
         {% if cl.model_admin.list_filter_submit %}
-            {% component "tabler/components/button.html" with submit=1 %}
-                {% trans "Apply Filters" %}
-            {% endcomponent %}
+            <button type="submit" form="filter-form" class="btn btn-primary w-100">{% trans "Apply Filters" %}</button>
         {% endif %}
 
         {% if cl.is_facets_optional or cl.has_active_filters %}
-            <span id="changelist-filter-extra-actions" class="flex flex-row flex-wrap gap-2 items-center">
+            <div id="changelist-filter-extra-actions" class="d-flex flex-wrap gap-2 align-items-center">
                 {% if cl.is_facets_optional %}
                     {% if cl.add_facets %}
-                        {% component "tabler/components/button.html" with href=cl.remove_facet_link class="hidelink grow" variant="default" %}
-                            {% trans "Hide counts" %}
-                        {% endcomponent %}
+                        <a href="{{ cl.remove_facet_link }}" class="btn hidelink flex-grow-1">{% trans "Hide counts" %}</a>
                     {% else %}
-                        {% component "tabler/components/button.html" with href=cl.add_facet_link class="viewlink grow" variant="default" %}
-                            {% trans "Show counts" %}
-                        {% endcomponent %}
+                        <a href="{{ cl.add_facet_link }}" class="btn viewlink flex-grow-1">{% trans "Show counts" %}</a>
                     {% endif %}
                 {% endif %}
 
                 {% if cl.has_active_filters %}
-                    {% component "tabler/components/button.html" with href=cl.clear_all_filters_qs class="clearall grow" variant="default" %}
-                        {% trans "Clear all filters" %}
-                    {% endcomponent %}
+                    <a href="{{ cl.clear_all_filters_qs }}" class="btn clearall flex-grow-1">{% trans "Clear all filters" %}</a>
                 {% endif %}
-            </span>
+            </div>
         {% endif %}
     </div>
 {% endif %}

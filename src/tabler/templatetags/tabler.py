@@ -22,6 +22,7 @@ from django.template import Context, Library, Node, RequestContext, TemplateSynt
 from django.template.base import NodeList, Parser, Token, token_kwargs
 from django.template.loader import render_to_string
 from django.urls import NoReverseMatch, reverse
+from django.utils.html import format_html
 from django.utils.module_loading import import_string
 from django.utils.safestring import mark_safe
 from django.utils.text import slugify
@@ -30,6 +31,7 @@ from django.utils.translation import gettext_lazy as _
 from tabler.components import ComponentRegistry
 from tabler.enums import ActionVariant
 from tabler.exceptions import TablerException
+from tabler.icons import TABLER_ICONS
 from tabler.sections import BaseSection
 from tabler.templatetags.tabler_list import (
     tabler_horizontal_filters,
@@ -234,8 +236,74 @@ def class_name(value: Any) -> str:
 
 
 @register.filter
+def variant_name(variant: Any) -> str:
+    """Name of an action/label variant. Accepts ``ActionVariant`` members and plain strings."""
+    return str(getattr(variant, "value", variant) or "default")
+
+
+@register.simple_tag(name="tabler_icon")
+def tabler_icon(name: str, css_class: str | None = None) -> str:
+    """Render a Tabler Icons outline icon as inline SVG: {% tabler_icon "search" %}."""
+    body = TABLER_ICONS.get(name)
+
+    if body is None:
+        return ""
+
+    return format_html(
+        '<svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-{name}{css_class}"'
+        ' width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"'
+        ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{body}</svg>',
+        name=name,
+        css_class=f" {css_class}" if css_class else "",
+        body=mark_safe(body),
+    )
+
+
+@register.simple_tag(name="app_icon")
+def app_icon(name: str | None, css_class: str | None = None) -> str:
+    """
+    Render an icon given by user configuration (sidebar, actions, displays, components).
+
+    Names prefixed with ``tabler:`` resolve to a Tabler Icons outline icon, anything else
+    is a Material Symbols ligature.
+    """
+    if not name:
+        return ""
+
+    if name.startswith("tabler:"):
+        return tabler_icon(name.removeprefix("tabler:"), css_class)
+
+    return format_html(
+        '<span class="material-symbols-outlined{css_class}">{name}</span>',
+        css_class=f" {css_class}" if css_class else "",
+        name=name,
+    )
+
+
+@register.filter
 def is_list(value: Any) -> bool:
     return isinstance(value, list)
+
+
+BADGE_COLORS = {
+    "info": "blue",
+    "success": "green",
+    "warning": "orange",
+    "primary": "primary",
+    "danger": "red",
+    "default": "secondary",
+}
+
+
+@register.simple_tag
+def badge_classes(variant: str | None, style: str | None = "light") -> str:
+    """Tabler badge colors for a label variant: ``info``, ``success``, ``warning``, ``primary``, ``danger`` or ``default``."""
+    color = BADGE_COLORS.get(variant or "", "secondary")
+
+    if style == "solid":
+        return f"bg-{color} text-{color}-fg"
+
+    return f"bg-{color}-lt text-{color}"
 
 
 @register.filter
@@ -433,25 +501,103 @@ def element_classes(context: RequestContext, key: str) -> str:
 
 
 @register.simple_tag(takes_context=True)
-def fieldset_rows_classes(context: RequestContext) -> str:
-    classes = [
-        "form-rows",
-        "aligned",
-    ]
+def container_class(context: RequestContext) -> str:
+    """Bootstrap container for the page: fluid for full-width changelists, popups and custom full-width pages."""
+    changelist = context.get("cl")
+    list_fullwidth = bool(
+        changelist
+        and getattr(getattr(changelist, "model_admin", None), "list_fullwidth", False)
+    )
 
-    if not context.get("stacked") and not context.get("fieldset_tab"):
-        classes.extend(
-            [
-                "border",
-                "border-base-200",
-                "overflow-hidden",
-                "rounded-default",
-                "shadow-xs",
-                "dark:border-base-800",
-            ]
+    if list_fullwidth or context.get("is_fullwidth") == "1" or context.get("is_popup"):
+        return "container-fluid"
+
+    return "container-xl"
+
+
+@register.simple_tag(takes_context=True)
+def theme_variables(context: RequestContext) -> str:
+    """
+    CSS custom properties mapping the COLORS and BORDER_RADIUS settings onto
+    Tabler's theme. Without COLORS in settings Tabler's default palette is kept.
+    """
+    rules: list[str] = []
+    border_radius = context.get("border_radius")
+    colors: dict[str, Any] = context.get("colors") or {}
+
+    if border_radius:
+        rules.append(
+            ":root,[data-bs-theme=light],[data-bs-theme=dark]{"
+            f"--tblr-border-radius:{border_radius};"
+            f"--tblr-border-radius-sm:calc({border_radius} * .67);"
+            f"--tblr-border-radius-lg:calc({border_radius} * 1.33);"
+            f"--tblr-border-radius-xl:calc({border_radius} * 2.67);"
+            f"--tblr-border-radius-xxl:calc({border_radius} * 5.33)"
+            "}"
         )
 
-    return " ".join(set(classes))
+    if context.get("colors_customized"):
+        weights = "".join(
+            f"--color-{name}-{weight}:{value};"
+            for name, palette in colors.items()
+            if name != "font"
+            for weight, value in palette.items()
+        )
+        font = colors.get("font", {})
+        base = colors.get("base", {})
+        primary = colors.get("primary", {})
+
+        rules.append(
+            ":root,[data-bs-theme=light]{"
+            f"{weights}"
+            f"--tblr-primary:{primary.get('600')};"
+            f"--tblr-body-color:{font.get('default-light')};"
+            f"--tblr-secondary-color:{font.get('subtle-light')};"
+            f"--tblr-tertiary-color:{font.get('subtle-light')};"
+            f"--tblr-emphasis-color:{font.get('important-light')};"
+            f"--tblr-heading-color:{font.get('important-light')};"
+            f"--tblr-body-bg:{base.get('50')};"
+            "--tblr-bg-surface:#fff;"
+            f"--tblr-bg-surface-secondary:{base.get('50')};"
+            "--tblr-bg-forms:#fff;"
+            f"--tblr-border-color:{base.get('200')};"
+            f"--tblr-muted:{base.get('500')};"
+            f"--tblr-secondary:{base.get('500')};"
+            f"--tblr-light:{base.get('100')};"
+            f"--tblr-dark:{base.get('900')}"
+            "}"
+        )
+        rules.append(
+            "[data-bs-theme=dark]{"
+            f"--tblr-primary:{primary.get('500')};"
+            f"--tblr-body-color:{font.get('default-dark')};"
+            f"--tblr-secondary-color:{font.get('subtle-dark')};"
+            f"--tblr-tertiary-color:{font.get('subtle-dark')};"
+            f"--tblr-emphasis-color:{font.get('important-dark')};"
+            f"--tblr-heading-color:{font.get('important-dark')};"
+            f"--tblr-body-bg:{base.get('900')};"
+            f"--tblr-bg-surface:{base.get('800')};"
+            f"--tblr-bg-surface-secondary:{base.get('900')};"
+            f"--tblr-bg-forms:{base.get('800')};"
+            f"--tblr-border-color:{base.get('800')};"
+            f"--tblr-muted:{base.get('400')};"
+            f"--tblr-secondary:{base.get('400')};"
+            f"--tblr-light:{base.get('800')};"
+            f"--tblr-dark:{base.get('100')}"
+            "}"
+        )
+
+    if not rules:
+        return ""
+
+    return format_html(
+        '<style id="tabler-theme-colors">{}</style>', mark_safe("".join(rules))
+    )
+
+
+@register.simple_tag(takes_context=True)
+def fieldset_rows_classes(context: RequestContext) -> str:
+    return "form-rows aligned"
 
 
 @register.simple_tag(takes_context=True)
@@ -459,22 +605,6 @@ def fieldset_line_classes(context: RequestContext) -> str:
     classes = [
         "form-row",
         "field-line",
-        "flex",
-        "flex-col",
-        "grow",
-        "group",
-        "group/line",
-        "px-3",
-        "py-2.5",
-        "border-b",
-        "border-base-200",
-        "border-dashed",
-        "min-h-[59px]",
-        "group-[.last]/row:border-b-0",
-        "lg:flex-row",
-        "lg:items-center",
-        "dark:border-base-800",
-        "last:border-b-0",
     ]
 
     field: AdminField | None = context.get("field")
@@ -494,76 +624,25 @@ def fieldset_line_classes(context: RequestContext) -> str:
 @register.simple_tag(takes_context=True)
 def action_item_classes(context: RequestContext, action: dict) -> str:
     classes = [
-        "border",
-        "border-base-200",
-        "select-none",
-        "max-lg:-mt-px",
-        "max-lg:first:rounded-t-default",
-        "max-lg:last:rounded-b-default",
-        "min-lg:-ms-px",
-        "min-lg:first:rounded-s-default",
-        "min-lg:last:rounded-e-default",
+        "page-action",
     ]
 
-    variant_classes = {
-        ActionVariant.PRIMARY: [
-            "border-primary-700",
-            "bg-primary-600",
-            "text-white",
-            "dark:border-primary-500",
-            "hover:bg-primary-600/80",
-        ],
-        ActionVariant.DANGER: [
-            "border-red-700",
-            "bg-red-600",
-            "text-white",
-            "dark:border-red-500",
-            "hover:bg-red-600/80",
-        ],
-        ActionVariant.SUCCESS: [
-            "border-green-700",
-            "bg-green-600",
-            "text-white",
-            "dark:border-green-500",
-            "hover:bg-green-600/80",
-        ],
-        ActionVariant.INFO: [
-            "border-blue-700",
-            "bg-blue-600",
-            "text-white",
-            "dark:border-blue-500",
-            "hover:bg-blue-600/80",
-        ],
-        ActionVariant.WARNING: [
-            "border-orange-700",
-            "bg-orange-600",
-            "text-white",
-            "dark:border-orange-500",
-            "hover:bg-orange-600/80",
-        ],
-        ActionVariant.DEFAULT: [
-            "border-base-200",
-            "hover:text-primary-600",
-            "dark:hover:text-primary-500",
-            "dark:border-base-700",
-            "hover:bg-base-500/8",
-        ],
-    }
+    variant = (
+        action.get("variant", ActionVariant.DEFAULT)
+        if isinstance(action, dict)
+        else ActionVariant.DEFAULT
+    )
 
-    if "variant" not in action:
-        variant = ActionVariant.DEFAULT
-    else:
-        variant = action["variant"]
+    if isinstance(variant, str):
+        try:
+            variant = ActionVariant(variant)
+        except ValueError:
+            variant = ActionVariant.DEFAULT
 
-        if isinstance(variant, str):
-            try:
-                variant = ActionVariant(variant)
-            except ValueError:
-                variant = ActionVariant.DEFAULT
+    if variant != ActionVariant.DEFAULT:
+        classes.append(f"page-action-{variant.value}")
 
-    classes.extend(variant_classes[variant])
-
-    return " ".join(set(classes))
+    return " ".join(classes)
 
 
 @register.filter
@@ -789,7 +868,16 @@ def header_title(context: RequestContext) -> str:
         )
 
     if len(parts) == 0:
-        user = context.request.user
+        user = getattr(context.request, "user", None)
+
+        if user is None:
+            parts.append({"title": _("Welcome")})
+            return render_to_string(
+                "tabler/helpers/header_title.html",
+                request=context.request,
+                context={"parts": parts},
+            )
+
         username = user.get_username()
 
         if hasattr(user, "get_short_name") and callable(user.get_short_name):

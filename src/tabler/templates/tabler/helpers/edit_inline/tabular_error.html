@@ -1,9 +1,8 @@
-{% load admin_modify %}
+{% load admin_modify tabler %}
 
 {% if inline_admin_form.form.non_field_errors %}
-    <tr class="row-form-errors group inline-tabular">
+    <tr class="inline-errors-row">
         <td colspan="{{ inline_admin_form|cell_count }}">
-
             {% include "tabler/helpers/messages/error.html" with errors=inline_admin_form.form.non_field_errors %}
         </td>
     </tr>

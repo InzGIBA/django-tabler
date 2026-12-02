@@ -1,67 +1,58 @@
 {% load i18n admin_urls tabler %}
 
-<div {% if not is_popup %}id="submit-row"{% endif %} class="relative lg:sticky lg:bottom-0 z-40">
-    <div class="rounded-b-default pb-4 px-4 lg:border-t lg:border-base-200 relative lg:scrollable-top lg:py-0 dark:border-base-800">
-        <div class="absolute inset-0 backdrop-blur-xs bg-white/80 dark:bg-base-900/80 z-10"></div>
-        <div class="flex flex-col-reverse gap-3 items-center relative mx-auto lg:flex-row-reverse {% if not is_popup or show_container|default:False %}container{% endif %} lg:h-[64px] z-20">
+<div {% if not is_popup %}id="submit-row"{% endif %} class="submit-row {% if not is_popup %}submit-row-sticky{% endif %}">
+    <div class="submit-row-card card shadow-lg{% if is_popup %} mt-3{% endif %}">
+        <div class="card-body py-2 d-flex flex-wrap align-items-center gap-2">
             {% block submit-row %}
                 {% if show_save %}
-                    {% component "tabler/components/button.html" with submit=1 form=opts.model_name|add:"_form" name="_save" class="w-full lg:w-auto" %}
-                        {% trans "Save" %}
-                    {% endcomponent %}
+                    <button type="submit" form="{{ opts.model_name }}_form" name="_save" class="btn btn-primary">{% trans "Save" %}</button>
                 {% endif %}
 
                 {% for action in actions_submit_line %}
-                    {% component "tabler/components/button.html" with submit=1 form=opts.model_name|add:"_form" name=action.attrs.name|default:action.action_name variant=action.variant.value|default:"default" class="w-full lg:w-auto" attrs=action.attrs %}
+                    <button type="submit" form="{{ opts.model_name }}_form" name="{{ action.attrs.name|default:action.action_name }}" class="btn {% if action.variant|variant_name == "primary" %}btn-primary{% elif action.variant|variant_name == "danger" %}btn-danger{% elif action.variant|variant_name == "success" %}btn-success{% elif action.variant|variant_name == "warning" %}btn-warning{% elif action.variant|variant_name == "info" %}btn-info{% endif %}"{% if action.attrs %} {% include "tabler/helpers/attrs.html" with attrs=action.attrs %}{% endif %}>
                         {% if action.icon %}
-                            <span class="material-symbols-outlined">
-                                {{ action.icon }}
-                            </span>
+                            {% app_icon action.icon css_class="me-1" %}
                         {% endif %}
 
                         {{ action.description }}
-                    {% endcomponent %}
+                    </button>
                 {% endfor %}
 
                 {% if show_save_and_continue %}
-                    {% component "tabler/components/button.html" with submit=1 form=opts.model_name|add:"_form" name="_continue" variant="default" class="w-full lg:w-auto" %}
+                    <button type="submit" form="{{ opts.model_name }}_form" name="_continue" class="btn">
                         {% if can_change %}
                             {% trans "Save and continue editing" %}
                         {% else %}
                             {% trans "Save and view" %}
                         {% endif %}
-                    {% endcomponent %}
+                    </button>
                 {% endif %}
 
                 {% if show_save_and_add_another %}
-                    {% component "tabler/components/button.html" with submit=1 form=opts.model_name|add:"_form" name="_addanother" variant="default" class="w-full lg:w-auto" %}
+                    <button type="submit" form="{{ opts.model_name }}_form" name="_addanother" class="btn">
                         {% trans "Save and add another" %}
-                    {% endcomponent %}
+                    </button>
                 {% endif %}
 
                 {% if show_save_as_new %}
-                    {% component "tabler/components/button.html" with submit=1 form=opts.model_name|add:"_form" name="_saveasnew" variant="default" class="w-full lg:w-auto" %}
+                    <button type="submit" form="{{ opts.model_name }}_form" name="_saveasnew" class="btn">
                         {% trans "Save as new" %}
-                    {% endcomponent %}
+                    </button>
                 {% endif %}
 
-                <div class="flex flex-col gap-3 me-auto w-full lg:flex-row lg:w-auto">
+                <div class="btn-list flex-nowrap ms-auto">
                     {% if show_close or adminform.model_admin.change_form_show_cancel_button %}
                         {% url opts|admin_urlname:'changelist' as changelist_url %}
                         {% add_preserved_filters changelist_url as link %}
 
-                        {% component "tabler/components/button.html" with href=link variant="default" class="w-full lg:w-auto"%}
-                            {% trans "Close" %}
-                        {% endcomponent %}
+                        <a href="{{ link }}" class="btn">{% trans "Close" %}</a>
                     {% endif %}
 
                     {% if show_delete_link and original %}
                         {% url opts|admin_urlname:'delete' original.pk|admin_urlquote as delete_url %}
                         {% add_preserved_filters delete_url as link %}
 
-                        {% component "tabler/components/button.html" with href=link variant="danger" class="mr-auto w-full lg:w-auto" %}
-                            {% trans "Delete" %} {{ opts.verbose_name }}
-                        {% endcomponent %}
+                        <a href="{{ link }}" class="btn btn-ghost-danger">{% tabler_icon "trash" %} {% trans "Delete" %} {{ opts.verbose_name }}</a>
                     {% endif %}
                 </div>
             {% endblock %}

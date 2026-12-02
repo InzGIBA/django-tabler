@@ -13,25 +13,8 @@ from tabler.widgets import (
 
 WYSIWYG_CLASSES = [
     *PROSE_CLASSES,
-    "border!",
-    "border-base-200!",
-    "group-[.errors]:border-red-600",
-    "max-w-none",
-    "px-3!",
-    "py-2!",
-    "rounded-default!",
-    "shadow-xs",
-    "text-base-500",
-    "w-full",
-    "focus:outline-2!",
-    "focus:-outline-offset-2!",
-    "focus:outline-primary-600!",
-    "dark:border-base-700!",
-    "dark:text-base-300!",
-    "group-[.errors]:border-red-600!",
-    "focus:group-[.errors]:outline-red-600!",
-    "dark:group-[.errors]:border-red-500!",
-    "dark:focus:group-[.errors]:outline-red-500!",
+    "form-wysiwyg",
+    "w-100",
 ]
 
 

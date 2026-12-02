@@ -1,5 +1,5 @@
 {% if inputs %}
-    <div class="flex flex-col gap-2 justify-end lg:flex-row {{ field_class }}">
+    <div class="btn-list{% if field_class %} {{ field_class }}{% endif %}">
         {% for input in inputs %}
             {% include "tabler_crispy/layout/baseinput.html" %}
         {% endfor %}

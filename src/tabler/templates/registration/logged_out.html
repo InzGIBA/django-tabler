@@ -7,22 +7,16 @@
 {% endblock %}
 
 {% block content %}
-    <div id="page" class="bg-white flex min-h-screen dark:bg-base-900 ">
-        <div class="flex grow items-center justify-center mx-auto px-4">
-            <div class="w-full sm:w-96">
-                <h1 class="font-semibold mb-4 text-font-important-light text-xl tracking-tight dark:text-font-important-dark">
-                    {% trans "You have been successfully logged out from the administration" %}
-                </h1>
+    <div class="card card-md">
+        <div class="card-body text-center">
+            <div class="mb-3 text-primary">{% tabler_icon "circle-check" css_class="icon-xl" %}</div>
 
-                <p class="leading-relaxed mb-10">
-                    {% trans "Thanks for spending some quality time with the web site today." %}
-                </p>
+            <h2 class="card-title mb-2">{% trans "You have been successfully logged out from the administration" %}</h2>
 
-                {% url "admin:index" as login_url %}
-                {% component "tabler/components/button.html" with href=login_url variant="primary" class="w-full" %}
-                    {% trans "Log in again" %} <span class="material-symbols-outlined relative right-0 transition-all group-hover:-right-1 text-sm">arrow_forward</span>
-                {% endcomponent %}
-            </div>
+            <p class="text-secondary mb-4">{% trans "Thanks for spending some quality time with the web site today." %}</p>
+
+            {% url "admin:index" as login_url %}
+            <a href="{{ login_url }}" class="btn btn-primary w-100">{% trans "Log in again" %}</a>
         </div>
     </div>
 {% endblock %}

@@ -1,21 +1,27 @@
-<div id="{{ inline_admin_formset.formset.prefix }}-group" data-inline-type="stacked" {% if inline_admin_formset.opts.tab %}x-show="activeTab == '{{ inline_admin_formset.formset.prefix|slugify }}'"{% else %}x-show="activeTab == 'general'"{% endif %}>
-    <fieldset class="module relative {{ inline_admin_formset.classes }}" aria-labelledby="{{ inline_admin_formset.formset.prefix }}-heading">
-        {% if inline_admin_formset.is_collapsible %}<details><summary class="*:mb-0">{% endif %}
+{% load tabler %}
 
+<div id="{{ inline_admin_formset.formset.prefix }}-group" class="inline-related inline-stacked {{ inline_admin_formset.classes }}" data-inline-type="stacked" {% if inline_admin_formset.opts.tab %}x-show="activeTab == '{{ inline_admin_formset.formset.prefix|slugify }}'"{% else %}x-show="activeTab == 'general'"{% endif %}>
+    <div class="card mb-3">
+        {% if inline_admin_formset.is_collapsible %}<details{% if inline_admin_formset.errors %} open{% endif %}>{% endif %}
+
+        {% if inline_admin_formset.is_collapsible %}<summary class="card-header inline-collapsible-header">{% else %}<div class="card-header inline-heading">{% endif %}
         {% include "tabler/helpers/inline_heading.html" %}
-
-        {% if inline_admin_formset.is_collapsible %}</summary>{% endif %}
+        {% if inline_admin_formset.is_collapsible %}</summary>{% else %}</div>{% endif %}
 
         {% if inline_admin_formset.opts.template_before %}
-            {% include inline_admin_formset.opts.template_before %}
+            <div class="card-body pb-0">
+                {% include inline_admin_formset.opts.template_before %}
+            </div>
         {% endif %}
 
         {% include "tabler/helpers/edit_inline/stacked_list.html" %}
 
         {% if inline_admin_formset.opts.template_after %}
-            {% include inline_admin_formset.opts.template_after %}
+            <div class="card-body pt-0">
+                {% include inline_admin_formset.opts.template_after %}
+            </div>
         {% endif %}
 
         {% if inline_admin_formset.is_collapsible %}</details>{% endif %}
-    </fieldset>
+    </div>
 </div>

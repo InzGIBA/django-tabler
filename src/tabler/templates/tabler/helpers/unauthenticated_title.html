@@ -1,11 +1,31 @@
-{% load i18n %}
+{% load i18n tabler %}
 
-<div class="border-b border-base-200 mb-8 pb-6 dark:border-base-800">
-    <h1 class="font-semibold">
-        {% if subtitle %}
-            <span class="block text-font-important-light dark:text-font-important-dark">{{ subtitle }} </span>
-        {% endif %}
+{% if site_logo or site_icon %}
+    <div class="text-center mb-4">
+        <a href="{% url 'admin:index' %}" class="navbar-brand navbar-brand-autodark justify-content-center">
+            {% if site_logo %}
+                {% if site_logo.light and site_logo.dark %}
+                    <img src="{{ site_logo.light }}" alt="{{ title }}" class="navbar-brand-image hide-theme-dark" height="40">
+                    <img src="{{ site_logo.dark }}" alt="{{ title }}" class="navbar-brand-image hide-theme-light" height="40">
+                {% else %}
+                    <img src="{{ site_logo }}" class="navbar-brand-image" alt="{{ title }}" height="40">
+                {% endif %}
+            {% elif site_icon %}
+                {% if site_icon.light and site_icon.dark %}
+                    <img src="{{ site_icon.light }}" alt="{{ title }}" class="navbar-brand-image hide-theme-dark">
+                    <img src="{{ site_icon.dark }}" alt="{{ title }}" class="navbar-brand-image hide-theme-light">
+                {% else %}
+                    <img src="{{ site_icon }}" class="navbar-brand-image" alt="{{ title }}">
+                {% endif %}
+            {% endif %}
+        </a>
+    </div>
+{% endif %}
 
-        <span class="block font-semibold text-primary-600 tracking-tight text-xl dark:text-primary-500">{{ title }}</span>
-    </h1>
-</div>
+<h1 class="h2 text-center mb-4">
+    {% if subtitle %}
+        {{ subtitle }} {{ title }}
+    {% else %}
+        {{ title }}
+    {% endif %}
+</h1>

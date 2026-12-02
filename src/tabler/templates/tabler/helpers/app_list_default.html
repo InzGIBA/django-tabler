@@ -1,53 +1,53 @@
-{% load i18n %}
+{% load i18n tabler %}
 
 {% if app_list %}
     {% for app in app_list %}
-        <div class="app-{{ app.app_label }} module{% if app.app_url in request.path %} current-app{% endif %}">
-            <h2 class="bg-base-100 flex flex-row font-semibold h-[38px] gap-1 items-center mb-3 px-3 rounded-default text-important dark:bg-white/[.02]">
-                <a href="{{ app.app_url }}" class="section" title="{% blocktranslate with name=app.name %}Models in the {{ name }} application{% endblocktranslate %}">
-                    {{ app.name }}
-                </a>
-            </h2>
-
-            <table class="border border-base-200 border-spacing-none border-separate rounded-default overflow-hidden shadow-xs w-full dark:border-base-800">
-                {% for model in app.models %}
-                    <tr class="model-{{ model.object_name|lower }}{% if model.admin_url in request.path %} current-model{% endif %} *:border-b *:border-base-200 dark:*:border-base-800 last:*:border-b-0 hover:bg-base-50 dark:hover:bg-white/[.02]">
-                        {% if model.admin_url %}
-                            <th scope="row" class="font-normal px-3 py-2.5 text-left text-important">
-                                <a href="{{ model.admin_url }}"{% if model.admin_url in request.path %} aria-current="page"{% endif %}>
-                                    {{ model.name }}
-                                </a>
-                            </th>
+        <div class="card app-{{ app.app_label }} module{% if app.app_url in request.path %} current-app{% endif %} mb-3">
+            {% if app.name %}
+                <div class="card-header">
+                    <h2 class="card-title mb-0">
+                        {% if app.app_url %}
+                            <a href="{{ app.app_url }}" class="text-reset" title="{% blocktranslate with name=app.name %}Models in the {{ name }} application{% endblocktranslate %}">{{ app.name }}</a>
                         {% else %}
-                            <th scope="row" class="font-normal px-3 py-2.5 text-left text-important">
+                            {{ app.name }}
+                        {% endif %}
+                    </h2>
+                </div>
+            {% endif %}
+
+            <div class="list-group list-group-flush list-group-hoverable">
+                {% for model in app.models %}
+                    <div class="list-group-item model-{{ model.object_name|lower }}{% if model.admin_url in request.path %} current-model{% endif %} d-flex align-items-center gap-2 py-2">
+                        {% if model.admin_url %}
+                            <a href="{{ model.admin_url }}" class="flex-fill text-truncate"{% if model.admin_url in request.path %} aria-current="page"{% endif %}>
                                 {{ model.name }}
-                            </th>
+                            </a>
+                        {% else %}
+                            <span class="flex-fill text-truncate text-secondary">{{ model.name }}</span>
                         {% endif %}
 
-                        <td class="pl-3 text-right w-px">
-                            <div class="flex flex-row items-center ml-auto justify-end text-icon *:border-l *:flex *:items-center *:justify-center *:h-[22px] *:w-[40px] *:hover:text-primary-600 *:dark:border-base-700 *:dark:hover:text-primary-500 *:first:border-l-0">
-                                {% if model.admin_url and show_changelinks %}
-                                    {% if model.view_only %}
-                                        <a href="{{ model.admin_url }}" class="viewlink" title="{% translate 'View' %} ">
-                                            <span class="material-symbols-outlined">visibility</span>
-                                        </a>
-                                    {% else %}
-                                        <a href="{{ model.admin_url }}" class="changelink" title="{% translate 'Change' %}">
-                                            <span class="material-symbols-outlined">edit</span>
-                                        </a>
-                                    {% endif %}
-                                {% endif %}
-
-                                {% if model.add_url %}
-                                    <a href="{{ model.add_url }}" class="addlink" title="{% translate 'Add' %}">
-                                        <span class="material-symbols-outlined">add</span>
+                        <div class="btn-list flex-nowrap ms-auto">
+                            {% if model.admin_url and show_changelinks %}
+                                {% if model.view_only %}
+                                    <a href="{{ model.admin_url }}" class="viewlink btn btn-ghost btn-sm btn-icon" title="{% translate 'View' %}" aria-label="{% translate 'View' %}">
+                                        {% tabler_icon "eye" %}
+                                    </a>
+                                {% else %}
+                                    <a href="{{ model.admin_url }}" class="changelink btn btn-ghost btn-sm btn-icon" title="{% translate 'Change' %}" aria-label="{% translate 'Change' %}">
+                                        {% tabler_icon "pencil" %}
                                     </a>
                                 {% endif %}
-                            </div>
-                        </td>
-                    </tr>
+                            {% endif %}
+
+                            {% if model.add_url %}
+                                <a href="{{ model.add_url }}" class="addlink btn btn-ghost btn-sm btn-icon" title="{% translate 'Add' %}" aria-label="{% translate 'Add' %}">
+                                    {% tabler_icon "plus" %}
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
                 {% endfor %}
-            </table>
+            </div>
         </div>
     {% endfor %}
 {% else %}

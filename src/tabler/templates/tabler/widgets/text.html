@@ -1,28 +1,27 @@
+{% load tabler %}
 
-<div class="max-w-2xl relative w-full">
-    {% if widget.prefix %}
-        <span class="absolute left-3 top-0 bottom-0 flex items-center justify-center">
-            {{ widget.prefix }}
-        </span>
-    {% endif %}
+{% if widget.prefix or widget.prefix_icon or widget.suffix or widget.suffix_icon %}
+    <div class="form-widget input-group">
+        {% if widget.prefix or widget.prefix_icon %}
+            <span class="input-group-text d-inline-flex align-items-center gap-1">
+                {% if widget.prefix %}{{ widget.prefix }}{% endif %}
 
-    {% if widget.prefix_icon %}
-        <span class="material-symbols-outlined absolute left-3 top-0 bottom-0 flex items-center justify-center text-base-400 dark:text-base-500">
-            {{ widget.prefix_icon }}
-        </span>
-    {% endif %}
+                {% if widget.prefix_icon %}{% app_icon widget.prefix_icon %}{% endif %}
+            </span>
+        {% endif %}
 
-    {% include "django/forms/widgets/input.html" %}
+        {% include "django/forms/widgets/input.html" %}
 
-    {% if widget.suffix %}
-        <span class="absolute right-3 top-0 bottom-0 flex items-center justify-center">
-            {{ widget.suffix }}
-        </span>
-    {% endif %}
+        {% if widget.suffix or widget.suffix_icon %}
+            <span class="input-group-text d-inline-flex align-items-center gap-1">
+                {% if widget.suffix %}{{ widget.suffix }}{% endif %}
 
-    {% if widget.suffix_icon %}
-        <span class="material-symbols-outlined absolute right-3 top-0 bottom-0 flex items-center justify-center text-base-400 dark:text-base-500">
-            {{ widget.suffix_icon }}
-        </span>
-    {% endif %}
-</div>
+                {% if widget.suffix_icon %}{% app_icon widget.suffix_icon %}{% endif %}
+            </span>
+        {% endif %}
+    </div>
+{% else %}
+    <div class="form-widget">
+        {% include "django/forms/widgets/input.html" %}
+    </div>
+{% endif %}

@@ -2,6 +2,7 @@
 Comprehensive tests for the django-tabler engine, views HTMX functions,
 and sites new methods.
 """
+
 import json
 import os
 from unittest.mock import MagicMock, patch
@@ -13,8 +14,17 @@ from django.template import TemplateDoesNotExist
 from django.test import RequestFactory
 from django.test.utils import override_settings
 
-from tabler.engine.backend import MinijinjaBackend, MinijinjaStringTemplate, MinijinjaTemplate
-from tabler.engine.helpers import _get_messages, _static_helper, _url_helper, get_default_context
+from tabler.engine.backend import (
+    MinijinjaBackend,
+    MinijinjaStringTemplate,
+    MinijinjaTemplate,
+)
+from tabler.engine.helpers import (
+    _get_messages,
+    _static_helper,
+    _url_helper,
+    get_default_context,
+)
 from tabler.engine.loader import FSD_LAYERS, FSDTemplateLoader
 from tabler.settings import CONFIG_DEFAULTS
 from tabler.sites import TablerAdminSite
@@ -27,7 +37,6 @@ from tabler.views import (
     htmx_partial_response,
     is_htmx_request,
 )
-
 
 # ---------------------------------------------------------------------------
 # Fixtures
@@ -339,12 +348,19 @@ class TestFSDTemplateLoader:
 
     def test_validate_fsd_import_same_layer(self, loader):
         """Imports within the same layer should be allowed."""
-        assert loader.validate_fsd_import("shared/ui/a.html", "shared/ui/b.html") is True
+        assert (
+            loader.validate_fsd_import("shared/ui/a.html", "shared/ui/b.html") is True
+        )
 
     def test_validate_fsd_import_lower_to_higher(self, loader):
         """Lower layers (higher index) importing higher layers (lower index) is invalid."""
         # shared (index 5) importing from features (index 3) is invalid
-        assert loader.validate_fsd_import("shared/ui/a.html", "features/bulk_actions/ui/b.html") is False
+        assert (
+            loader.validate_fsd_import(
+                "shared/ui/a.html", "features/bulk_actions/ui/b.html"
+            )
+            is False
+        )
 
     def test_validate_fsd_import_higher_to_lower(self, loader):
         """Higher layers (lower index) importing lower layers (higher index) is allowed."""
@@ -365,15 +381,27 @@ class TestFSDTemplateLoader:
 
     def test_validate_fsd_import_shared_importing_nothing(self, loader):
         """shared importing from nothing (same layer) is valid."""
-        assert loader.validate_fsd_import("shared/ui/a.html", "shared/ui/b.html") is True
+        assert (
+            loader.validate_fsd_import("shared/ui/a.html", "shared/ui/b.html") is True
+        )
 
     def test_validate_fsd_import_pages_importing_shared(self, loader):
         """pages importing from shared is valid (pages index 1 < shared index 5)."""
-        assert loader.validate_fsd_import("pages/dashboard/ui/index.html", "shared/ui/b.html") is True
+        assert (
+            loader.validate_fsd_import(
+                "pages/dashboard/ui/index.html", "shared/ui/b.html"
+            )
+            is True
+        )
 
     def test_validate_fsd_import_shared_importing_pages(self, loader):
         """shared importing from pages is invalid (shared index 5 > pages index 1)."""
-        assert loader.validate_fsd_import("shared/ui/a.html", "pages/dashboard/ui/index.html") is False
+        assert (
+            loader.validate_fsd_import(
+                "shared/ui/a.html", "pages/dashboard/ui/index.html"
+            )
+            is False
+        )
 
     def test_get_layer_known(self, loader):
         assert loader._get_layer("shared/ui/badge.html") == "shared"
@@ -388,7 +416,14 @@ class TestFSDTemplateLoader:
         assert loader._get_layer("base.html") is None
 
     def test_fsd_layers_constant(self):
-        assert FSD_LAYERS == ["app", "pages", "widgets", "features", "entities", "shared"]
+        assert FSD_LAYERS == [
+            "app",
+            "pages",
+            "widgets",
+            "features",
+            "entities",
+            "shared",
+        ]
 
 
 # ===========================================================================
@@ -567,6 +602,7 @@ class TestGetMessages:
         request.user = AnonymousUser()
         # Add session middleware support
         from django.contrib.sessions.backends.db import SessionStore
+
         request.session = SessionStore()
         result = _get_messages(request)
         assert result is not None
@@ -885,6 +921,7 @@ class TestTemplateRendering:
 
     def test_render_shared_alert_with_message_object(self, backend):
         """Test rendering alert with a Django-like message object."""
+
         # Use a simple namespace/object since MagicMock attributes
         # may not be accessible in minijinja the same way
         class FakeMessage:
@@ -967,7 +1004,9 @@ class TestDatasetChangeList:
 
         admin_instance = TablerModelAdmin(User, TablerAdminSite())
         list_display = admin_instance.get_list_display(admin_request)
-        list_display_links = admin_instance.get_list_display_links(admin_request, list_display)
+        list_display_links = admin_instance.get_list_display_links(
+            admin_request, list_display
+        )
 
         cl = DatasetChangeList(
             request=admin_request,
@@ -1011,7 +1050,9 @@ class TestDatasetChangeList:
         request.user = AnonymousUser()
 
         list_display = admin_instance.get_list_display(request)
-        list_display_links = admin_instance.get_list_display_links(request, list_display)
+        list_display_links = admin_instance.get_list_display_links(
+            request, list_display
+        )
 
         cl = DatasetChangeList(
             request=request,
@@ -1042,11 +1083,13 @@ class TestDatasetChangeList:
 
         admin_instance = TablerModelAdmin(User, TablerAdminSite())
         # Create request with invalid data that triggers form errors
-        request = request_factory.get("/", {"user-q": "a" * 1000})  # Too long for CharField
+        request = request_factory.get(
+            "/", {"user-q": "a" * 1000}
+        )  # Too long for CharField
         request.user = AnonymousUser()
         # Add session and message storage to request
-        from django.contrib.sessions.backends.db import SessionStore
         from django.contrib.messages.storage.base import BaseStorage
+        from django.contrib.sessions.backends.db import SessionStore
 
         request.session = SessionStore()
         request._messages = BaseStorage(request)
@@ -1054,10 +1097,19 @@ class TestDatasetChangeList:
         from tabler.forms import DatasetChangeListSearchForm
 
         with patch.object(DatasetChangeListSearchForm, "is_valid", return_value=False):
-            with patch.object(DatasetChangeListSearchForm, "errors", {"user-q": ["Invalid input"]}):
-                with patch.object(DatasetChangeListSearchForm, "cleaned_data", {"user-q": ""}, create=True):
+            with patch.object(
+                DatasetChangeListSearchForm, "errors", {"user-q": ["Invalid input"]}
+            ):
+                with patch.object(
+                    DatasetChangeListSearchForm,
+                    "cleaned_data",
+                    {"user-q": ""},
+                    create=True,
+                ):
                     list_display = admin_instance.get_list_display(request)
-                    list_display_links = admin_instance.get_list_display_links(request, list_display)
+                    list_display_links = admin_instance.get_list_display_links(
+                        request, list_display
+                    )
 
                     cl = DatasetChangeList(
                         request=request,
@@ -1084,13 +1136,14 @@ class TestDatasetChangeList:
         cl.model_admin = MagicMock()
         cl.model_admin.get_paginator.return_value = MagicMock()
         request = MagicMock()
-        request.GET.get.return_value = "3"
+        requested_page = 3
+        request.GET.get.return_value = str(requested_page)
         # We just need to test the page_num parsing logic
         try:
             cl.get_results(request)
         except AttributeError:
             pass  # super().get_results needs more setup
-        assert cl.page_num == 3
+        assert cl.page_num == requested_page
 
     def test_get_results_invalid_page(self):
         """Test get_results with invalid page number falls back to 1."""
@@ -1115,7 +1168,7 @@ class TestDatasetChangeList:
             "django.contrib.admin.views.main.ChangeList.get_queryset",
             return_value=MagicMock(),
         ):
-            result = cl.get_queryset(request)
+            cl.get_queryset(request)
             assert cl.query == "test search"
 
     def test_get_filters_returns_empty(self):
@@ -1209,7 +1262,9 @@ class TestTablerModelAdminViewMixin:
         def mock_get_context_data(self_inner, **kwargs):
             return kwargs
 
-        with patch.object(AccessMixin, "get_context_data", create=True, new=mock_get_context_data):
+        with patch.object(
+            AccessMixin, "get_context_data", create=True, new=mock_get_context_data
+        ):
             context = mixin.get_context_data()
 
         assert context["title"] == "Test Page"
@@ -1222,7 +1277,8 @@ class TestBaseAutocompleteView:
     """Tests for BaseAutocompleteView class in views.py."""
 
     def test_paginate_by_default(self):
-        assert BaseAutocompleteView.paginate_by == 20
+        expected_page_size = 20
+        assert BaseAutocompleteView.paginate_by == expected_page_size
 
     def test_is_list_view(self):
         from django.views.generic import ListView
@@ -1239,11 +1295,16 @@ class TestBaseAutocompleteView:
         mock_obj.pk = 1
         mock_obj.__str__ = lambda self: "Test Object"
 
-        with patch.object(BaseAutocompleteView, "get_queryset", return_value=[mock_obj]):
+        with patch.object(
+            BaseAutocompleteView, "get_queryset", return_value=[mock_obj]
+        ):
             with patch.object(
                 BaseAutocompleteView,
                 "get_context_data",
-                return_value={"object_list": [mock_obj], "page_obj": MagicMock(has_next=lambda: False)},
+                return_value={
+                    "object_list": [mock_obj],
+                    "page_obj": MagicMock(has_next=lambda: False),
+                },
             ):
                 with patch("django.views.generic.ListView.get", return_value=None):
                     request = request_factory.get("/")
@@ -1370,4 +1431,3 @@ class TestSitesMinijinjaAdditional:
         content = response.content.decode()
         assert "Submit" in content
         assert "btn-success" in content
-

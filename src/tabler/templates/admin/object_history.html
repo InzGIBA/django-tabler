@@ -1,62 +1,57 @@
 {% extends "admin/base_site.html" %}
-{% load i18n admin_urls %}
+
+{% load i18n admin_urls tabler %}
 
 {% block content %}
     {% if action_list %}
-        <div class="border border-base-200 mb-3 overflow-auto scrollbar-default w-full rounded-default shadow-xs dark:border-base-800">
-            <table class="border-spacing-none border-separate w-full">
-                <thead class="text-important whitespace-nowrap">
-                    <tr class="*:font-semibold *:px-3 *:py-2 *:text-left">
-                        <th>
-                            {% trans 'Date/time' %}
-                        </th>
-
-                        <th>
-                            {% trans 'User' %}
-                        </th>
-
-                        <th>
-                            {% trans 'Action' %}
-                        </th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    {% for action in action_list %}
-                        <tr class="data-row {% cycle '' 'bg-base-50 dark:bg-white/[.02]' %} *:border-t *:border-base-200 *:font-normal *:px-3 *:py-2 *:text-left *:dark:border-base-800">
-                            <td class="h-[45px]">
-                                {{ action.action_time|date:"DATETIME_FORMAT" }}
-                            </td>
-
-                            <td>
-                                {{ action.user.get_username }}{% if action.user.get_full_name %} ({{ action.user.get_full_name }}){% endif %}
-                            </td>
-
-                            <td>
-                                {{ action.get_change_message }}
-                            </td>
+        <div class="card">
+            <div class="table-responsive">
+                <table class="table table-vcenter table-hover card-table mb-0">
+                    <thead>
+                        <tr>
+                            <th>{% trans 'Date/time' %}</th>
+                            <th>{% trans 'User' %}</th>
+                            <th>{% trans 'Action' %}</th>
                         </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
+                    </thead>
 
-        <div class="bg-base-50 flex my-4 items-center p-3 rounded-default dark:bg-base-800">
-            {% if pagination_required %}
-                {% for i in page_range %}
-                    <span class="pr-4">
-                        {% if i == action_list.paginator.ELLIPSIS %}
-                            {{ action_list.paginator.ELLIPSIS }}
-                        {% elif i == action_list.number %}
-                            <span class="font-medium text-primary-600">{{ i }}</span>
-                        {% else %}
-                            <a href="?{{ page_var }}={{ i }}" {% if i == action_list.paginator.num_pages %} class="end" {% endif %}>{{ i }}</a>
-                        {% endif %}
-                    </span>
-                {% endfor %}
-            {% endif %}
+                    <tbody>
+                        {% for action in action_list %}
+                            <tr class="data-row{% cycle '' ' row-striped' %}">
+                                <td class="text-nowrap">{{ action.action_time|date:"DATETIME_FORMAT" }}</td>
 
-            {{ action_list.paginator.count }} {% blocktranslate count counter=action_list.paginator.count %}entry{% plural %}entries{% endblocktranslate %}
+                                <td>
+                                    {{ action.user.get_username }}{% if action.user.get_full_name %} ({{ action.user.get_full_name }}){% endif %}
+                                </td>
+
+                                <td>
+                                    {{ action.get_change_message }}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card-footer d-flex flex-wrap align-items-center gap-2">
+                {% if pagination_required %}
+                    <ul class="pagination pagination-sm m-0">
+                        {% for i in page_range %}
+                            {% if i == action_list.paginator.ELLIPSIS %}
+                                <li class="page-item disabled"><span class="page-link">{{ action_list.paginator.ELLIPSIS }}</span></li>
+                            {% elif i == action_list.number %}
+                                <li class="page-item active"><a class="page-link" href="#" onclick="return false;">{{ i }}</a></li>
+                            {% else %}
+                                <li class="page-item"><a class="page-link{% if i == action_list.paginator.num_pages %} end{% endif %}" href="?{{ page_var }}={{ i }}">{{ i }}</a></li>
+                            {% endif %}
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+
+                <span class="text-secondary">
+                    {{ action_list.paginator.count }} {% blocktranslate count counter=action_list.paginator.count %}entry{% plural %}entries{% endblocktranslate %}
+                </span>
+            </div>
         </div>
     {% else %}
         {% trans 'This object doesn’t have a change history. It probably wasn’t added via this admin site.' as message %}

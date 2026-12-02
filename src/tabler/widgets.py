@@ -39,254 +39,40 @@ from django.utils.translation import gettext_lazy as _
 
 from tabler.exceptions import TablerException
 
-BUTTON_CLASSES = [
-    "border",
-    "cursor-pointer",
-    "font-medium",
-    "px-3",
-    "py-2",
-    "rounded-default",
-    "text-center",
-    "whitespace-nowrap",
-    "bg-primary-600",
-    "border-transparent",
-    "text-white",
-]
+BUTTON_CLASSES = ["btn", "btn-primary"]
 
-LABEL_CLASSES = [
-    "block",
-    "font-semibold",
-    "mb-2",
-    "text-font-important-light",
-    "text-sm",
-    "dark:text-font-important-dark",
-]
+LABEL_CLASSES = ["form-label"]
 
-CHECKBOX_LABEL_CLASSES = [
-    "font-semibold",
-    "ml-2",
-    "text-sm",
-    "text-font-important-light",
-    "dark:text-font-important-dark",
-]
+CHECKBOX_LABEL_CLASSES = ["form-check-label"]
 
-BASE_CLASSES = [
-    "border",
-    "border-base-200",
-    "bg-white",
-    "font-medium",
-    "min-w-20",
-    "placeholder-base-400",
-    "rounded-default",
-    "shadow-xs",
-    "text-font-default-light",
-    "text-sm",
-    "focus:outline-2",
-    "focus:-outline-offset-2",
-    "focus:outline-primary-600",
-    "group-[.errors]:border-red-600",
-    "aria-invalid:border-red-600",
-    "focus:group-[.errors]:outline-red-600",
-    "focus:aria-invalid:outline-red-600",
-    "dark:bg-base-900",
-    "dark:border-base-700",
-    "dark:text-font-default-dark",
-    "dark:group-[.errors]:border-red-500",
-    "dark:aria-invalid:border-red-500",
-    "dark:focus:group-[.errors]:outline-red-500",
-    "dark:focus:aria-invalid:outline-red-500",
-    "dark:scheme-dark",
-    "group-[.primary]:border-transparent",
-    "disabled:!bg-base-50",
-    "dark:disabled:!bg-base-800",
-]
+BASE_CLASSES = ["form-control"]
 
-BASE_INPUT_CLASSES = [
-    *BASE_CLASSES,
-    "px-3",
-    "py-2",
-    "w-full",
-]
+BASE_INPUT_CLASSES = [*BASE_CLASSES]
 
-INPUT_CLASSES = [*BASE_INPUT_CLASSES, "max-w-2xl"]
+# Maximum width of a single-line input, enforced by the widget wrapper
+INPUT_CLASSES = [*BASE_INPUT_CLASSES, "form-widget-input"]
 
-DATETIME_CLASSES = [*BASE_INPUT_CLASSES, "min-w-52"]
+DATETIME_CLASSES = [*BASE_INPUT_CLASSES, "form-widget-datetime"]
 
-COLOR_CLASSES = [*BASE_CLASSES, "h-[38px]", "px-2", "py-2", "w-32"]
+COLOR_CLASSES = [*BASE_CLASSES]
 
-INPUT_CLASSES_READONLY = [*BASE_INPUT_CLASSES, "bg-base-50"]
+INPUT_CLASSES_READONLY = [*BASE_INPUT_CLASSES, "form-control-readonly"]
 
-TEXTAREA_CLASSES = [
-    *BASE_INPUT_CLASSES,
-    "max-w-4xl",
-    "appearance-none",
-]
+TEXTAREA_CLASSES = [*BASE_INPUT_CLASSES, "form-widget-textarea"]
 
-TEXTAREA_EXPANDABLE_CLASSES = [
-    "block",
-    "field-sizing-content",
-    "min-h-[38px]",
-    "!max-w-2xl",
-]
+TEXTAREA_EXPANDABLE_CLASSES = ["form-widget-textarea-expandable"]
 
-SELECT_CLASSES = [
-    *BASE_INPUT_CLASSES,
-    "pe-8!",
-    "max-w-2xl",
-    "appearance-none",
-    "text-ellipsis",
-]
+SELECT_CLASSES = ["form-select", "form-widget-input"]
 
-PROSE_CLASSES = [
-    "font-normal",
-    "whitespace-normal",
-    "prose-sm",
-    "prose-a:text-link",
-    "prose-blockquote:border-l-4",
-    "prose-blockquote:not-italic",
-    "prose-pre:bg-base-50",
-    "prose-pre:rounded-default",
-    "prose-headings:font-semibold",
-    "prose-headings:text-important",
-    "prose-headings:tracking-tight",
-    "prose-strong:font-semibold",
-    "prose-ol:list-decimal",
-    "prose-ol:flex",
-    "prose-ol:flex-col",
-    "prose-ol:gap-0.5",
-    "prose-ol:mt-2",
-    "prose-ul:list-disc",
-    "prose-ul:flex",
-    "prose-ul:flex-col",
-    "prose-ul:gap-0.5",
-    "prose-ul:mt-2",
-    "prose-li:m-0",
-    "dark:prose-pre:bg-base-800",
-    "dark:prose-blockquote:border-base-700",
-    "dark:prose-blockquote:text-base-300",
-]
+PROSE_CLASSES = ["prose"]
 
-CHECKBOX_CLASSES = [
-    "appearance-none",
-    "bg-white",
-    "block",
-    "border",
-    "border-base-300",
-    "h-4",
-    "min-w-4",
-    "relative",
-    "rounded-[4px]",
-    "shadow-xs",
-    "w-4",
-    "dark:bg-base-900",
-    "dark:border-base-700",
-    "dark:checked:after:text-white",
-    "after:absolute",
-    r"after:content-['check\_small']",
-    "after:flex!",
-    "after:h-4",
-    "after:items-center",
-    "after:justify-center",
-    "after:leading-none",
-    "after:material-symbols-outlined",
-    "after:-ml-px",
-    "after:-mt-px",
-    "after:text-white",
-    "after:w-4",
-    "dark:after:text-transparent",
-    "checked:bg-primary-600",
-    "dark:checked:bg-primary-600",
-    "checked:border-primary-600",
-    "dark:checked:border-primary-600",
-]
+CHECKBOX_CLASSES = ["form-check-input"]
 
-RADIO_CLASSES = [
-    "appearance-none",
-    "bg-white",
-    "block",
-    "border",
-    "border-base-300",
-    "h-4",
-    "min-w-4",
-    "relative",
-    "rounded-full",
-    "w-4",
-    "dark:bg-base-900",
-    "dark:border-base-700",
-    "after:absolute",
-    "after:bg-transparent",
-    "after:content-['']",
-    "after:flex",
-    "after:h-2",
-    "after:items-center",
-    "after:justify-center",
-    "after:leading-none",
-    "after:left-1/2",
-    "after:rounded-full",
-    "after:text-white",
-    "after:top-1/2",
-    "after:-translate-x-1/2",
-    "after:-translate-y-1/2",
-    "after:w-2",
-    "dark:after:text-base-700",
-    "dark:after:bg-transparent",
-    "checked:bg-primary-600",
-    "checked:border-primary-600",
-    "checked:after:bg-white",
-    "dark:checked:after:bg-base-900",
-]
+RADIO_CLASSES = ["form-check-input"]
 
-SWITCH_CLASSES = [
-    "appearance-none",
-    "bg-base-300",
-    "block",
-    "cursor-pointer",
-    "h-5",
-    "relative",
-    "rounded-full",
-    "w-8",
-    "min-w-8",
-    "disabled:cursor-not-allowed",
-    "disabled:opacity-50",
-    "focus:outline-none",
-    "after:absolute",
-    "after:bg-white",
-    "after:content-['']",
-    "after:bg-red-300",
-    "after:h-3",
-    "after:rounded-full",
-    "after:shadow-xs",
-    "after:transition-all",
-    "after:start-1",
-    "after:top-1",
-    "after:w-3",
-    "checked:bg-green-500",
-    "checked:after:start-4",
-    "dark:bg-base-600",
-    "dark:checked:bg-green-700",
-]
+SWITCH_CLASSES = ["form-check-input"]
 
-FILE_CLASSES = [
-    "bg-white",
-    "border",
-    "border-base-200",
-    "flex",
-    "grow",
-    "items-center",
-    "overflow-hidden",
-    "rounded-default",
-    "shadow-xs",
-    "max-w-2xl",
-    "focus-within:outline-2",
-    "focus-within:-outline-offset-2",
-    "focus-within:outline-primary-600",
-    "group-[.errors]:border-red-600",
-    "focus-within:group-[.errors]:outline-red-500",
-    "dark:bg-base-900",
-    "dark:border-base-700",
-    "dark:group-[.errors]:border-red-500",
-    "dark:focus-within:group-[.errors]:outline-red-500",
-]
+FILE_CLASSES = ["form-file"]
 
 
 class TablerPrefixSuffixMixin(Input):
@@ -302,7 +88,6 @@ class TablerPrefixSuffixMixin(Input):
 
         if "prefix_icon" in self.attrs:
             widget["prefix_icon"] = self.attrs["prefix_icon"]
-            self.attrs["class"] = " ".join([self.attrs["class"], "pl-9"])
             del self.attrs["prefix_icon"]
 
         if "suffix" in self.attrs:
@@ -311,7 +96,6 @@ class TablerPrefixSuffixMixin(Input):
 
         if "suffix_icon" in self.attrs:
             widget["suffix_icon"] = self.attrs["suffix_icon"]
-            self.attrs["class"] = " ".join([self.attrs["class"], "pr-9"])
             del self.attrs["suffix_icon"]
 
         widget.update(
@@ -434,15 +218,12 @@ class FileFieldMixin(ClearableFileInput):
 
         widget["widget"].update(
             {
-                "class": " ".join([*CHECKBOX_CLASSES, *["form-check-input"]]),
+                "class": " ".join(CHECKBOX_CLASSES),
                 "file_wrapper_class": " ".join(FILE_CLASSES),
                 "file_input_class": " ".join(
                     [
-                        self.attrs.get("class", ""),
-                        *[
-                            "opacity-0",
-                            "pointer-events-none",
-                        ],
+                        "form-file-input",
+                        widget["widget"]["attrs"].pop("class", ""),
                     ]
                 ),
             }
@@ -842,6 +623,8 @@ class TablerBooleanWidget(CheckboxInput):
 
 
 class TablerBooleanSwitchWidget(CheckboxInput):
+    template_name = "tabler/widgets/switch.html"
+
     def __init__(
         self, attrs: dict[str, Any] | None = None, check_test: Callable | None = None
     ) -> None:

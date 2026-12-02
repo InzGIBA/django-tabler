@@ -1,4 +1,4 @@
-{% load i18n admin_urls %}
+{% load i18n admin_urls tabler %}
 
 {% if cl %}
     {% url cl.opts|admin_urlname:"add" as add_url %}
@@ -10,10 +10,8 @@
 
 {% if add_url %}
     {% if cl.model_admin.show_add_link or adminform.model_admin.show_add_link %}
-        <div class="flex flex-row items-center">
-            <a href="{% add_preserved_filters add_url is_popup to_field %}" class="addlink border border-primary-700 bg-primary-600 flex items-center h-[38px] justify-center -my-1 rounded-default w-[38px] hover:bg-primary-600/80 dark:border-primary-500" title="{{ title }}">
-                <span class="material-symbols-outlined text-white">add</span>
-            </a>
-        </div>
+        <a href="{% add_preserved_filters add_url is_popup to_field %}" class="addlink btn btn-primary" title="{{ title }}">
+            {% tabler_icon "plus" %} {{ title }}
+        </a>
     {% endif %}
 {% endif %}

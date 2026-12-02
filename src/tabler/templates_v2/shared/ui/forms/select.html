@@ -12,8 +12,8 @@
   {% if label %}
     <label class="form-label{% if required %} required{% endif %}" for="id_{{ name }}">{{ label }}</label>
   {% endif %}
-  <select class="form-select{% if error %} is-invalid{% endif %}" 
-          name="{{ name }}" 
+  <select class="form-select{% if error %} is-invalid{% endif %}"
+          name="{{ name }}"
           id="id_{{ name }}"
           {% if required %}required{% endif %}
           {% if disabled %}disabled{% endif %}

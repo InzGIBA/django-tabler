@@ -6,22 +6,22 @@
 {% endblock %}
 
 {% block content %}
-    <div class="border border-base-200 overflow-hidden rounded-default p-3 shadow-xs dark:border-base-800">
-        <form method="post">
+    <div id="content-main">
+        <form method="post" class="card">
             {% csrf_token %}
 
-            <div class="flex flex-col -mx-3 -mt-3">
+            <div class="card-body form-rows pb-0">
                 {% trans "Object" as title %}
-                {% include "tabler/helpers/field_readonly.html" with title=title value=object row="1"%}
+                {% include "tabler/helpers/field_readonly.html" with title=title value=object row="1" %}
 
                 {% trans "Group" as title %}
                 {% include "tabler/helpers/field_readonly.html" with title=title value=group_obj row="1" %}
 
                 {% trans "Permissions" as title %}
-                {% include "tabler/helpers/field_readonly.html" with title=title value=form.permissions row="1" wrapper_class="max-w-full" %}
+                {% include "tabler/helpers/field_readonly.html" with title=title value=form.permissions row="1" wrapper_class="w-100" %}
             </div>
 
-            <div class="border-t border-base-200 flex justify-end -mx-3 pt-3 px-3 dark:border-base-800">
+            <div class="card-footer d-flex justify-content-end">
                 {% component "tabler/components/button.html" with submit=1 %}
                     {% trans "Save" %}
                 {% endcomponent %}
