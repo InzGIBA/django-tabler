@@ -1,3 +1,5 @@
+from datetime import date, datetime, time
+
 TABLER_CONSTANCE_ADDITIONAL_FIELDS = {
     str: [
         "django.forms.CharField",
@@ -23,6 +25,24 @@ TABLER_CONSTANCE_ADDITIONAL_FIELDS = {
         {
             "widget": "tabler.widgets.TablerBooleanSwitchWidget",
             "required": False,
+        },
+    ],
+    date: [
+        "django.forms.DateField",
+        {
+            "widget": "tabler.widgets.TablerAdminDateWidget",
+        },
+    ],
+    datetime: [
+        "django.forms.DateTimeField",
+        {
+            "widget": "tabler.widgets.TablerAdminSplitDateTimeWidget",
+        },
+    ],
+    time: [
+        "django.forms.TimeField",
+        {
+            "widget": "tabler.widgets.TablerAdminTimeWidget",
         },
     ],
     "file_field": [

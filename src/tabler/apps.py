@@ -9,7 +9,7 @@ class DefaultAppConfig(AppConfig):
     name = "tabler"
     default = True
 
-    def ready(self):
+    def ready(self) -> None:
         site = TablerAdminSite()
 
         admin.site = site

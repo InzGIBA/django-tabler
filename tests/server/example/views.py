@@ -1,11 +1,29 @@
 from django.http import HttpResponse
 from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy as _
-from django.views.generic import FormView
+from django.views.generic import FormView, TemplateView
 
 from example.forms import CrispyForm
 from tabler.engine.backend import MinijinjaBackend
-from tabler.views import TablerModelAdminViewMixin
+from tabler.views import TablerModelAdminViewMixin, TablerSiteViewMixin
+
+
+class SiteExtraUrlView(TablerSiteViewMixin, TemplateView):
+    title = "Site Extra URL"
+    template_name = "site_extra_view.html"
+    permission_required = (
+        "example.view_user",
+        "example.add_project",
+    )
+
+
+class ModelExtraUrlView(TablerModelAdminViewMixin, TemplateView):
+    title = "Model Extra URL"
+    template_name = "model_extra_view.html"
+    permission_required = (
+        "example.view_project",
+        "example.add_project",
+    )
 
 
 class CrispyFormView(TablerModelAdminViewMixin, FormView):

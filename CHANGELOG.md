@@ -1,6 +1,732 @@
 # CHANGELOG
 
 
+## v0.111.0 (2026-11-25)
+
+### Bug Fixes
+
+- Align delete confirmation and login msgids with django translations
+  ([#2425](https://github.com/tableradmin/django-tabler/pull/2425),
+  [`6f1367c`](https://github.com/tableradmin/django-tabler/commit/6f1367c6ec39556c023318ab4cae17501761f887))
+
+- Checkbox field in rtl ([#2393](https://github.com/tableradmin/django-tabler/pull/2393),
+  [`cd646e9`](https://github.com/tableradmin/django-tabler/commit/cd646e95c4405d970bda6075e37c7758c27263cb))
+
+- Collapsible icons in rtl ([#2395](https://github.com/tableradmin/django-tabler/pull/2395),
+  [`5488552`](https://github.com/tableradmin/django-tabler/commit/54885523f5d4f18550478cb547ef723efaa805f6))
+
+- Date and time widgets in rtl ([#2420](https://github.com/tableradmin/django-tabler/pull/2420),
+  [`9d44b0a`](https://github.com/tableradmin/django-tabler/commit/9d44b0a4e4e45d6306adf2783edcb3c80634d7e9))
+
+- Field error icon in rtl ([#2394](https://github.com/tableradmin/django-tabler/pull/2394),
+  [`003289b`](https://github.com/tableradmin/django-tabler/commit/003289b51f27e8914fa29e5011ad3d8b93522adf))
+
+- Fieldset tabs in rtl ([#2392](https://github.com/tableradmin/django-tabler/pull/2392),
+  [`21787b9`](https://github.com/tableradmin/django-tabler/commit/21787b9d90816fb5194ee24d2f425d5fa1c03ebb))
+
+- File widget in rtl ([#2419](https://github.com/tableradmin/django-tabler/pull/2419),
+  [`6bc7084`](https://github.com/tableradmin/django-tabler/commit/6bc7084943387725b33d75b159f5c4f72ff21851))
+
+- Hide header in popup ([#2434](https://github.com/tableradmin/django-tabler/pull/2434),
+  [`c52be34`](https://github.com/tableradmin/django-tabler/commit/c52be34f125262772d0a256464f7620273c0be88))
+
+- Horizontal filter spacing ([#2390](https://github.com/tableradmin/django-tabler/pull/2390),
+  [`af51096`](https://github.com/tableradmin/django-tabler/commit/af51096ecd7c788791f62712ed7b7417601505c8))
+
+- Inline footer in rtl ([#2398](https://github.com/tableradmin/django-tabler/pull/2398),
+  [`5b30029`](https://github.com/tableradmin/django-tabler/commit/5b30029310091ee18810dcbad35002ba0c99790a))
+
+- Numeric slider filter in rtl ([#2362](https://github.com/tableradmin/django-tabler/pull/2362),
+  [`a1beee8`](https://github.com/tableradmin/django-tabler/commit/a1beee827439268583aaf02c688184432bf3507c))
+
+- Range date filter same day ([#2391](https://github.com/tableradmin/django-tabler/pull/2391),
+  [`34f98bd`](https://github.com/tableradmin/django-tabler/commit/34f98bd8d8753ca41b48671020cec86df23f935d))
+
+- Raw id widget in rtl ([#2415](https://github.com/tableradmin/django-tabler/pull/2415),
+  [`1cbe814`](https://github.com/tableradmin/django-tabler/commit/1cbe814da74a2b4b6e179d27a6dda7e1b6dd94a2))
+
+- Related widget buttons in rtl ([#2414](https://github.com/tableradmin/django-tabler/pull/2414),
+  [`4f88b68`](https://github.com/tableradmin/django-tabler/commit/4f88b6875a3cbae8fdb5dd0b85720c76c4316764))
+
+- Select widget arrow in rtl ([#2416](https://github.com/tableradmin/django-tabler/pull/2416),
+  [`a2b6230`](https://github.com/tableradmin/django-tabler/commit/a2b6230ebfe254e0b7a6f5300336236693816973))
+
+- Selector arrows in rtl ([#2421](https://github.com/tableradmin/django-tabler/pull/2421),
+  [`ea5ab90`](https://github.com/tableradmin/django-tabler/commit/ea5ab90f0d7f85a31b5ef826f9a4907e859bbe3b))
+
+- Stacked inline in rtl ([#2397](https://github.com/tableradmin/django-tabler/pull/2397),
+  [`55832ea`](https://github.com/tableradmin/django-tabler/commit/55832eacc2fff3ae10c1c7d0cb82ac75ba3615e3))
+
+- Submit row in rtl ([#2399](https://github.com/tableradmin/django-tabler/pull/2399),
+  [`1e982d8`](https://github.com/tableradmin/django-tabler/commit/1e982d88f0fd0b243f8eb0033a2afda9a5aea545))
+
+- Switch widget in rtl ([#2418](https://github.com/tableradmin/django-tabler/pull/2418),
+  [`766799a`](https://github.com/tableradmin/django-tabler/commit/766799a87542ccfd584a10e2b89a7016058b6702))
+
+- Tabular inline in rtl ([#2396](https://github.com/tableradmin/django-tabler/pull/2396),
+  [`74a59ba`](https://github.com/tableradmin/django-tabler/commit/74a59baa468aa1e6cb830c8a27c38d931f759c65))
+
+- Use typographic apostrophe in user add form message
+  ([#2385](https://github.com/tableradmin/django-tabler/pull/2385),
+  [`1d9afb8`](https://github.com/tableradmin/django-tabler/commit/1d9afb82d1177413452da96d5d2e58b91bb63da0))
+
+- Vertical filter form empty values
+  ([#2410](https://github.com/tableradmin/django-tabler/pull/2410),
+  [`d3bdee6`](https://github.com/tableradmin/django-tabler/commit/d3bdee64b5daeb7efce5eeb6a0cc1b4429c222b4))
+
+- Wrap long names and zebra rows in filtered select multiple
+  ([#2359](https://github.com/tableradmin/django-tabler/pull/2359),
+  [`16c9bbb`](https://github.com/tableradmin/django-tabler/commit/16c9bbb6d8059edb6d22ef3672ddc9fc93db3ba2))
+
+### Features
+
+- Display warning when invalid filter entered
+  ([#2409](https://github.com/tableradmin/django-tabler/pull/2409),
+  [`e130a94`](https://github.com/tableradmin/django-tabler/commit/e130a9465ad32316f0fa5f9994f1b2d50f0c4be6))
+
+- Dropped python 3.12 ([#2427](https://github.com/tableradmin/django-tabler/pull/2427),
+  [`fa4e28c`](https://github.com/tableradmin/django-tabler/commit/fa4e28c26377ef5241376fb7951e0b1534f8c05c))
+
+- Htmx4 ([#2426](https://github.com/tableradmin/django-tabler/pull/2426),
+  [`5d353e4`](https://github.com/tableradmin/django-tabler/commit/5d353e442d38c7d1ea7bd500660f9da8d2c62173))
+
+- Support variant in action row ([#2402](https://github.com/tableradmin/django-tabler/pull/2402),
+  [`4c78501`](https://github.com/tableradmin/django-tabler/commit/4c785018a17493c2be75ee236dd54ecda98ed451))
+
+- Support variant in submit line actions
+  ([#2343](https://github.com/tableradmin/django-tabler/pull/2343),
+  [`9ba7de4`](https://github.com/tableradmin/django-tabler/commit/9ba7de475ebe4b7afb517776e4f6ba5a0eee4363))
+
+
+## v0.110.1 (2026-11-01)
+
+### Bug Fixes
+
+- Action check permission if table does not exists
+  ([#2354](https://github.com/tableradmin/django-tabler/pull/2354),
+  [`4649cfb`](https://github.com/tableradmin/django-tabler/commit/4649cfb20f5917c9d5b566a43f6e86dfbd086335))
+
+- Boolean filter in rtl ([#2357](https://github.com/tableradmin/django-tabler/pull/2357),
+  [`5691c1e`](https://github.com/tableradmin/django-tabler/commit/5691c1e0391911e379efc6f3dd6c309696224b5e))
+
+- Check dataset action permissions ([#2346](https://github.com/tableradmin/django-tabler/pull/2346),
+  [`4651975`](https://github.com/tableradmin/django-tabler/commit/4651975fc39ead3dcc03f1f29264a648a9213a8b))
+
+- Filter button in rtl ([#2342](https://github.com/tableradmin/django-tabler/pull/2342),
+  [`fe046b8`](https://github.com/tableradmin/django-tabler/commit/fe046b88f91d7def3f9433b55b079d7077639b93))
+
+- Filter options types ([#2356](https://github.com/tableradmin/django-tabler/pull/2356),
+  [`dbcce71`](https://github.com/tableradmin/django-tabler/commit/dbcce715b7318713b498736153a9f4b12cd044b3))
+
+- Filter panel in rtl ([#2349](https://github.com/tableradmin/django-tabler/pull/2349),
+  [`2a2acfb`](https://github.com/tableradmin/django-tabler/commit/2a2acfbc05aab76393c57bfd987b483502c69fd7))
+
+- Jsonschema warning icon color ([#2360](https://github.com/tableradmin/django-tabler/pull/2360),
+  [`ea20614`](https://github.com/tableradmin/django-tabler/commit/ea206143f7e46e912cb828d1680686eef62b4a75))
+
+- Tabular nums for price formatting decorator
+  ([#2355](https://github.com/tableradmin/django-tabler/pull/2355),
+  [`b8cfd28`](https://github.com/tableradmin/django-tabler/commit/b8cfd28e2954364838e5a91c39974f930d5ffbb4))
+
+
+## v0.110.0 (2026-10-13)
+
+### Features
+
+- Python 3.15 ([#2341](https://github.com/tableradmin/django-tabler/pull/2341),
+  [`c2874a4`](https://github.com/tableradmin/django-tabler/commit/c2874a4bacb158593bc835579c1b50ad90e937f1))
+
+
+## v0.109.0 (2026-10-12)
+
+### Bug Fixes
+
+- Action dropdown and site version in rtl
+  ([#2316](https://github.com/tableradmin/django-tabler/pull/2316),
+  [`71baf3f`](https://github.com/tableradmin/django-tabler/commit/71baf3f430f61b443adcad17d58aeb3a6fe25e4d))
+
+- Changelist and sidebar subnavigation in rtl
+  ([#2328](https://github.com/tableradmin/django-tabler/pull/2328),
+  [`f48e2b6`](https://github.com/tableradmin/django-tabler/commit/f48e2b62d855c4b2af84ac00c4c07093e12b81fe))
+
+- Confirm empty selection in command
+  ([#2337](https://github.com/tableradmin/django-tabler/pull/2337),
+  [`16e3b08`](https://github.com/tableradmin/django-tabler/commit/16e3b08c22c946998a6cdad2136abd1bac0bdefd))
+
+- Dialog load media ([#2323](https://github.com/tableradmin/django-tabler/pull/2323),
+  [`305be4e`](https://github.com/tableradmin/django-tabler/commit/305be4e87730c11c2dcf7e27e0166668550ab25c))
+
+- Display decorator responsive alignment
+  ([#2322](https://github.com/tableradmin/django-tabler/pull/2322),
+  [`ff16e8c`](https://github.com/tableradmin/django-tabler/commit/ff16e8ca9bbad01b0ee4043e62576f65000a2f67))
+
+- Empty results button icon spacing
+  ([#2325](https://github.com/tableradmin/django-tabler/pull/2325),
+  [`38ea3ad`](https://github.com/tableradmin/django-tabler/commit/38ea3ad5d3d6a5c85bfdb2db9af5d2780e79788a))
+
+- Fieldset tabs mobile ([#2339](https://github.com/tableradmin/django-tabler/pull/2339),
+  [`13708cc`](https://github.com/tableradmin/django-tabler/commit/13708cc52d6deaca2639b7d7dabed3a9b6edd9eb))
+
+- Header actions in rtl ([#2306](https://github.com/tableradmin/django-tabler/pull/2306),
+  [`32487d4`](https://github.com/tableradmin/django-tabler/commit/32487d43230b1ba751e0c9b0a29d327f421824e6))
+
+- Header title in rtl ([#2305](https://github.com/tableradmin/django-tabler/pull/2305),
+  [`94ee110`](https://github.com/tableradmin/django-tabler/commit/94ee11026de44fcc7d19656e67eca05c37a07a51))
+
+- Horizontal filter mobile ([#2338](https://github.com/tableradmin/django-tabler/pull/2338),
+  [`3e32a23`](https://github.com/tableradmin/django-tabler/commit/3e32a233ec0705c8c7774166340c5a11e4972dab))
+
+- Keep configured theme ([#2318](https://github.com/tableradmin/django-tabler/pull/2318),
+  [`1616b30`](https://github.com/tableradmin/django-tabler/commit/1616b30f582ea6162244670070357c1587a475c7))
+
+- Match Django's annotations for changelist_view and changeform_view
+  ([#2310](https://github.com/tableradmin/django-tabler/pull/2310),
+  [`27bd20b`](https://github.com/tableradmin/django-tabler/commit/27bd20b00878cffb1b7e9f19cf4baa1a4b5a5004))
+
+- Nested file fields ([#2319](https://github.com/tableradmin/django-tabler/pull/2319),
+  [`4057876`](https://github.com/tableradmin/django-tabler/commit/40578761910e86bdb13c9e331cdea0f9cc761f1a))
+
+- RTL sidebar improvements ([#2300](https://github.com/tableradmin/django-tabler/pull/2300),
+  [`deac483`](https://github.com/tableradmin/django-tabler/commit/deac483d7b57a581cca54f68c29f6a362fce2fd6))
+
+- Show non-field errors in stacked inlines
+  ([#2313](https://github.com/tableradmin/django-tabler/pull/2313),
+  [`64a9595`](https://github.com/tableradmin/django-tabler/commit/64a95958cef0aae68f49fb56b4f2afe1865bc3c8))
+
+- Sticky table header mobile ([#2340](https://github.com/tableradmin/django-tabler/pull/2340),
+  [`6483dfd`](https://github.com/tableradmin/django-tabler/commit/6483dfdef2e5dca1b21ed8ae061b5e50128637cb))
+
+- Warn unsaved form after sorting inline
+  ([#2317](https://github.com/tableradmin/django-tabler/pull/2317),
+  [`8a82d6a`](https://github.com/tableradmin/django-tabler/commit/8a82d6a9d488f0cc9d3da203b641af8f46f04a71))
+
+### Features
+
+- Django-reversion ([#2327](https://github.com/tableradmin/django-tabler/pull/2327),
+  [`c40901a`](https://github.com/tableradmin/django-tabler/commit/c40901ad396b6abf9753474aa1b1624969245b32))
+
+- Django-reversion-compare ([#2329](https://github.com/tableradmin/django-tabler/pull/2329),
+  [`5e5a0b4`](https://github.com/tableradmin/django-tabler/commit/5e5a0b4e50baea1c2e9fb618302974db750124ec))
+
+- Sidebar nav subnavigation ([#2314](https://github.com/tableradmin/django-tabler/pull/2314),
+  [`ed88186`](https://github.com/tableradmin/django-tabler/commit/ed88186013ca5f57c1fb11bd156ed7e566504a98))
+
+
+## v0.108.0 (2026-09-24)
+
+### Bug Fixes
+
+- Avoid self reference in skeleton block
+  ([#1973](https://github.com/tableradmin/django-tabler/pull/1973),
+  [`fc37106`](https://github.com/tableradmin/django-tabler/commit/fc37106d87008f83b2ca712ed47e76116a20458a))
+
+- Calendarbox zindex ([#2299](https://github.com/tableradmin/django-tabler/pull/2299),
+  [`f253318`](https://github.com/tableradmin/django-tabler/commit/f253318d8f03b9e4e7babf74a33c16aefc7fb493))
+
+- Header title no reverse match handling
+  ([#2283](https://github.com/tableradmin/django-tabler/pull/2283),
+  [`91b375a`](https://github.com/tableradmin/django-tabler/commit/91b375a89ed3c3b651ebd17693c8052f4ee7ebf5))
+
+- MultiWidget support in conditional fields
+  ([#2197](https://github.com/tableradmin/django-tabler/pull/2197),
+  [`ae4bca1`](https://github.com/tableradmin/django-tabler/commit/ae4bca1ab45a3ce605052952903fe1bb80883eb6))
+
+- Preserve horizontal filters ([#2294](https://github.com/tableradmin/django-tabler/pull/2294),
+  [`0d1212c`](https://github.com/tableradmin/django-tabler/commit/0d1212c6a9838d92d89abba11bd05fc2da79e6f0))
+
+- Related modal popup auto theme ([#2296](https://github.com/tableradmin/django-tabler/pull/2296),
+  [`6723cea`](https://github.com/tableradmin/django-tabler/commit/6723cea639ff4dfe93a83e4d33be3423782620b2))
+
+- Restore changelist action state after navigation
+  ([#2236](https://github.com/tableradmin/django-tabler/pull/2236),
+  [`7c8daac`](https://github.com/tableradmin/django-tabler/commit/7c8daac67059369aa896981c7e1e5668e4a702fc))
+
+- Sidebar border in rtl ([#2295](https://github.com/tableradmin/django-tabler/pull/2295),
+  [`7dcd483`](https://github.com/tableradmin/django-tabler/commit/7dcd48363b7d658544b7ef90203d22daac7c3dbe))
+
+### Features
+
+- Json schema field ([#2048](https://github.com/tableradmin/django-tabler/pull/2048),
+  [`7e5ce0f`](https://github.com/tableradmin/django-tabler/commit/7e5ce0f2fbdfb19f1f38ff9790d9f0cab57128b5))
+
+
+## v0.107.0 (2026-09-17)
+
+### Features
+
+- Related modals ([#2284](https://github.com/tableradmin/django-tabler/pull/2284),
+  [`39ce96a`](https://github.com/tableradmin/django-tabler/commit/39ce96a40d684c0c1295d9f25017b4d635d09bc8))
+
+
+## v0.106.1 (2026-09-14)
+
+### Bug Fixes
+
+- Stacked nested inline delete overlay
+  ([`b7a05aa`](https://github.com/tableradmin/django-tabler/commit/b7a05aab7150b54058bff2cb92f45d9bc4c1eb75))
+
+
+## v0.106.0 (2026-09-13)
+
+### Bug Fixes
+
+- Calendarbox UX ([#2280](https://github.com/tableradmin/django-tabler/pull/2280),
+  [`2d62816`](https://github.com/tableradmin/django-tabler/commit/2d62816ae0ec749afebd66b7ab8192c43f0aea28))
+
+- Progress component background color
+  ([#2273](https://github.com/tableradmin/django-tabler/pull/2273),
+  [`70c88fb`](https://github.com/tableradmin/django-tabler/commit/70c88fb47eab87ed64871aa48a2c5aa6a39a7286))
+
+- Search focus fo select2 filters ([#2276](https://github.com/tableradmin/django-tabler/pull/2276),
+  [`c3c2381`](https://github.com/tableradmin/django-tabler/commit/c3c2381f95322548e80f5104b51acb1997eea309))
+
+### Features
+
+- Django constance datetime/date/time support
+  ([#2277](https://github.com/tableradmin/django-tabler/pull/2277),
+  [`4fba64c`](https://github.com/tableradmin/django-tabler/commit/4fba64cc9f172c0941de57a5569d9dbb7a4975f6))
+
+- New card options ([#2269](https://github.com/tableradmin/django-tabler/pull/2269),
+  [`267d3c0`](https://github.com/tableradmin/django-tabler/commit/267d3c04a389107203f5b68776637759859ae839))
+
+
+## v0.105.0 (2026-09-04)
+
+### Bug Fixes
+
+- Action decorator typing ([#2239](https://github.com/tableradmin/django-tabler/pull/2239),
+  [`1da3c6e`](https://github.com/tableradmin/django-tabler/commit/1da3c6e5298e002c9947d8eb377bac8cac15c810))
+
+- Autocomplete dropdown search focus
+  ([#2220](https://github.com/tableradmin/django-tabler/pull/2220),
+  [`89f6fbd`](https://github.com/tableradmin/django-tabler/commit/89f6fbd242c000acc27dfafcfc52038c14b07dab))
+
+- Changelist th wrapper_class ([#2261](https://github.com/tableradmin/django-tabler/pull/2261),
+  [`58dcd89`](https://github.com/tableradmin/django-tabler/commit/58dcd8909fe26b60c97451744e6a18143f0aefcb))
+
+- Dashboard dark mode ([#2248](https://github.com/tableradmin/django-tabler/pull/2248),
+  [`dc52ff0`](https://github.com/tableradmin/django-tabler/commit/dc52ff01b9e1e87bbcc59ce2ae8fde2b5d34bf06))
+
+- Disable changeform line fields ([#2244](https://github.com/tableradmin/django-tabler/pull/2244),
+  [`73d090c`](https://github.com/tableradmin/django-tabler/commit/73d090cde161646e3f2ddcb65b250a3bb0f82dcd))
+
+- Disable djangoql autofocus ([#2233](https://github.com/tableradmin/django-tabler/pull/2233),
+  [`695aa78`](https://github.com/tableradmin/django-tabler/commit/695aa780a99429790307a6297e7c839866328fe0))
+
+- Disable modal autofocus ([#2228](https://github.com/tableradmin/django-tabler/pull/2228),
+  [`c7329b6`](https://github.com/tableradmin/django-tabler/commit/c7329b6052db0666ad700c2d51c2a72e8ef9afc5))
+
+- Disable select for row action icon
+  ([#2242](https://github.com/tableradmin/django-tabler/pull/2242),
+  [`e64f568`](https://github.com/tableradmin/django-tabler/commit/e64f568d0761b9e72c46b406a5f32481bdd8b56f))
+
+- Money widget typing ([#2240](https://github.com/tableradmin/django-tabler/pull/2240),
+  [`8f1422f`](https://github.com/tableradmin/django-tabler/commit/8f1422fe17d491ffe58107bbd7fff97fe005572a))
+
+- Prevent displaying empty messages div
+  ([#2246](https://github.com/tableradmin/django-tabler/pull/2246),
+  [`ab06331`](https://github.com/tableradmin/django-tabler/commit/ab063310f8eed9637c36960f3233cdea81028918))
+
+- Resolve order for active item in sidebar navigation
+  ([#2231](https://github.com/tableradmin/django-tabler/pull/2231),
+  [`e0bab54`](https://github.com/tableradmin/django-tabler/commit/e0bab543d9117d4680c1153a83de090563a294f8))
+
+### Documentation
+
+- Compiling tailwind ([#2251](https://github.com/tableradmin/django-tabler/pull/2251),
+  [`c381c2e`](https://github.com/tableradmin/django-tabler/commit/c381c2e3a3f7f1977bcd5f50401c0f4786366b73))
+
+- Stacked inlines formatting ([#2234](https://github.com/tableradmin/django-tabler/pull/2234),
+  [`da5db27`](https://github.com/tableradmin/django-tabler/commit/da5db27f40c2f90e0e3d06607097d1297d2e556f))
+
+### Features
+
+- Avatar badge ([#2263](https://github.com/tableradmin/django-tabler/pull/2263),
+  [`981c203`](https://github.com/tableradmin/django-tabler/commit/981c203a7d40e829fd9518a6243bb02c8c3acd71))
+
+- Chart settings ([#2262](https://github.com/tableradmin/django-tabler/pull/2262),
+  [`171ce5a`](https://github.com/tableradmin/django-tabler/commit/171ce5aff57e2c0056758c5c98a157c8c0889a00))
+
+- Chart x-axis display option ([#2257](https://github.com/tableradmin/django-tabler/pull/2257),
+  [`4dc6ddc`](https://github.com/tableradmin/django-tabler/commit/4dc6ddc2a0320966da0766c778c7b1e6431da200))
+
+- Dashboard apps hover ([#2254](https://github.com/tableradmin/django-tabler/pull/2254),
+  [`f6c8c6d`](https://github.com/tableradmin/django-tabler/commit/f6c8c6de1dce48cb4a71b3d53289a00aac093bf0))
+
+- Default dashboard scrolling history
+  ([#2249](https://github.com/tableradmin/django-tabler/pull/2249),
+  [`13ea6c0`](https://github.com/tableradmin/django-tabler/commit/13ea6c06c8483dcbe8ce5abbdb7adf565558316d))
+
+- Display decorator price formatter
+  ([#2264](https://github.com/tableradmin/django-tabler/pull/2264),
+  [`903e15b`](https://github.com/tableradmin/django-tabler/commit/903e15ba83bbc8fc3e3ae6360970275627ed575e))
+
+- Modal animations ([#2229](https://github.com/tableradmin/django-tabler/pull/2229),
+  [`a38fe2f`](https://github.com/tableradmin/django-tabler/commit/a38fe2f964fa5bd137989e182800876b76f2a0c9))
+
+- Redesign horizontal filters ([#2253](https://github.com/tableradmin/django-tabler/pull/2253),
+  [`9514fb0`](https://github.com/tableradmin/django-tabler/commit/9514fb0309f443a1073f09b08e09539aef03a79e))
+
+- Redesigned addlink ([#2243](https://github.com/tableradmin/django-tabler/pull/2243),
+  [`e83f67a`](https://github.com/tableradmin/django-tabler/commit/e83f67ae66393e341a4f0171cb61cf702f34069d))
+
+- Redesigned default dashboard ([#2247](https://github.com/tableradmin/django-tabler/pull/2247),
+  [`49b15c2`](https://github.com/tableradmin/django-tabler/commit/49b15c2fb2d6eb1c9ba02959c9bb7d9c445c1249))
+
+- Remove filters JS dependencies ([#2222](https://github.com/tableradmin/django-tabler/pull/2222),
+  [`3ee0da1`](https://github.com/tableradmin/django-tabler/commit/3ee0da161d7ed63d2b9ab77a88eb1e952304fd87))
+
+- Simplified wysiwyg design ([#2241](https://github.com/tableradmin/django-tabler/pull/2241),
+  [`c7c0b12`](https://github.com/tableradmin/django-tabler/commit/c7c0b1299d37af7383869ee834b0ccfdae77bd9e))
+
+- Subtle modal overlay animation ([#2252](https://github.com/tableradmin/django-tabler/pull/2252),
+  [`f59179f`](https://github.com/tableradmin/django-tabler/commit/f59179f581da7e28ed146daafc435e9c75c9620f))
+
+
+## v0.104.1 (2026-08-12)
+
+### Bug Fixes
+
+- Django 6.2 import_string ([#2214](https://github.com/tableradmin/django-tabler/pull/2214),
+  [`fcfae7a`](https://github.com/tableradmin/django-tabler/commit/fcfae7a6ea514f52548b073dccc6ac58a42f6984))
+
+- Documentation splling ([#2218](https://github.com/tableradmin/django-tabler/pull/2218),
+  [`496de13`](https://github.com/tableradmin/django-tabler/commit/496de13951b7417eb94823fb3944b1ab936714dd))
+
+
+## v0.104.0 (2026-08-10)
+
+### Bug Fixes
+
+- Adjust sidebar items spacing ([#2206](https://github.com/tableradmin/django-tabler/pull/2206),
+  [`6a23e11`](https://github.com/tableradmin/django-tabler/commit/6a23e11cc87d0686bd1e23ef86909eafafbffca7))
+
+- Command open shortcut ([#2205](https://github.com/tableradmin/django-tabler/pull/2205),
+  [`351091e`](https://github.com/tableradmin/django-tabler/commit/351091ef06c5c150134a8c48e5ef9b400d1c24d6))
+
+- Grammar in issue templates ([#2198](https://github.com/tableradmin/django-tabler/pull/2198),
+  [`58520b2`](https://github.com/tableradmin/django-tabler/commit/58520b2339a74a156fdc0885f349446c1a0f90ac))
+
+- Side dropdown display on sidebar width change
+  ([#2204](https://github.com/tableradmin/django-tabler/pull/2204),
+  [`49124fa`](https://github.com/tableradmin/django-tabler/commit/49124faefac07b11ba19b0646eff9d08ff7e2240))
+
+- Site dropdown width ([#2201](https://github.com/tableradmin/django-tabler/pull/2201),
+  [`fd52264`](https://github.com/tableradmin/django-tabler/commit/fd522646e270f629bdacf5f8c4a0d3d1abfcff7c))
+
+- Site version as plain text ([#2200](https://github.com/tableradmin/django-tabler/pull/2200),
+  [`76df798`](https://github.com/tableradmin/django-tabler/commit/76df798a56fa1e60b0768577cf4c4b55bdd0595c))
+
+### Documentation
+
+- Waffle installation improvements ([#2202](https://github.com/tableradmin/django-tabler/pull/2202),
+  [`96827d2`](https://github.com/tableradmin/django-tabler/commit/96827d2b3480923c4e6d3029f5341147971c8a60))
+
+### Features
+
+- Custom sidebar badge css class ([#2208](https://github.com/tableradmin/django-tabler/pull/2208),
+  [`09621b8`](https://github.com/tableradmin/django-tabler/commit/09621b8be8bcd742b5e31379faf0274388bcc59b))
+
+- Django 6.1 ([#2199](https://github.com/tableradmin/django-tabler/pull/2199),
+  [`2a0ec2f`](https://github.com/tableradmin/django-tabler/commit/2a0ec2f5137501b28e2410634f935b2f4cafff32))
+
+- Rename inline hide_title to show_title
+  ([#2212](https://github.com/tableradmin/django-tabler/pull/2212),
+  [`c00ee9c`](https://github.com/tableradmin/django-tabler/commit/c00ee9cb452b9768fa3a729570c88570420334c9))
+
+- Sidebar links custom icon template
+  ([#2210](https://github.com/tableradmin/django-tabler/pull/2210),
+  [`fbce676`](https://github.com/tableradmin/django-tabler/commit/fbce6765366d70887b4accc324e85f69795260ea))
+
+
+## v0.103.0 (2026-08-06)
+
+### Bug Fixes
+
+- Boolean widget check test ([#2193](https://github.com/tableradmin/django-tabler/pull/2193),
+  [`f2424e6`](https://github.com/tableradmin/django-tabler/commit/f2424e6b0fddc67132f9383e9ddad94b7971d700))
+
+- Django guardian manage form ([#2188](https://github.com/tableradmin/django-tabler/pull/2188),
+  [`4c088bc`](https://github.com/tableradmin/django-tabler/commit/4c088bc804ffe4bbe5d509a509151dacbd076a71))
+
+- Remove nowrap from changelist table
+  ([#2186](https://github.com/tableradmin/django-tabler/pull/2186),
+  [`456ede4`](https://github.com/tableradmin/django-tabler/commit/456ede4b723fee185bd0022193e3cfa856e967c3))
+
+### Features
+
+- Django waffle support ([#2189](https://github.com/tableradmin/django-tabler/pull/2189),
+  [`9926746`](https://github.com/tableradmin/django-tabler/commit/9926746fb1290906b7d400252d4920b8bc1bf0cf))
+
+- Remove uncompressed fields support
+  ([#2187](https://github.com/tableradmin/django-tabler/pull/2187),
+  [`3f7024c`](https://github.com/tableradmin/django-tabler/commit/3f7024c810bf0e4b7859f74d0abc9b7937816d5b))
+
+
+## v0.102.0 (2026-07-27)
+
+### Bug Fixes
+
+- Button component xs size ([#2163](https://github.com/tableradmin/django-tabler/pull/2163),
+  [`85342b9`](https://github.com/tableradmin/django-tabler/commit/85342b9ac907bc25606618d571cfe7622115839d))
+
+- Command results spacing ([#2157](https://github.com/tableradmin/django-tabler/pull/2157),
+  [`a7308de`](https://github.com/tableradmin/django-tabler/commit/a7308dee9611aae5eac54928424a77eda024a5c9))
+
+- Djangoql input height ([#2156](https://github.com/tableradmin/django-tabler/pull/2156),
+  [`ca2c889`](https://github.com/tableradmin/django-tabler/commit/ca2c889c0094cf44a5311738855f0853f77cd59d))
+
+- Remove extra headers for changelist rows
+  ([#2172](https://github.com/tableradmin/django-tabler/pull/2172),
+  [`e31f11f`](https://github.com/tableradmin/django-tabler/commit/e31f11faa5e19e735202d17d07b0bf9f2218fe12))
+
+- Remove special table styling ([#2173](https://github.com/tableradmin/django-tabler/pull/2173),
+  [`bf162e3`](https://github.com/tableradmin/django-tabler/commit/bf162e353ca45b2ed6923651caafd26e122afcc2))
+
+- Sections highlight ([#2155](https://github.com/tableradmin/django-tabler/pull/2155),
+  [`98386b9`](https://github.com/tableradmin/django-tabler/commit/98386b91bc839b261a892d98cbf5036f48adf72d))
+
+- Use xtrap.noscroll for modals ([#2179](https://github.com/tableradmin/django-tabler/pull/2179),
+  [`a103bbd`](https://github.com/tableradmin/django-tabler/commit/a103bbdd4d0011ce9456192f0a5a2a152755e7e4))
+
+### Features
+
+- Deprecate django-modeltranslation
+  ([#2181](https://github.com/tableradmin/django-tabler/pull/2181),
+  [`7f53094`](https://github.com/tableradmin/django-tabler/commit/7f5309454837abe98e05a4f3856799d727a8dac7))
+
+- Redesign changelist table ([#2154](https://github.com/tableradmin/django-tabler/pull/2154),
+  [`d8902cb`](https://github.com/tableradmin/django-tabler/commit/d8902cb8e3988e3c895802284bb437700806bac7))
+
+- Redesigned guardian ([#2160](https://github.com/tableradmin/django-tabler/pull/2160),
+  [`7fbb3f7`](https://github.com/tableradmin/django-tabler/commit/7fbb3f7756dc0e0565f280ae3602ecfa78f38344))
+
+- Redesigned history ([#2164](https://github.com/tableradmin/django-tabler/pull/2164),
+  [`f53cbc3`](https://github.com/tableradmin/django-tabler/commit/f53cbc3c40be32371b60d39aefa221547bcf08da))
+
+- Redesigned import export ([#2161](https://github.com/tableradmin/django-tabler/pull/2161),
+  [`1f2bf4f`](https://github.com/tableradmin/django-tabler/commit/1f2bf4f5f5c07b0b9cf7cd364f3a2f04a39ef53f))
+
+- Redesigned simple history ([#2162](https://github.com/tableradmin/django-tabler/pull/2162),
+  [`409fad0`](https://github.com/tableradmin/django-tabler/commit/409fad01c7178ba9040c381c5402fc7e7645afec))
+
+- Shortcuts list ([#2183](https://github.com/tableradmin/django-tabler/pull/2183),
+  [`6f52f90`](https://github.com/tableradmin/django-tabler/commit/6f52f9027cc47eeaf0d063b0401cffba90c2e80b))
+
+- Site version ([#2166](https://github.com/tableradmin/django-tabler/pull/2166),
+  [`52a6bab`](https://github.com/tableradmin/django-tabler/commit/52a6babf64dd0c53a9816fb3c3aa58cffe843a12))
+
+
+## v0.101.0 (2026-07-17)
+
+### Bug Fixes
+
+- Choice filter dark background color
+  ([#2148](https://github.com/tableradmin/django-tabler/pull/2148),
+  [`db49a7d`](https://github.com/tableradmin/django-tabler/commit/db49a7d64d9539e934c08900ddedb6fd70f9011e))
+
+- Firefox background rendering ([#2151](https://github.com/tableradmin/django-tabler/pull/2151),
+  [`b914d3d`](https://github.com/tableradmin/django-tabler/commit/b914d3da9a25096bb07f23edcea0c309f6fcfda9))
+
+- Optional sidebar scrollbar ([#2152](https://github.com/tableradmin/django-tabler/pull/2152),
+  [`647ee27`](https://github.com/tableradmin/django-tabler/commit/647ee2709952d5817610a3ef2919f8139a4fa6b9))
+
+- Preserve filters after delete (#1897)
+  ([#2149](https://github.com/tableradmin/django-tabler/pull/2149),
+  [`a90fc6f`](https://github.com/tableradmin/django-tabler/commit/a90fc6ff8ec4296999c82b276226700916024f1d))
+
+- Table scrollbar ([#2153](https://github.com/tableradmin/django-tabler/pull/2153),
+  [`95c4f68`](https://github.com/tableradmin/django-tabler/commit/95c4f683e3625960f35c42a7d5c61c6d60ea6540))
+
+- Trap focus for command ([#2146](https://github.com/tableradmin/django-tabler/pull/2146),
+  [`1ce2af2`](https://github.com/tableradmin/django-tabler/commit/1ce2af25936b4721b58d4feddb1dba93d9d9dd1f))
+
+- Trap modal focus ([#2147](https://github.com/tableradmin/django-tabler/pull/2147),
+  [`02ae1de`](https://github.com/tableradmin/django-tabler/commit/02ae1de92194a8f93509814d307629e4d7d5fcc6))
+
+### Features
+
+- Simplify scrollbars ([#2150](https://github.com/tableradmin/django-tabler/pull/2150),
+  [`fc2eaa9`](https://github.com/tableradmin/django-tabler/commit/fc2eaa9b2622d1ca22e1003d760314168e2e5814))
+
+- Table component css class ([#2138](https://github.com/tableradmin/django-tabler/pull/2138),
+  [`4c5f51f`](https://github.com/tableradmin/django-tabler/commit/4c5f51f66475fe979b441ef8dc572888c067da76))
+
+- Table component scrolling ([#2139](https://github.com/tableradmin/django-tabler/pull/2139),
+  [`b3fe775`](https://github.com/tableradmin/django-tabler/commit/b3fe7755b26547b30c552d9a86d2ab269f1c3f5a))
+
+- Trap focus for modal filter ([#2145](https://github.com/tableradmin/django-tabler/pull/2145),
+  [`a71d2ec`](https://github.com/tableradmin/django-tabler/commit/a71d2ec76f19e7d1b75015ff06f2afb2afe8ea45))
+
+
+## v0.100.0 (2026-07-06)
+
+### Bug Fixes
+
+- Badge callback ([#2133](https://github.com/tableradmin/django-tabler/pull/2133),
+  [`916e045`](https://github.com/tableradmin/django-tabler/commit/916e04579daffb10c2be0c1fa12a0561e95a746b))
+
+- Filter background color ([#2132](https://github.com/tableradmin/django-tabler/pull/2132),
+  [`5b6c4d7`](https://github.com/tableradmin/django-tabler/commit/5b6c4d753a1e258c954a0a42bd83c5addd153034))
+
+### Documentation
+
+- Crispy form doc demo URL ([#2135](https://github.com/tableradmin/django-tabler/pull/2135),
+  [`fa014e8`](https://github.com/tableradmin/django-tabler/commit/fa014e83e54825be491fc7471e310b49fa17ad30))
+
+- Custom site app name ([#2047](https://github.com/tableradmin/django-tabler/pull/2047),
+  [`d79567c`](https://github.com/tableradmin/django-tabler/commit/d79567cd78c4e3abb62c652cda8588977fe13b1c))
+
+### Features
+
+- Add link shortcut ([#2130](https://github.com/tableradmin/django-tabler/pull/2130),
+  [`19de972`](https://github.com/tableradmin/django-tabler/commit/19de9721fbbb1b604b668eef88ff7b01be3f0e66))
+
+- Toggle filter shortcut ([#2131](https://github.com/tableradmin/django-tabler/pull/2131),
+  [`675fdb1`](https://github.com/tableradmin/django-tabler/commit/675fdb1017060cc8ff2cd683b8e03186b0785e13))
+
+
+## v0.99.1 (2026-07-01)
+
+### Bug Fixes
+
+- Django 6.1 calendar and time ([#2118](https://github.com/tableradmin/django-tabler/pull/2118),
+  [`929ee15`](https://github.com/tableradmin/django-tabler/commit/929ee15c8fc9c9af42eec0f33640b5016ed210a1))
+
+- Internal dataset name ([#2128](https://github.com/tableradmin/django-tabler/pull/2128),
+  [`51f41ea`](https://github.com/tableradmin/django-tabler/commit/51f41eaa0db840171f8f29644b40749cd4c1b059))
+
+### Documentation
+
+- Typo in table component
+  ([`8b50da0`](https://github.com/tableradmin/django-tabler/commit/8b50da0b2ef98e7966c1f25bbe7277e95c0408c2))
+
+
+## v0.99.0 (2026-06-23)
+
+### Features
+
+- Crispy formset delete rows ([#2112](https://github.com/tableradmin/django-tabler/pull/2112),
+  [`ad8c6dd`](https://github.com/tableradmin/django-tabler/commit/ad8c6dd9b1a33db3eff001e9fe95891b8b4a6cd1))
+
+- Crispy formset respect min/max num of forms
+  ([#2115](https://github.com/tableradmin/django-tabler/pull/2115),
+  [`e876810`](https://github.com/tableradmin/django-tabler/commit/e876810c21616120684f9d971b1890b3c013bb87))
+
+- Custom site views ([#2022](https://github.com/tableradmin/django-tabler/pull/2022),
+  [`7a9ef75`](https://github.com/tableradmin/django-tabler/commit/7a9ef75f0582bd68252e417864efebf7cfab1112))
+
+
+## v0.98.0 (2026-06-19)
+
+### Bug Fixes
+
+- Changelist actions bottom position
+  ([#2109](https://github.com/tableradmin/django-tabler/pull/2109),
+  [`97679c6`](https://github.com/tableradmin/django-tabler/commit/97679c6a26613677a15e189dbe34ea3045b3e822))
+
+- Crispy formset add button ([#2108](https://github.com/tableradmin/django-tabler/pull/2108),
+  [`b83c1cc`](https://github.com/tableradmin/django-tabler/commit/b83c1cc6af6d9e035f72a8beaea6f30613c1ccae))
+
+- Init tabler select2 in formset ([#2107](https://github.com/tableradmin/django-tabler/pull/2107),
+  [`fdac6d6`](https://github.com/tableradmin/django-tabler/commit/fdac6d67ed20dd523f510372535d774e02c82219))
+
+- Show all apps margin ([#2104](https://github.com/tableradmin/django-tabler/pull/2104),
+  [`81d35c8`](https://github.com/tableradmin/django-tabler/commit/81d35c8ef76ddd90c774ace33cab22e791225bef))
+
+### Features
+
+- Command search as default ([#2103](https://github.com/tableradmin/django-tabler/pull/2103),
+  [`fe394de`](https://github.com/tableradmin/django-tabler/commit/fe394dea29346dfe4efe3a4044dd778efdbef9cd))
+
+
+## v0.97.2 (2026-06-18)
+
+### Bug Fixes
+
+- Last item not visible in changelist when actions displayed
+  ([#2097](https://github.com/tableradmin/django-tabler/pull/2097),
+  [`6bc356c`](https://github.com/tableradmin/django-tabler/commit/6bc356c08977f5c57dbd2dafc983395d3c391bca))
+
+- Null boolean readonly field icon ([#2101](https://github.com/tableradmin/django-tabler/pull/2101),
+  [`ac3d06b`](https://github.com/tableradmin/django-tabler/commit/ac3d06bd6a777296d3daa199ca24ffa415161004))
+
+- Readonly field outline variant ([#2102](https://github.com/tableradmin/django-tabler/pull/2102),
+  [`1ab2ad9`](https://github.com/tableradmin/django-tabler/commit/1ab2ad9a47b7d97819a875ff116a65d14e67ae05))
+
+- Toggle sidebar shortcut in chrome
+  ([#2100](https://github.com/tableradmin/django-tabler/pull/2100),
+  [`f2f2c4e`](https://github.com/tableradmin/django-tabler/commit/f2f2c4ea838423625feee60d491d5442ec665340))
+
+### Documentation
+
+- Django-hijack ([#2098](https://github.com/tableradmin/django-tabler/pull/2098),
+  [`2807c84`](https://github.com/tableradmin/django-tabler/commit/2807c844a5cc7c038addcc7465f1ffa4bbf6f303))
+
+
+## v0.97.1 (2026-06-16)
+
+### Bug Fixes
+
+- Sidebar open/close on mobile ([#2096](https://github.com/tableradmin/django-tabler/pull/2096),
+  [`44902d4`](https://github.com/tableradmin/django-tabler/commit/44902d4350882c774358d3132972b5510588a8c3))
+
+- Typo in ModelAdmin docs ([#2095](https://github.com/tableradmin/django-tabler/pull/2095),
+  [`812e5bc`](https://github.com/tableradmin/django-tabler/commit/812e5bccd84e0a7f4a5b4df6895bedbc9755dd83))
+
+- Use request.user to not collide with user context on other views
+  ([#2089](https://github.com/tableradmin/django-tabler/pull/2089),
+  [`1f6397a`](https://github.com/tableradmin/django-tabler/commit/1f6397a515820aa931aa353daa47b8a318e289e6))
+
+
+## v0.97.0 (2026-06-06)
+
+### Bug Fixes
+
+- Checkon wrapper_class in readonly template
+  ([#2083](https://github.com/tableradmin/django-tabler/pull/2083),
+  [`0d76bd9`](https://github.com/tableradmin/django-tabler/commit/0d76bd97d1f5af22a0c3049f4d5f5df33fd1a55a))
+
+- Fieldset row classes without line
+  ([#2077](https://github.com/tableradmin/django-tabler/pull/2077),
+  [`6156b5e`](https://github.com/tableradmin/django-tabler/commit/6156b5e4f94cca4e68892394fcaa8646c36b48b2))
+
+- Show ui warnings performance ([#2081](https://github.com/tableradmin/django-tabler/pull/2081),
+  [`229e45c`](https://github.com/tableradmin/django-tabler/commit/229e45cc37bf24ea09788e3a14baa31ddab14ff7))
+
+- Theme switch min layout ([#2079](https://github.com/tableradmin/django-tabler/pull/2079),
+  [`a2953df`](https://github.com/tableradmin/django-tabler/commit/a2953df8bb5f28e21aedbcc0d976b299a30e0029))
+
+- Warn about missing permission during migration
+  ([#2075](https://github.com/tableradmin/django-tabler/pull/2075),
+  [`10b16fd`](https://github.com/tableradmin/django-tabler/commit/10b16fdf565bb126bed27f702b906b876f17cd97))
+
+### Features
+
+- Dropped django 5.1 ([#2064](https://github.com/tableradmin/django-tabler/pull/2064),
+  [`4e7efce`](https://github.com/tableradmin/django-tabler/commit/4e7efced9ace88f9a2c70e9e8fed15c3f6f80648))
+
+- Readonly field wrapper class ([#2078](https://github.com/tableradmin/django-tabler/pull/2078),
+  [`84a8702`](https://github.com/tableradmin/django-tabler/commit/84a87028dcf30691a713c15e9ec67eeff0715ef2))
+
+- Toggle sidebar shortcut ([#2073](https://github.com/tableradmin/django-tabler/pull/2073),
+  [`3a19d28`](https://github.com/tableradmin/django-tabler/commit/3a19d286aa5ad79ea146f202ffdd1e72737785e3))
+
+
+## v0.96.0 (2026-06-05)
+
+### Bug Fixes
+
+- Django-simple-history UI improvements
+  ([#2069](https://github.com/tableradmin/django-tabler/pull/2069),
+  [`c96c0ce`](https://github.com/tableradmin/django-tabler/commit/c96c0ce2a683426aa72904b256080f0eb5d6c62d))
+
+### Features
+
+- Redesigned stacked inline ([#2071](https://github.com/tableradmin/django-tabler/pull/2071),
+  [`eedf429`](https://github.com/tableradmin/django-tabler/commit/eedf4292cc5642b89ad0fcd4b02d7eebf3b1d2f6))
+
+
 ## v0.95.0 (2026-06-01)
 
 ### Bug Fixes

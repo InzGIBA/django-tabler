@@ -2,6 +2,7 @@ import json
 from collections.abc import Callable
 from typing import Any
 
+from django import forms
 from django.conf import settings
 from django.contrib.admin.options import VERTICAL
 from django.contrib.admin.sites import AdminSite
@@ -84,12 +85,16 @@ BASE_CLASSES = [
     "focus:-outline-offset-2",
     "focus:outline-primary-600",
     "group-[.errors]:border-red-600",
+    "aria-invalid:border-red-600",
     "focus:group-[.errors]:outline-red-600",
+    "focus:aria-invalid:outline-red-600",
     "dark:bg-base-900",
     "dark:border-base-700",
     "dark:text-font-default-dark",
     "dark:group-[.errors]:border-red-500",
+    "dark:aria-invalid:border-red-500",
     "dark:focus:group-[.errors]:outline-red-500",
+    "dark:focus:aria-invalid:outline-red-500",
     "dark:scheme-dark",
     "group-[.primary]:border-transparent",
     "disabled:!bg-base-50",
@@ -126,7 +131,7 @@ TEXTAREA_EXPANDABLE_CLASSES = [
 
 SELECT_CLASSES = [
     *BASE_INPUT_CLASSES,
-    "pr-8!",
+    "pe-8!",
     "max-w-2xl",
     "appearance-none",
     "text-ellipsis",
@@ -252,11 +257,11 @@ SWITCH_CLASSES = [
     "after:rounded-full",
     "after:shadow-xs",
     "after:transition-all",
-    "after:left-1",
+    "after:start-1",
     "after:top-1",
     "after:w-3",
     "checked:bg-green-500",
-    "checked:after:left-4",
+    "checked:after:start-4",
     "dark:bg-base-600",
     "dark:checked:bg-green-700",
 ]
@@ -354,6 +359,8 @@ class TablerAdminURLInputWidget(AdminURLFieldWidget):
 
 
 class TablerAdminColorInputWidget(AdminTextInputWidget):
+    template_name = "tabler/widgets/color.html"
+
     def __init__(self, attrs: dict[str, Any] | None = None) -> None:
         super().__init__(
             attrs={
@@ -364,6 +371,17 @@ class TablerAdminColorInputWidget(AdminTextInputWidget):
                 ),
             }
         )
+
+    def get_context(
+        self, name: str, value: Any, attrs: dict[str, Any] | None
+    ) -> dict[str, Any]:
+        context = super().get_context(name, value, attrs)
+        context.update(
+            {
+                "text_classes": " ".join(INPUT_CLASSES),
+            }
+        )
+        return context
 
 
 class TablerAdminUUIDInputWidget(AdminUUIDInputWidget):
@@ -464,7 +482,7 @@ class TablerAdminDateWidget(AdminDateWidget):
         }
         super().__init__(attrs=attrs, format=format)
 
-    class Media:
+    class Media:  # ty: ignore[incompatible-attribute-override]
         js = [
             "admin/js/core.js",
             "admin/js/calendar.js",
@@ -511,7 +529,7 @@ class TablerAdminTimeWidget(AdminTimeWidget):
         }
         super().__init__(attrs=attrs, format=format)
 
-    class Media:
+    class Media:  # ty: ignore[incompatible-attribute-override]
         js = [
             "admin/js/core.js",
             "admin/js/calendar.js",
@@ -827,14 +845,16 @@ class TablerBooleanSwitchWidget(CheckboxInput):
     def __init__(
         self, attrs: dict[str, Any] | None = None, check_test: Callable | None = None
     ) -> None:
+        attrs = attrs or {}
+
         super().__init__(
-            attrs={
+            {
                 **(attrs or {}),
                 "class": " ".join(
                     [*SWITCH_CLASSES, attrs.get("class", "") if attrs else ""]
                 ),
             },
-            check_test=None,
+            check_test,
         )
 
 
@@ -880,7 +900,7 @@ class TablerAdminPasswordToggleWidget(TablerAdminPasswordWidget):
     template_name = "tabler/widgets/password_toggle.html"
 
 
-class AutocompleteWidgetMixin:
+class AutocompleteWidgetMixin(Select):
     is_required: bool
 
     def __init__(
@@ -948,6 +968,41 @@ class TablerAdminRelatedFieldWrapperWidget(RelatedFieldWidgetWrapper):
     template_name = "tabler/widgets/related_widget_wrapper.html"
 
 
+class TablerAdminJSONSchemaWidget(TablerAdminTextareaWidget):
+    template_name = "tabler/widgets/json_schema.html"
+
+    def __init__(self, attrs: dict[str, Any] | None = None) -> None:
+        super().__init__(attrs)
+
+        self.attrs["class"] += " hidden"
+
+    def get_context(
+        self, name: str, value: Any, attrs: dict[str, Any] | None
+    ) -> dict[str, Any]:
+        from tabler.utils import get_setting_value
+
+        schema = self.attrs.pop("schema")
+
+        context = super().get_context(name, value, attrs)
+        forms = get_setting_value("FORMS")
+
+        context.update(
+            {
+                "schema": schema,
+                "schema_id": f"jsonschema-{context['widget']['attrs']['id']}",
+                "form_classes": forms.get("classes", ""),
+            }
+        )
+
+        return context
+
+    class Media:
+        js = [
+            "tabler/js/jedison/jedison.js",
+            "tabler/js/jedison/jedison.tabler.js",
+        ]
+
+
 try:
     from djmoney.forms.widgets import MoneyWidget
     from djmoney.settings import CURRENCY_CHOICES
@@ -973,7 +1028,7 @@ try:
 
 except ImportError:
 
-    class TablerAdminMoneyWidget:
+    class TablerAdminMoneyWidget(forms.Widget):
         def __init__(self, *args: Any, **kwargs: Any) -> None:
             raise TablerException("django-money not installed")
 

@@ -1,120 +1,108 @@
-[![screenshot](https://github.com/user-attachments/assets/8c2dc5c1-480b-49ad-bd2e-57369ca4e306)](https://tableradmin.com)
+<p align="center">
+    <a href="https://tableradmin.com/?utm_source=github&utm_medium=readme">
+        <img width="100" alt="Tabler" src="https://github.com/user-attachments/assets/32d2c3a3-8882-4ee7-9183-1059f7f006cc" />
+    </a>
+    <h1 align="center">Tabler - Modern Django admin</h1>
+</p>
 
-## Tabler - Modern Django Admin
+<p align="center">
+    A modern Django admin theme for building dashboards, internal tools, and business applications
+</p>
 
-[![PyPI - Version](https://img.shields.io/pypi/v/django-tabler.svg?style=for-the-badge)](https://pypi.org/project/django-tabler/)
-[![Discord](https://img.shields.io/discord/1297493955231088650?style=for-the-badge&logo=discord&logoColor=%23ffffff&color=7289da)](https://discord.gg/9sQj9MEbNz)
-[![Build](https://img.shields.io/github/actions/workflow/status/tableradmin/django-tabler/release.yml?style=for-the-badge)](https://github.com/tableradmin/django-tabler/actions?query=workflow%3Arelease)
-![Monthly downloads](https://img.shields.io/pypi/dm/django-tabler?style=for-the-badge)
+<p align="center">
+    <a href="https://demo.tableradmin.com/?utm_source=github&utm_medium=readme">Live demo</a> ·
+    <a href="https://tableradmin.com/docs/?utm_source=github&utm_medium=readme">Documentation</a> ·
+    <a href="https://discord.gg/9sQj9MEbNz">Discord</a> ·
+    <a href="https://pypi.org/project/django-tabler/">PyPI</a>
+</p>
 
-Enhance Django Admin with a modern interface and powerful tools to build internal applications.
+<p align="center">
+    <a href="https://pypi.org/project/django-tabler/">
+        <img src="https://img.shields.io/pypi/v/django-tabler.svg?style=for-the-badge" alt="PyPI - Version" />
+    </a>
+    <a href="https://discord.gg/9sQj9MEbNz">
+        <img src="https://img.shields.io/discord/1297493955231088650?style=for-the-badge&logo=discord&logoColor=%23ffffff&color=7289da" alt="Discord" />
+    </a>
+    <a href="https://pypi.org/project/django-tabler/">
+        <img src="https://img.shields.io/pypi/dm/django-tabler?style=for-the-badge" alt="Monthly downloads" />
+    </a>
+</p>
 
-- **Documentation:** The full documentation is available at [tableradmin.com](https://tableradmin.com?utm_medium=github&utm_source=tabler).
-- **Live demo:** The demo site is available at [tableradmin.com](https://tableradmin.com?utm_medium=github&utm_source=tabler).
-- **Demo repository:** A repository with a demo implementation is available at [github.com/tableradmin/formula](https://github.com/tableradmin/formula?utm_medium=github&utm_source=tabler).
-- **Discord:** Join our Tabler community on [Discord](https://discord.gg/9sQj9MEbNz).
+<a href="https://demo.tableradmin.com/?utm_source=github&utm_medium=readme">
+    <img alt="Tabler dashboard" src="https://github.com/user-attachments/assets/1c345d19-2f66-4957-8c50-c5b73a6a1f2b" />
+</a>
+
 
 ## Quickstart
 
 **Install the package**
 
 ```sh
-pip install django-tabler
+uv add django-tabler
 ```
 
-**Change INSTALLED_APPS in settings.py**
+**Add Tabler to INSTALLED_APPS**
 
 ```python
 INSTALLED_APPS = [
-    "tabler",
-    # Rest of the apps
+    "tabler",  # First in the list
+    # ...
 ]
 ```
 
-**Use Tabler ModelAdmin**
+**Use Tabler's ModelAdmin**
 
 ```python
+from django.contrib import admin
 from tabler.admin import ModelAdmin
+
 
 @admin.register(MyModel)
 class MyModelAdmin(ModelAdmin):
     pass
 ```
 
-*Tabler works alongside the default Django admin and requires no migration of existing models or workflows. Tabler is actively developed and continuously evolving as new use cases and edge cases are discovered.*
-
 ## Why Tabler?
 
-- Built on `django.contrib.admin`: Enhances the existing admin without replacing it.
-- Provides a modern interface and improved workflows.
-- Designed for real internal tools and backoffice apps.
-- Incremental adoption for existing projects.
+- **Django native** - Built on `django.contrib.admin`, preserving familiar models, permissions, and conventions.
+- **Incremental adoption** - Introduce Tabler gradually without rebuilding your existing admin.
+- **Built for real applications** - Designed for dashboards, internal tools, backoffice systems, and workflows.
 
 ## Features
 
-- **Visual interface**: Provides a modern user interface based on the Tailwind CSS framework.
-- **Sidebar navigation**: Simplifies the creation of sidebar menus with icons, collapsible sections, and more.
-- **Dark mode support**: Includes both light and dark mode themes.
-- **Flexible actions**: Provides multiple ways to define actions throughout the admin interface.
-- **Advanced filters**: Features custom dropdowns, autocomplete, numeric, datetime, and text field filters.
-- **Dashboard tools**: Includes helpers for building custom dashboard pages.
-- **UI components**: Offers reusable interface components such as cards, buttons, and charts.
-- **Crispy forms**: Custom template pack for django-crispy-forms to style forms with Tabler's design system.
-- **WYSIWYG editor**: Built-in support for WYSIWYG editing through Trix.
-- **Array widget:** Support for `django.contrib.postgres.fields.ArrayField`.
-- **Inline tabs:** Group inlines into tab navigation in the change form.
-- **Conditional fields:** Show or hide fields dynamically based on the values of other fields in the form.
-- **Model tabs:** Allow defining custom tab navigation for models.
-- **Fieldset tabs:** Merge multiple fieldsets into tabs in the change form.
-- **Sortable inlines:** Allow sorting inlines by dragging and dropping.
-- **Command palette**: Quickly search across models and custom data.
-- **Datasets**: Custom changelists `ModelAdmin` displayed on change form detail pages.
-- **Environment label:** Distinguish between environments by displaying a label.
-- **Nonrelated inlines:** Display nonrelated models as inlines in the change form.
-- **Paginated inlines:** Break down large record sets into pages within inlines for better admin performance.
-- **Favicons:** Built-in support for configuring various site favicons.
-- **Theming:** Customize color schemes, backgrounds, border radius, and more.
-- **Font colors:** Adjust font colors for better readability.
-- **Changeform modes:** Display fields in compressed mode in the change form.
-- **Language switcher:** Allow changing language directly from the admin area.
-- **Infinite paginator:** Efficiently handle large datasets with seamless pagination that reduces server load.
-- **Parallel admin:** Supports [running the default admin](https://tableradmin.com/blog/migrating-django-admin-tabler/?utm_medium=github&utm_source=tabler) alongside Tabler.
-- **Third-party packages:** Provides default support for multiple popular applications.
-- **Configuration:** Allows basic options to be changed in `settings.py`.
-- **Dependencies:** Built entirely on `django.contrib.admin`.
+- **Modern interface** - Responsive Tailwind CSS design with dark mode, customizable colors, layout options, and other visual settings for a polished admin experience.
+- **Dashboards and components** - Build custom dashboards and admin pages using reusable cards, charts, buttons, and other UI components for data-rich interfaces.
+- **Advanced filtering** - Dropdown, autocomplete, text, numeric, date range, checkbox, radio, and facet filters for more powerful and flexible changelists.
+- **Flexible actions** - Add global, row-level, detail, submit, and dropdown actions with custom permissions, styles, and flexible placement options across the admin.
+- **Navigation and tabs** - Customize the sidebar and organize models, fieldsets, and inlines using flexible tab navigation and layout options for complex interfaces.
+- **Enhanced forms and inlines** - Conditional fields, sortable and paginated inlines, WYSIWYG editing, ArrayField widgets, and django-crispy-forms support for richer admin forms.
+- **Third-party integrations** - Built-in support for popular Django packages including django-import-export, django-guardian, django-simple-history, django-constance, and more.
+
+[Explore all features](https://tableradmin.com/features/?utm_source=github&utm_medium=readme)
 
 ## Third-party package support
 
-- [django-guardian](https://github.com/django-guardian/django-guardian) - [Integration guide](https://tableradmin.com/docs/integrations/django-guardian/)
-- [django-import-export](https://github.com/django-import-export/django-import-export) - [Integration guide](https://tableradmin.com/docs/integrations/django-import-export/)
-- [django-simple-history](https://github.com/jazzband/django-simple-history) - [Integration guide](https://tableradmin.com/docs/integrations/django-simple-history/)
-- [django-constance](https://github.com/jazzband/django-constance) - [Integration guide](https://tableradmin.com/docs/integrations/django-constance/)
-- [django-celery-beat](https://github.com/celery/django-celery-beat) - [Integration guide](https://tableradmin.com/docs/integrations/django-celery-beat/)
-- [django-modeltranslation](https://github.com/deschler/django-modeltranslation) - [Integration guide](https://tableradmin.com/docs/integrations/django-modeltranslation/)
-- [django-money](https://github.com/django-money/django-money) - [Integration guide](https://tableradmin.com/docs/integrations/django-money/)
-- [django-location-field](https://github.com/caioariede/django-location-field) - [Integration guide](https://tableradmin.com/docs/integrations/django-location-field/)
-- [djangoql](https://github.com/ivelum/djangoql) - [Integration guide](https://tableradmin.com/docs/integrations/djangoql/)
-- [django-json-widget](https://github.com/jmrivas86/django-json-widget) - [Integration guide](https://tableradmin.com/docs/integrations/django-json-widget/)
-
-## Professional services
-
-Need help integrating, customizing, or scaling Django Admin with Tabler?
-
-- **Consulting**: Expert guidance on Django architecture, performance, feature development, and Tabler integration. [Learn more](https://tableradmin.com/consulting/?utm_medium=github&utm_source=tabler)
-- **Support**: Assistance with integrating or customizing Tabler, including live 1:1 calls and implementation review. Fixed price, no ongoing commitment. [Learn more](https://tableradmin.com/support/?utm_medium=github&utm_source=tabler)
-- **Studio**: Extend Tabler with advanced dashboards, visual customization, and additional admin tooling. [Learn more](https://tableradmin.com/studio?utm_medium=github&utm_source=tabler)
-
-[![dashboards](https://github.com/user-attachments/assets/7c3124ab-2f59-4254-9222-8a57970f51a6)](https://tableradmin.com/studio?utm_medium=github&utm_source=tabler)
+- [django-celery-beat](https://github.com/celery/django-celery-beat) - [Integration guide](https://tableradmin.com/docs/integrations/django-celery-beat/?utm_source=github&utm_medium=readme)
+- [django-constance](https://github.com/jazzband/django-constance) - [Integration guide](https://tableradmin.com/docs/integrations/django-constance/?utm_source=github&utm_medium=readme)
+- [django-guardian](https://github.com/django-guardian/django-guardian) - [Integration guide](https://tableradmin.com/docs/integrations/django-guardian/?utm_source=github&utm_medium=readme)
+- [django-hijack](https://github.com/django-hijack/django-hijack) - [Integration guide](https://tableradmin.com/docs/integrations/django-hijack/?utm_source=github&utm_medium=readme)
+- [django-import-export](https://github.com/django-import-export/django-import-export) - [Integration guide](https://tableradmin.com/docs/integrations/django-import-export/?utm_source=github&utm_medium=readme)
+- [django-json-widget](https://github.com/jmrivas86/django-json-widget) - [Integration guide](https://tableradmin.com/docs/integrations/django-json-widget/?utm_source=github&utm_medium=readme)
+- [django-location-field](https://github.com/caioariede/django-location-field) - [Integration guide](https://tableradmin.com/docs/integrations/django-location-field/?utm_source=github&utm_medium=readme)
+- [django-money](https://github.com/django-money/django-money) - [Integration guide](https://tableradmin.com/docs/integrations/django-money/?utm_source=github&utm_medium=readme)
+- [django-reversion](https://github.com/etianen/django-reversion) - [Integration guide](https://tableradmin.com/docs/integrations/django-reversion/?utm_source=github&utm_medium=readme)
+- [django-reversion-compare](https://codeberg.org/jedie/django-reversion-compare) - [Integration guide](https://tableradmin.com/docs/integrations/django-reversion-compare/?utm_source=github&utm_medium=readme)
+- [django-simple-history](https://github.com/jazzband/django-simple-history) - [Integration guide](https://tableradmin.com/docs/integrations/django-simple-history/?utm_source=github&utm_medium=readme)
+- [django-waffle](https://github.com/django-waffle/django-waffle) - [Integration guide](https://tableradmin.com/docs/integrations/django-waffle/?utm_source=github&utm_medium=readme)
+- [djangoql](https://github.com/ivelum/djangoql) - [Integration guide](https://tableradmin.com/docs/integrations/djangoql/?utm_source=github&utm_medium=readme)
 
 ## Credits
 
-- **Tailwind**: [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss) - Licensed under the [MIT License](https://opensource.org/licenses/MIT).
-- **Icons**: [Material Symbols](https://github.com/google/material-design-icons) - Licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
-- **Font**: [Inter](https://github.com/rsms/inter) - Licensed under the [SIL Open Font License 1.1](https://scripts.sil.org/OFL).
-- **Charts**: [Chart.js](https://github.com/chartjs/Chart.js) - Licensed under the [MIT License](https://opensource.org/licenses/MIT).
-- **JavaScript Framework**: [Alpine.js](https://github.com/alpinejs/alpine) - Licensed under the [MIT License](https://opensource.org/licenses/MIT).
-- **AJAX calls**: [HTMX](https://htmx.org/) - Licensed under the [BSD 2-Clause License](https://opensource.org/licenses/BSD-2-Clause).
-- **Custom Scrollbars**: [SimpleBar](https://github.com/Grsmto/simplebar) - Licensed under the [MIT License](https://opensource.org/licenses/MIT).
-- **Range Slider**: [noUiSlider](https://github.com/leongersen/noUiSlider) - Licensed under the [MIT License](https://opensource.org/licenses/MIT).
-- **Number Formatting**: [wNumb](https://github.com/leongersen/wnumb) - Licensed under the [MIT License](https://opensource.org/licenses/MIT).
-- **WYSIWYG Editor**: [Trix](https://github.com/basecamp/trix) - Licensed under the [MIT License](https://opensource.org/licenses/MIT).
+- [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss) - Licensed under the [MIT License](https://opensource.org/licenses/MIT).
+- [Material Symbols](https://github.com/google/material-design-icons) - Licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+- [Inter](https://github.com/rsms/inter) - Licensed under the [SIL Open Font License 1.1](https://scripts.sil.org/OFL).
+- [Chart.js](https://github.com/chartjs/Chart.js) - Licensed under the [MIT License](https://opensource.org/licenses/MIT).
+- [Alpine.js](https://github.com/alpinejs/alpine) - Licensed under the [MIT License](https://opensource.org/licenses/MIT).
+- [HTMX](https://htmx.org/) - Licensed under the [BSD 2-Clause License](https://opensource.org/licenses/BSD-2-Clause).
+- [Trix](https://github.com/basecamp/trix) - Licensed under the [MIT License](https://opensource.org/licenses/MIT).
+- [Jedison](https://github.com/germanbisurgi/jedison) - Licensed under the [MIT License](https://opensource.org/licenses/MIT).

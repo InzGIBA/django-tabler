@@ -40,19 +40,25 @@ INSTALLED_APPS = [
     "tabler.contrib.hijack",
     "tabler.contrib.location_field",
     "tabler.contrib.constance",
+    "tabler.contrib.waffle",
+    "tabler.contrib.reversion",
+    "tabler.contrib.reversion_compare",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "example",
     "constance",
+    "waffle",
     "import_export",
     "location_field",
     "crispy_forms",
     "hijack",
     "hijack.contrib.admin",
+    "reversion",
+    "reversion_compare",
+    "example",
 ]
 
 MIDDLEWARE = [
@@ -221,5 +227,8 @@ CONSTANCE_CONFIG_FIELDSETS = OrderedDict(
 )
 
 TABLER = {
+    "SITE_VIEWS": [
+        ("extra-url", "extra_url_name", "example.views.SiteExtraUrlView"),
+    ],
     "TABS": "example.utils.tabs_callback",
 }

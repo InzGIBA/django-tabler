@@ -13,6 +13,9 @@ from django.utils.translation import gettext_lazy as _
 from hijack.contrib.admin import HijackUserAdminMixin
 from import_export.admin import ImportExportModelAdmin
 from import_export.resources import ModelResource
+from waffle.admin import SampleAdmin as BaseSampleAdmin
+from waffle.admin import SwitchAdmin as BaseSwitchAdmin
+from waffle.models import Flag, Sample, Switch
 
 from example.models import (
     ActionUser,
@@ -34,7 +37,7 @@ from example.models import (
     Task,
     User,
 )
-from example.views import CrispyFormView
+from example.views import CrispyFormView, ModelExtraUrlView
 from tabler.admin import ModelAdmin, StackedInline, TabularInline
 from tabler.contrib.filters.admin import (
     AllValuesCheckboxFilter,
@@ -67,8 +70,10 @@ from tabler.contrib.import_export.forms import (
     SelectableFieldsExportForm,
 )
 from tabler.contrib.inlines.admin import NonrelatedTabularInline
+from tabler.contrib.waffle.admin import FlagAdmin as BaseFlagAdmin
 from tabler.datasets import BaseDataset
 from tabler.decorators import action, display
+from tabler.enums import ActionVariant
 from tabler.forms import (
     AdminPasswordChangeForm,
     BaseDialogForm,
@@ -85,6 +90,24 @@ from tabler.widgets import (
 )
 
 admin.site.unregister(Group)
+admin.site.unregister(Flag)
+admin.site.unregister(Switch)
+admin.site.unregister(Sample)
+
+
+@admin.register(Flag)
+class FlagAdmin(BaseFlagAdmin):
+    pass
+
+
+@admin.register(Switch)
+class SwitchAdmin(ModelAdmin, BaseSwitchAdmin):
+    pass
+
+
+@admin.register(Sample)
+class SampleAdmin(ModelAdmin, BaseSampleAdmin):
+    pass
 
 
 class UserTagInline(StackedInline):
@@ -92,7 +115,7 @@ class UserTagInline(StackedInline):
     collapsible = True
     per_page = 10
     tab = True
-    readonly_fields = ["user"]
+    fields = ["tag"]
 
     def get_queryset(self, request, *args, **kwargs):
         qs = super().get_queryset(request, *args, **kwargs)
@@ -107,7 +130,7 @@ class InvoiceItemInline(TabularInline):
 class UserInvoiceInline(TabularInline):
     model = Invoice
     inlines = [InvoiceItemInline]
-    # tab = True
+    fields = ["name"]
 
 
 class PostInline(StackedInline):
@@ -231,6 +254,7 @@ class UserAdmin(
                     "custom_readonly_field",
                     "another_readonly_field",
                     "html_readonly_field",
+                    "data",
                 )
             },
         ),
@@ -278,7 +302,7 @@ class UserAdmin(
     def get_hijack_user(self, obj):
         return obj
 
-    @display(description="Custom readonly field")
+    @display(description="Custom readonly field", wrapper_class="bg-red-500")
     def custom_readonly_field(self, obj):
         return "Custom readonly field"
 
@@ -447,6 +471,7 @@ class FilterUserAdmin(UserAdmin):
         CustomColorMultipleDropdownFilter,
         # Date/time filters
         ("date_joined", RangeDateFilter),
+        ("birth_date", RangeDateFilter),
         ("last_login", RangeDateTimeFilter),
         # Choice filters
         ("status", ChoicesRadioFilter),
@@ -691,6 +716,7 @@ class ActionsUserAdmin(BaseUserAdmin, ModelAdmin):
     ]
     actions_row = [
         "changelist_row_action",
+        "changelist_row_action_variant",
         "changelist_row_action_mixed_permissions_true",
         "changelist_row_action_mixed_permissions_false",
         "changelist_row_action_mixed_permissions_perm_not_granted",
@@ -721,6 +747,7 @@ class ActionsUserAdmin(BaseUserAdmin, ModelAdmin):
         "submit_line_action_permission_true",
         "submit_line_action_permission_false",
         "submit_line_action_multiple_different_permissions",
+        "submit_line_action_variant",
     ]
 
     ######################################################################
@@ -816,6 +843,14 @@ class ActionsUserAdmin(BaseUserAdmin, ModelAdmin):
     def changelist_row_action(self, request, object_id):
         messages.success(request, "Changelist row action successfully executed")
         return redirect(reverse_lazy("admin:example_user_changelist"))
+
+    @action(
+        description="Changelist row action variant",
+        variant=ActionVariant.SUCCESS,
+        extra_options={"display_in_dropdown": False},
+    )
+    def changelist_row_action_variant(self, request, object_id):
+        pass
 
     @action(
         description="Changelist row action with mixed permissions true",
@@ -995,6 +1030,10 @@ class ActionsUserAdmin(BaseUserAdmin, ModelAdmin):
     def submit_line_action(self, request, obj):
         messages.success(request, "Submit line action successfully executed")
 
+    @action(description="Submit line action variant", variant=ActionVariant.SUCCESS)
+    def submit_line_action_variant(self, request, obj):
+        pass
+
     @action(
         description="Submit line action with mixed permissions true",
         permissions=["submit_line_action_true", "example.view_user"],
@@ -1098,6 +1137,15 @@ class ProjectAdmin(ModelAdmin, ImportExportModelAdmin):
     export_form_class = SelectableFieldsExportForm
     search_fields = ["name"]
 
+    def get_custom_urls(self):
+        return [
+            (
+                "extra-url",
+                "custom_url_name",
+                ModelExtraUrlView.as_view(model_admin=self),
+            ),
+        ]
+
 
 @admin.register(Task)
 class TaskAdmin(ModelAdmin):
@@ -1107,3 +1155,9 @@ class TaskAdmin(ModelAdmin):
 @admin.register(Profile)
 class ProfileAdmin(ModelAdmin):
     search_fields = ["name"]
+
+
+@admin.register(Post)
+class PostAdmin(ModelAdmin):
+    list_display = ("title",)
+    ordering_field = "weight"

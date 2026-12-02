@@ -1142,12 +1142,13 @@ class TestTablerModelAdminViewMixin:
         assert mixin.model_admin is mock_admin
 
     def test_get_context_data_model_admin_none_raises(self):
-        """Test get_context_data raises if model_admin is None (line 111 fails first)."""
+        """Test get_context_data raises TablerException if model_admin is None."""
         mixin = TablerModelAdminViewMixin.__new__(TablerModelAdminViewMixin)
         mixin.model_admin = None
         mixin.request = MagicMock()
-        # model_admin=None causes AttributeError on line 111 before the hasattr check
-        with pytest.raises(AttributeError):
+        from tabler.exceptions import TablerException
+
+        with pytest.raises(TablerException):
             mixin.get_context_data()
 
     def test_get_context_data_raises_without_title(self):

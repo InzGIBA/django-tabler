@@ -38,20 +38,13 @@ class TablerAdminSite(AdminSite):
             self.login_form = AuthenticationForm
 
     def get_urls(self) -> list[URLResolver | URLPattern]:
-        extra_urls = []
-
-        if hasattr(self, "extra_urls") and callable(self.extra_urls):
-            extra_urls = self.extra_urls()
-
-        urlpatterns = (
+        return (
             [
                 path("search/", self.admin_view(self.search), name="search"),
             ]
-            + extra_urls
+            + self._get_extra_urls()
             + super().get_urls()
         )
-
-        return urlpatterns
 
     def render_minijinja(
         self, request: HttpRequest, template_name: str, context: dict[str, Any] | None = None
@@ -104,8 +97,9 @@ class TablerAdminSite(AdminSite):
             "form_classes": self._get_config("FORMS", request).get("classes"),
             "site_title": self._get_config("SITE_TITLE", request),
             "site_header": self._get_config("SITE_HEADER", request),
-            "site_url": self._get_config("SITE_URL", request),
             "site_subheader": self._get_config("SITE_SUBHEADER", request),
+            "site_version": self._get_config("SITE_VERSION", request),
+            "site_url": self._get_config("SITE_URL", request),
             "site_dropdown": self._get_site_dropdown_items("SITE_DROPDOWN", request),
             "site_logo": self._get_theme_images("SITE_LOGO", request),
             "site_icon": self._get_theme_images("SITE_ICON", request),
@@ -139,9 +133,7 @@ class TablerAdminSite(AdminSite):
             "command_show_history": self._get_config("COMMAND", request).get(
                 "show_history"
             ),
-            "sidebar_command_search": self._get_config("SIDEBAR", request).get(
-                "command_search"
-            ),
+            "sidebar_rail": self._get_value(sidebar_config.get("rail"), request),
             "sidebar_show_all_applications": self._get_value(
                 sidebar_config.get("show_all_applications"), request
             ),
@@ -168,7 +160,7 @@ class TablerAdminSite(AdminSite):
                 context.update(global_context)
 
         if hasattr(self, "extra_context") and callable(self.extra_context):
-            return self.extra_context(context, request)
+            return self.extra_context(context, request)  # ty: ignore[invalid-explicit-return]
 
         return context
 
@@ -250,6 +242,10 @@ class TablerAdminSite(AdminSite):
                         continue
 
                 admin_instance = self._registry.get(model["model"])
+
+                if admin_instance is None or admin_instance in EMPTY_VALUES:
+                    continue
+
                 search_fields = admin_instance.get_search_fields(request)
 
                 if not search_fields:
@@ -293,52 +289,41 @@ class TablerAdminSite(AdminSite):
         PER_PAGE = 100
 
         search_term = request.GET.get("s")
-        extended_search = "extended" in request.GET
         app_list = super().get_app_list(request)
-        template_name = "tabler/helpers/search_results.html"
 
-        if search_term in EMPTY_VALUES:
+        if not search_term or search_term in EMPTY_VALUES:
             return HttpResponse()
 
         search_term = search_term.lower()
+
         search_key_base = f"{request.user.pk}_{search_term}"
         cache_key = (
             f"tabler_search_{hashlib.sha256(force_bytes(search_key_base)).hexdigest()}"
         )
         cache_results = cache.get(cache_key)
 
-        if extended_search:
-            template_name = "tabler/helpers/command_results.html"
-
         if cache_results:
             results = cache_results
         else:
             results = self._search_apps(app_list, search_term)
 
-            if extended_search:
-                if search_callback := self._get_config("COMMAND", request).get(
-                    "search_callback"
-                ):
-                    results.extend(
-                        self._get_value(search_callback, request, search_term)
-                    )
+            if search_callback := self._get_config("COMMAND", request).get(
+                "search_callback"
+            ):
+                results.extend(self._get_value(search_callback, request, search_term))
 
-                search_models = self._get_value(
-                    self._get_config("COMMAND", request).get("search_models"), request
+            search_models = self._get_value(
+                self._get_config("COMMAND", request).get("search_models"), request
+            )
+
+            if search_models is True or isinstance(search_models, list | tuple):
+                allowed_models = (
+                    search_models if isinstance(search_models, list | tuple) else None
                 )
 
-                if search_models is True or isinstance(search_models, list | tuple):
-                    allowed_models = (
-                        search_models
-                        if isinstance(search_models, list | tuple)
-                        else None
-                    )
-
-                    results.extend(
-                        self._search_models(
-                            request, app_list, search_term, allowed_models
-                        )
-                    )
+                results.extend(
+                    self._search_models(request, app_list, search_term, allowed_models)
+                )
 
             cache.set(cache_key, results, timeout=CACHE_TIMEOUT)
 
@@ -351,7 +336,7 @@ class TablerAdminSite(AdminSite):
 
         return TemplateResponse(
             request,
-            template=template_name,
+            template="tabler/helpers/command_results.html",
             context={
                 "search_term": search_term,
                 "page_obj": paginator,
@@ -381,7 +366,7 @@ class TablerAdminSite(AdminSite):
         if self.password_change_template is not None:
             defaults["template_name"] = self.password_change_template
         request.current_app = self.name
-        return PasswordChangeView.as_view(**defaults)(request)
+        return PasswordChangeView.as_view(**defaults)(request)  # ty: ignore[invalid-explicit-return]
 
     def get_sidebar_list(self, request: HttpRequest) -> list[dict[str, Any]]:
         navigation = self._get_value(
@@ -398,7 +383,7 @@ class TablerAdminSite(AdminSite):
                 try:
                     callback = import_string(group["badge"])
                     group["badge_callback"] = lazy(callback)(request)
-                except ImportError:
+                except (ImportError, ValueError):
                     pass
 
             results.append(group)
@@ -418,14 +403,13 @@ class TablerAdminSite(AdminSite):
 
             if "active" in item:
                 item["active"] = self._get_value(item["active"], request)
+            elif tabs and self._get_is_tab_active(request, tabs, link):
+                # Checks if any tab item is active and then marks the sidebar link as active
+                item["active"] = True
             else:
                 item["active"] = self._get_is_active(
                     request, item.get("link_callback") or link
                 )
-
-            # Checks if any tab item is active and then marks the sidebar link as active
-            if tabs and self._get_is_tab_active(request, tabs, link):
-                item["active"] = True
 
             # Link callback
             if isinstance(link, Callable):
@@ -441,7 +425,7 @@ class TablerAdminSite(AdminSite):
                 try:
                     callback = import_string(item["badge"])
                     item["badge_callback"] = lazy(callback)(request)
-                except ImportError:
+                except (ImportError, ValueError):
                     pass
 
             # Process nested items
@@ -508,17 +492,17 @@ class TablerAdminSite(AdminSite):
         if isinstance(callback, str):
             try:
                 callback = import_string(callback)
-            except ImportError:
+            except (ImportError, ValueError):
                 pass
 
         if isinstance(callback, str) or isinstance(callback, Callable):
             # We are not able to use here "is" because type is lazy loaded function
-            if lazy(callback)(request) == True:  # noqa: E712
+            if lazy(callback)(request) == True:  # noqa: E712  # ty: ignore[invalid-argument-type]
                 return True
 
         return False
 
-    def _replace_values(self, target: dict, source: dict, request: HttpRequest):
+    def _replace_values(self, target: dict, source: dict, request: HttpRequest) -> dict:
         for key, value in source.items():
             if value is not None and callable(value):
                 target[key] = value(request)
@@ -657,7 +641,7 @@ class TablerAdminSite(AdminSite):
             try:
                 callback = import_string(value)
                 return callback(*args)
-            except ImportError:
+            except (ImportError, ValueError):
                 pass
 
             return value
@@ -666,3 +650,32 @@ class TablerAdminSite(AdminSite):
             return value(*args)
 
         return value
+
+    def _get_extra_urls(self) -> list[URLResolver | URLPattern]:
+        extra_urls: list[URLResolver | URLPattern] = []
+
+        if hasattr(self, "extra_urls") and callable(self.extra_urls):
+            extra_urls = self.extra_urls()  # ty: ignore[invalid-assignment]
+
+        site_views = self._get_config("SITE_VIEWS")
+
+        if site_views is None:
+            return extra_urls
+
+        for url_conf in site_views:
+            url, name, path_to_view = url_conf
+
+            if not isinstance(path_to_view, str):
+                continue
+
+            view = import_string(path_to_view).as_view(admin_site=self)
+
+            extra_urls.append(
+                path(
+                    url,
+                    self.admin_view(view),
+                    name=name,
+                )
+            )
+
+        return extra_urls

@@ -5,6 +5,8 @@ from django import forms
 from django.db import models
 
 from tabler import widgets
+from tabler.models.fields import JSONSchemaField
+from tabler.widgets import TablerAdminJSONSchemaWidget
 
 FORMFIELD_OVERRIDES: dict[Any, Any] = {
     models.DateTimeField: {
@@ -27,8 +29,9 @@ FORMFIELD_OVERRIDES: dict[Any, Any] = {
     models.FloatField: {"widget": widgets.TablerAdminDecimalFieldWidget},
     models.FileField: {"widget": widgets.TablerAdminFileFieldWidget},
     models.ImageField: {"widget": widgets.TablerAdminImageFieldWidget},
-    models.JSONField: {"widget": widgets.TablerAdminTextareaWidget},
     models.DurationField: {"widget": widgets.TablerAdminTextInputWidget},
+    models.JSONField: {"widget": widgets.TablerAdminTextareaWidget},
+    JSONSchemaField: {"widget": TablerAdminJSONSchemaWidget},
 }
 
 ######################################################################

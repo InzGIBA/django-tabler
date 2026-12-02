@@ -16,12 +16,12 @@ from django.contrib.auth.models import AbstractUser
 from django.core.paginator import Paginator
 from django.db.models import Model
 from django.db.models.options import Options
-from django.forms import BoundField, CheckboxSelectMultiple
+from django.forms import BoundField, CheckboxSelectMultiple, MultiWidget
 from django.http import HttpRequest, QueryDict
 from django.template import Context, Library, Node, RequestContext, TemplateSyntaxError
 from django.template.base import NodeList, Parser, Token, token_kwargs
 from django.template.loader import render_to_string
-from django.urls import reverse_lazy
+from django.urls import NoReverseMatch, reverse
 from django.utils.module_loading import import_string
 from django.utils.safestring import mark_safe
 from django.utils.text import slugify
@@ -29,7 +29,12 @@ from django.utils.translation import gettext_lazy as _
 
 from tabler.components import ComponentRegistry
 from tabler.enums import ActionVariant
+from tabler.exceptions import TablerException
 from tabler.sections import BaseSection
+from tabler.templatetags.tabler_list import (
+    tabler_horizontal_filters,
+    tabler_vertical_filters,
+)
 from tabler.utils import prettify_traceback
 from tabler.widgets import (
     TablerAdminMoneyWidget,
@@ -54,6 +59,28 @@ def _count_errors_in_general(
                     count += 1
 
     return count
+
+
+def _has_file_field_in_nested_formsets(formset: Any) -> bool:
+    forms = list(getattr(formset, "forms", []) or [])
+    empty_form = getattr(formset, "empty_form", None)
+
+    if empty_form is not None:
+        forms.append(empty_form)
+
+    for form in forms:
+        for nested in getattr(form, "nested_formsets", None) or []:
+            nested_formset = getattr(nested, "formset", None)
+
+            if nested_formset is None:
+                continue
+
+            if nested_formset.is_multipart() or _has_file_field_in_nested_formsets(
+                nested_formset
+            ):
+                return True
+
+    return False
 
 
 def _count_errors_in_inline(inline: InlineAdminFormSet) -> int:
@@ -138,9 +165,15 @@ def tab_list(context: RequestContext, page: str, opts: Options | None = None) ->
         for inline in context.get("inline_admin_formsets") or []:
             inline.error_count = _count_errors_in_inline(inline)
 
+    tabs_list_length = 0
+
+    tabs_list = data.get("tabs_list", [])
+    if isinstance(tabs_list, list):
+        tabs_list_length = len(tabs_list)
+
     # If the changeform is rendered and there are no custom tab navigation
     # specified, check for inlines to put into tabs
-    if page == "changeform" and len(data.get("tabs_list") or []) == 0:
+    if page == "changeform" and tabs_list_length == 0:
         for inline in context.get("inline_admin_formsets") or []:
             if opts and getattr(inline.opts, "tab", False):
                 inlines_list.append(inline)
@@ -206,6 +239,11 @@ def is_list(value: Any) -> bool:
 
 
 @register.filter
+def is_dict(value: Any) -> bool:
+    return isinstance(value, dict)
+
+
+@register.filter
 def index(indexable: Mapping[int, Any], i: int) -> Any:
     try:
         return indexable[i]
@@ -233,7 +271,7 @@ class RenderComponentNode(template.Node):
         include_context: bool = False,
         *args: Any,
         **kwargs: Any,
-    ):
+    ) -> None:
         self.template_name = template_name
         self.nodelist = nodelist
         self.extra_context = extra_context or {}
@@ -252,7 +290,7 @@ class RenderComponentNode(template.Node):
             ).get_context_data(**values)
 
         context_copy = context.new()
-        context_copy.update(context.flatten())
+        context_copy.update(context.flatten())  # ty: ignore[invalid-argument-type]
         context_copy.update(values)
         children = self.nodelist.render(context_copy)
 
@@ -308,9 +346,21 @@ def do_component(parser: Parser, token: Token) -> RenderComponentNode:
     template_name = bits[1][1:-1]
 
     extra_context = options.get("with", {})
+
+    if not isinstance(extra_context, dict):
+        extra_context = {}
+
+    if not isinstance(include_context, bool):
+        include_context = False
+
     parser.next_token()
 
-    return RenderComponentNode(template_name, nodelist, extra_context, include_context)
+    return RenderComponentNode(
+        template_name=template_name,
+        nodelist=nodelist,
+        extra_context=extra_context,
+        include_context=include_context,
+    )
 
 
 @register.filter
@@ -331,24 +381,42 @@ def add_css_class(field: BoundField, classes: list | tuple) -> BoundField:
     takes_context=True,
     name="preserve_filters",
 )
-def preserve_changelist_filters(context: RequestContext) -> dict[str, dict[str, str]]:
+def preserve_changelist_filters(
+    context: RequestContext, mode: str = "vertical"
+) -> dict[str, Any]:
     """
-    Generate hidden input fields to preserve filters for POST forms.
+    Generate hidden input fields to preserve filters.
     """
     request: HttpRequest | None = context.get("request")
     changelist: ChangeList | None = context.get("cl")
 
+    if mode not in ["horizontal", "vertical"]:
+        raise TablerException(f"Invalid mode '{mode}' for preserve_filters tag")
+
     if not request or not changelist:
-        return {"params": {}}
+        return {
+            "params": {},
+        }
 
-    used_params: set[str] = {
-        param for spec in changelist.filter_specs for param in spec.used_parameters
-    }
-    preserved_params: dict[str, str] = {
-        param: value for param, value in request.GET.items() if param not in used_params
-    }
+    used_params = set()
+    preserved_params = {}
 
-    return {"params": preserved_params}
+    if mode == "horizontal":
+        specs = tabler_horizontal_filters(changelist)
+    else:
+        specs = tabler_vertical_filters(changelist)
+
+    for spec in specs:
+        for param in spec.used_parameters:
+            used_params.add(param)
+
+    for param, value in request.GET.items():
+        if param not in used_params:
+            preserved_params[param] = value
+
+    return {
+        "params": preserved_params,
+    }
 
 
 @register.simple_tag(takes_context=True)
@@ -371,7 +439,7 @@ def fieldset_rows_classes(context: RequestContext) -> str:
         "aligned",
     ]
 
-    if not context.get("stacked"):
+    if not context.get("stacked") and not context.get("fieldset_tab"):
         classes.extend(
             [
                 "border",
@@ -387,43 +455,9 @@ def fieldset_rows_classes(context: RequestContext) -> str:
 
 
 @register.simple_tag(takes_context=True)
-def fieldset_row_classes(context: RequestContext) -> str:
-    classes = [
-        "form-row",
-        "field-row",
-        "group/row",
-    ]
-
-    formset = context.get("inline_admin_formset", None)
-    line = context.get("line") or []
-
-    # Hide the field in case of ordering field for sorting
-    for field in line:
-        if (
-            formset
-            and hasattr(field.field, "name")
-            and field.field.name == getattr(formset.opts, "ordering_field", None)
-            and getattr(formset.opts, "hide_ordering_field", False)
-        ):
-            classes.append("hidden")
-
-    if len(line.fields) > 1:
-        classes.extend(
-            [
-                "grid",
-                f"lg:grid-cols-{len(line.fields)}",
-            ]
-        )
-
-    if not line.has_visible_field:
-        classes.append("hidden")
-
-    return " ".join(set(classes))
-
-
-@register.simple_tag(takes_context=True)
 def fieldset_line_classes(context: RequestContext) -> str:
     classes = [
+        "form-row",
         "field-line",
         "flex",
         "flex-col",
@@ -432,35 +466,27 @@ def fieldset_line_classes(context: RequestContext) -> str:
         "group/line",
         "px-3",
         "py-2.5",
+        "border-b",
+        "border-base-200",
+        "border-dashed",
+        "min-h-[59px]",
+        "group-[.last]/row:border-b-0",
+        "lg:flex-row",
+        "lg:items-center",
+        "dark:border-base-800",
+        "last:border-b-0",
     ]
-    field = context.get("field")
-    adminform = context.get("adminform")
+
+    field: AdminField | None = context.get("field")
+
+    if not field:
+        return ""
 
     if hasattr(field.field, "name") and field.field.name:
         classes.append(f"field-{field.field.name}")
 
     if hasattr(field, "errors") and field.errors():
         classes.append("errors")
-
-    if (
-        adminform
-        and hasattr(adminform.model_admin, "compressed_fields")
-        and adminform.model_admin.compressed_fields
-    ):
-        classes.extend(
-            [
-                "border-b",
-                "border-base-200",
-                "border-dashed",
-                "min-h-[59px]",
-                "group-[.last]/row:border-b-0",
-                "lg:border-l",
-                "lg:flex-row",
-                "lg:items-center",
-                "dark:border-base-800",
-                "lg:first:border-l-0",
-            ]
-        )
 
     return " ".join(set(classes))
 
@@ -474,9 +500,9 @@ def action_item_classes(context: RequestContext, action: dict) -> str:
         "max-lg:-mt-px",
         "max-lg:first:rounded-t-default",
         "max-lg:last:rounded-b-default",
-        "min-lg:-ml-px",
-        "min-lg:first:rounded-l-default",
-        "min-lg:last:rounded-r-default",
+        "min-lg:-ms-px",
+        "min-lg:first:rounded-s-default",
+        "min-lg:last:rounded-e-default",
     ]
 
     variant_classes = {
@@ -485,36 +511,42 @@ def action_item_classes(context: RequestContext, action: dict) -> str:
             "bg-primary-600",
             "text-white",
             "dark:border-primary-500",
+            "hover:bg-primary-600/80",
         ],
         ActionVariant.DANGER: [
             "border-red-700",
             "bg-red-600",
             "text-white",
             "dark:border-red-500",
+            "hover:bg-red-600/80",
         ],
         ActionVariant.SUCCESS: [
             "border-green-700",
             "bg-green-600",
             "text-white",
             "dark:border-green-500",
+            "hover:bg-green-600/80",
         ],
         ActionVariant.INFO: [
             "border-blue-700",
             "bg-blue-600",
             "text-white",
             "dark:border-blue-500",
+            "hover:bg-blue-600/80",
         ],
         ActionVariant.WARNING: [
             "border-orange-700",
             "bg-orange-600",
             "text-white",
             "dark:border-orange-500",
+            "hover:bg-orange-600/80",
         ],
         ActionVariant.DEFAULT: [
             "border-base-200",
             "hover:text-primary-600",
             "dark:hover:text-primary-500",
             "dark:border-base-700",
+            "hover:bg-base-500/8",
         ],
     }
 
@@ -547,9 +579,11 @@ def changeform_data(adminform: AdminForm) -> str:
                 if isinstance(field.field, dict):
                     continue
 
-                if isinstance(
-                    field.field.field.widget, TablerAdminSplitDateTimeWidget
-                ) or isinstance(field.field.field.widget, TablerAdminMoneyWidget):
+                if (
+                    isinstance(field.field.field.widget, TablerAdminSplitDateTimeWidget)
+                    or isinstance(field.field.field.widget, TablerAdminMoneyWidget)
+                    or isinstance(field.field.field.widget, MultiWidget)
+                ):
                     for index, _widget in enumerate(field.field.field.widget.widgets):
                         fields[
                             f"{field.field.name}{field.field.field.widget.widgets_names[index]}"
@@ -577,9 +611,11 @@ def changeform_condition(field: AdminField) -> AdminField:
         field.field.field.widget.attrs["x-init"] = mark_safe(
             f"const $ = django.jQuery; $(function () {{ const select = $('#{field.field.auto_id}'); select.on('change', (ev) => {{ {field.field.name} = select.val(); }}); }});"
         )
-    elif isinstance(
-        field.field.field.widget, TablerAdminSplitDateTimeWidget
-    ) or isinstance(field.field.field.widget, TablerAdminMoneyWidget):
+    elif (
+        isinstance(field.field.field.widget, TablerAdminSplitDateTimeWidget)
+        or isinstance(field.field.field.widget, TablerAdminMoneyWidget)
+        or isinstance(field.field.field.widget, MultiWidget)
+    ):
         for index, widget in enumerate(field.field.field.widget.widgets):
             field_name = (
                 f"{field.field.name}{field.field.field.widget.widgets_names[index]}"
@@ -593,7 +629,7 @@ def changeform_condition(field: AdminField) -> AdminField:
 
 
 @register.simple_tag
-def infinite_paginator_url(cl, i):
+def infinite_paginator_url(cl: ChangeList, i: int) -> str:
     return cl.get_query_string({PAGE_VAR: i})
 
 
@@ -607,8 +643,11 @@ def elided_page_range(paginator: Paginator, number: int) -> Iterable[int | str] 
 def querystring_params(
     context: RequestContext, query_key: str, query_value: str
 ) -> str:
-    request = context.get("request")
+    request: HttpRequest | None = context.get("request")
     result = QueryDict(mutable=True)
+
+    if not request:
+        return ""
 
     for key, values in request.GET.lists():
         if key == query_key:
@@ -632,10 +671,18 @@ def header_title(context: RequestContext) -> str:
         else "admin"
     )
 
+    def safe_reverse(viewname: str, args: list | None = None) -> str:
+        try:
+            return reverse(viewname, args=args)
+        except NoReverseMatch:
+            pass
+
+        return ""
+
     if opts:
         parts.append(
             {
-                "link": reverse_lazy(f"{current_app}:app_list", args=[opts.app_label]),
+                "link": safe_reverse(f"{current_app}:app_list", args=[opts.app_label]),
                 "title": opts.app_config.verbose_name,
             }
         )
@@ -643,7 +690,7 @@ def header_title(context: RequestContext) -> str:
         if (original := context.get("original")) and not isinstance(original, str):
             parts.append(
                 {
-                    "link": reverse_lazy(
+                    "link": safe_reverse(
                         f"{current_app}:{original._meta.app_label}_{original._meta.model_name}_changelist"
                     ),
                     "title": original._meta.verbose_name_plural,
@@ -652,7 +699,7 @@ def header_title(context: RequestContext) -> str:
 
             parts.append(
                 {
-                    "link": reverse_lazy(
+                    "link": safe_reverse(
                         f"{current_app}:{original._meta.app_label}_{original._meta.model_name}_change",
                         args=[original.pk],
                     ),
@@ -662,7 +709,7 @@ def header_title(context: RequestContext) -> str:
         elif object := context.get("object"):
             parts.append(
                 {
-                    "link": reverse_lazy(
+                    "link": safe_reverse(
                         f"{current_app}:{object._meta.app_label}_{object._meta.model_name}_changelist"
                     ),
                     "title": object._meta.verbose_name_plural,
@@ -671,7 +718,7 @@ def header_title(context: RequestContext) -> str:
 
             parts.append(
                 {
-                    "link": reverse_lazy(
+                    "link": safe_reverse(
                         f"{current_app}:{object._meta.app_label}_{object._meta.model_name}_change",
                         args=[object.pk],
                     ),
@@ -681,7 +728,7 @@ def header_title(context: RequestContext) -> str:
         else:
             parts.append(
                 {
-                    "link": reverse_lazy(
+                    "link": safe_reverse(
                         f"{current_app}:{opts.app_label}_{opts.model_name}_changelist"
                     ),
                     "title": opts.verbose_name_plural,
@@ -690,7 +737,7 @@ def header_title(context: RequestContext) -> str:
     elif object := context.get("object"):
         parts.append(
             {
-                "link": reverse_lazy(
+                "link": safe_reverse(
                     f"{current_app}:app_list", args=[object._meta.app_label]
                 ),
                 "title": object._meta.app_label,
@@ -699,7 +746,7 @@ def header_title(context: RequestContext) -> str:
 
         parts.append(
             {
-                "link": reverse_lazy(
+                "link": safe_reverse(
                     f"{current_app}:{object._meta.app_label}_{object._meta.model_name}_changelist",
                 ),
                 "title": object._meta.verbose_name_plural,
@@ -708,7 +755,7 @@ def header_title(context: RequestContext) -> str:
 
         parts.append(
             {
-                "link": reverse_lazy(
+                "link": safe_reverse(
                     f"{current_app}:{object._meta.app_label}_{object._meta.model_name}_change",
                     args=[object.pk],
                 ),
@@ -718,7 +765,7 @@ def header_title(context: RequestContext) -> str:
     elif (model_admin := context.get("model_admin")) and hasattr(model_admin, "model"):
         parts.append(
             {
-                "link": reverse_lazy(
+                "link": safe_reverse(
                     f"{current_app}:app_list", args=[model_admin.model._meta.app_label]
                 ),
                 "title": model_admin.model._meta.app_config.verbose_name,
@@ -727,7 +774,7 @@ def header_title(context: RequestContext) -> str:
 
         parts.append(
             {
-                "link": reverse_lazy(
+                "link": safe_reverse(
                     f"{current_app}:{model_admin.model._meta.app_label}_{model_admin.model._meta.model_name}_changelist",
                 ),
                 "title": model_admin.model._meta.verbose_name_plural,
@@ -771,6 +818,19 @@ def admin_object_app_url(context: RequestContext, object: Model, arg: str) -> st
     )
 
     return f"{current_app}:{object._meta.app_label}_{object._meta.model_name}_{arg}"
+
+
+@register.filter
+def has_nested_file_field(
+    inline_admin_formsets: list[InlineAdminFormSet] | None,
+) -> bool:
+    if not inline_admin_formsets:
+        return False
+
+    return any(
+        _has_file_field_in_nested_formsets(inline.formset)
+        for inline in inline_admin_formsets
+    )
 
 
 @register.filter
@@ -843,7 +903,8 @@ def tabs_active(fieldsets: list[Fieldset]) -> str:
         for field_line in fieldset:
             for field in field_line:
                 if (
-                    not field.is_readonly
+                    isinstance(field, AdminField)
+                    and not field.is_readonly
                     and field.errors()
                     and hasattr(fieldset, "name")
                 ):
@@ -858,7 +919,11 @@ def tabs_errors_count(fieldset: Fieldset) -> int:
 
     for field_line in fieldset:
         for field in field_line:
-            if not field.is_readonly and field.errors():
+            if (
+                isinstance(field, AdminField)
+                and not field.is_readonly
+                and field.errors()
+            ):
                 count += 1
 
     return count
@@ -885,3 +950,8 @@ def unicoded_slugify(value: str) -> str:
 @register.filter
 def format_traceback(traceback: str) -> str:
     return prettify_traceback(traceback) or ""
+
+
+@register.filter
+def model_verbose_name(model: type[Model]) -> str:
+    return str(model._meta.verbose_name)
