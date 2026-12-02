@@ -1,0 +1,80 @@
+{% load i18n tabler %}
+{% comment %}Cohorts, retention progress, headline stats, key metrics and top earnings. Used by the default and retention dashboards.{% endcomment %}
+<div class="d-flex flex-column gap-3">
+    <div class="card p-0">
+        <div class="card-body">
+            {% component "tabler/components/chart/cohort.html" with data=cohort %}{% endcomponent %}
+        </div>
+    </div>
+
+    <div class="card">
+        {# On narrow screens the button drops below the title instead of squeezing the description. #}
+        <div class="card-header d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <span class="avatar avatar-size-default rounded-square bg-primary text-primary-fg">{% tabler_icon "wallet" css_class="icon" %}</span>
+
+                <div>
+                    <h2 class="card-title mb-0">{% trans "Current retention progress" %}</h2>
+                    <div class="card-subtitle">{% trans "The retention progress is the percentage of users who return to the app after a certain period of time." %}</div>
+                </div>
+            </div>
+
+            <div class="ms-auto">
+                <a href="#" class="btn btn-sm">{% trans "View details" %}</a>
+            </div>
+        </div>
+
+        <div class="card-body">
+            {% component "tabler/components/tracker.html" with data=retention_tracker class="h-2" %}{% endcomponent %}
+
+            <div class="d-flex flex-wrap gap-3 mt-3">
+                {% for item in retention_tracker %}
+                    <span class="d-inline-flex align-items-center gap-2">
+                        <span class="shape shape-xs {{ item.color }}"></span>
+                        {{ item.tooltip }}
+                    </span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card-footer p-0">
+            <div class="row g-0">
+                {% for stat in weekly_stats %}
+                    <div class="col-6 col-lg{% if not forloop.last %} border-end{% endif %}">
+                        {% include "shop/components/stat.html" with title=stat.title value=stat.value trend=stat.trend inline_trend=True class="p-3" %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 align-items-stretch">
+        <div class="col-12 col-xl-8">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h2 class="card-title mb-0">{% trans "Important metrics" %}</h2>
+                </div>
+
+                <div class="card-body">
+                    <div class="row g-4">
+                        {% for stat in metrics %}
+                            <div class="col-6 col-lg-3">
+                                {% include "shop/components/stat.html" with title=stat.title value=stat.value trend=stat.trend inline_trend=True size="h3" %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-xl-4">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h2 class="card-title mb-0">{% trans "Top earnings" %}</h2>
+                </div>
+
+                {% component "tabler/components/table.html" with table=top_earnings card_included=1 table_class="mb-0" %}{% endcomponent %}
+            </div>
+        </div>
+    </div>
+</div>

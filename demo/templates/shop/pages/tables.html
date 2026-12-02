@@ -1,0 +1,26 @@
+{% extends "admin/base_site.html" %}
+{% load i18n tabler %}
+
+{% block content %}
+    <div class="d-flex flex-column gap-3">
+        {% component "tabler/components/table.html" with table=products %}{% endcomponent %}
+
+        <div class="card p-0">
+            <div class="card-body">
+                <h2 class="card-title mb-0">{% trans 'Card included with size "md"' %}</h2>
+            </div>
+            {% component "tabler/components/table.html" with table=products_md card_included=1 %}{% endcomponent %}
+        </div>
+
+        {% component "tabler/components/card.html" with title=_("Card included") %}
+            {% component "tabler/components/table.html" with table=products_card card_included=1 %}{% endcomponent %}
+        {% endcomponent %}
+
+        <div class="card p-0">
+            <div class="card-body">
+                <h2 class="card-title mb-0">{% trans "Collapsible rows" %}</h2>
+            </div>
+            {% component "tabler/components/table.html" with table=collapsible card_included=1 %}{% endcomponent %}
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "admin/base_site.html" %}
+{% load crispy_forms_tags i18n tabler %}
+
+{% block content %}
+    <div class="{% if orientation == 'vertical' %}col col-12 col-lg-8{% endif %}">
+        {% crispy form "tabler_crispy" %}
+    </div>
+{% endblock %}

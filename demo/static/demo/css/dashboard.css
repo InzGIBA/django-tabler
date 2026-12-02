@@ -1,0 +1,29 @@
+/* Heatmap steps for the cohort chart of the demo dashboards (Tabler primary with rising opacity). */
+.bg-primary-10 { --tblr-bg-opacity: .1; }
+.bg-primary-20 { --tblr-bg-opacity: .2; }
+.bg-primary-30 { --tblr-bg-opacity: .3; }
+.bg-primary-40 { --tblr-bg-opacity: .4; }
+.bg-primary-50 { --tblr-bg-opacity: .5; }
+.bg-primary-60 { --tblr-bg-opacity: .6; }
+.bg-primary-70 { --tblr-bg-opacity: .7; }
+.bg-primary-80 { --tblr-bg-opacity: .8; }
+.bg-primary-90 { --tblr-bg-opacity: .9; }
+
+[class*="bg-primary-"] {
+    background-color: rgba(var(--tblr-primary-rgb), var(--tblr-bg-opacity));
+}
+
+.component-cohort-cell {
+    min-height: 3.25rem;
+}
+
+/* White text once the tint is dark enough. */
+.bg-primary-50, .bg-primary-60, .bg-primary-70, .bg-primary-80, .bg-primary-90 {
+    color: var(--tblr-primary-fg);
+}
+
+.bg-primary-50 .text-secondary, .bg-primary-60 .text-secondary, .bg-primary-70 .text-secondary,
+.bg-primary-80 .text-secondary, .bg-primary-90 .text-secondary {
+    color: inherit !important;
+    opacity: .8;
+}

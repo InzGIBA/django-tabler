@@ -1,0 +1,47 @@
+{% extends "admin/base_site.html" %}
+{% load i18n tabler %}
+
+{% block content %}
+    <div class="d-flex flex-column gap-3">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title mb-0">{% trans "Current system health" %}</h2>
+            </div>
+
+            <div class="card-body">
+                <div class="d-flex flex-wrap align-items-end gap-4 mb-4">
+                    <div>
+                        <div class="subheader">{% trans "CPU Usage" %}</div>
+                        <div class="h2 mb-0 d-flex align-items-baseline gap-2">8,567 <span class="small lh-1 text-red">73% {% tabler_icon "arrow-up" css_class="icon-sm" %}</span></div>
+                    </div>
+
+                    <div>
+                        <div class="subheader">{% trans "Memory Usage" %}</div>
+                        <div class="h2 mb-0 d-flex align-items-baseline gap-2">16,384 <span class="small lh-1 text-green">45% {% tabler_icon "arrow-down" css_class="icon-sm" %}</span></div>
+                    </div>
+
+                    <div>
+                        <div class="subheader">{% trans "Disk Space" %}</div>
+                        <div class="h2 mb-0 d-flex align-items-baseline gap-2">2,048 <span class="small lh-1 text-red">89% {% tabler_icon "arrow-up" css_class="icon-sm" %}</span></div>
+                    </div>
+
+                    {# `min-w-0` lets the tracker shrink (and clip) on narrow screens instead of stretching the page. #}
+                    <div class="ms-auto min-w-0">
+                        <div class="subheader text-end mb-2">{% trans "System status" %}</div>
+                        {% component "tabler/components/tracker.html" with data=system_tracker class="h-5" %}{% endcomponent %}
+                    </div>
+                </div>
+
+                {% component "tabler/components/chart/line.html" with data=system_chart height=400 %}{% endcomponent %}
+            </div>
+        </div>
+
+        <div class="card p-0">
+            {% component "tabler/components/table.html" with table=function_table card_included=1 %}{% endcomponent %}
+        </div>
+
+        <div class="card p-0">
+            {% component "tabler/components/table.html" with table=region_table card_included=1 %}{% endcomponent %}
+        </div>
+    </div>
+{% endblock %}

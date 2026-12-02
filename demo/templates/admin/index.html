@@ -1,0 +1,17 @@
+{% extends 'admin/base.html' %}
+{% load i18n %}
+
+{# The default dashboard has its own title, the Django application list keeps the standard one. #}
+{% block title %}{% if request.GET.dashboard == "django" %}{{ title }}{% else %}{% trans "Dashboard" %}{% endif %} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block branding %}
+    {% include "tabler/helpers/site_branding.html" %}
+{% endblock %}
+
+{% block content %}
+    {% if request.GET.dashboard == "django" %}
+        {% include "tabler/helpers/dashboard_default.html" %}
+    {% else %}
+        {% include "shop/dashboards/retention_content.html" %}
+    {% endif %}
+{% endblock %}

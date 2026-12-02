@@ -1,0 +1,15 @@
+{% load i18n tabler %}
+{% comment %}list_before_template of the orders changelist: live counters with a sparkline per status.{% endcomment %}
+<div class="row g-3 mb-3">
+    {% for stat in order_stats %}
+        <div class="col-6 col-xl">
+            {% include "shop/components/stat.html" with card=True title=stat.title value=stat.value trend=stat.trend sparkline=stat.sparkline %}
+        </div>
+    {% endfor %}
+</div>
+
+<div class="alert alert-info d-flex align-items-center gap-2 py-2 mb-0">
+    {% tabler_icon "info-circle" css_class="icon" %}
+    <span>{% trans "Search by order number, customer name or e-mail. Filters narrow the list down by status, customer and creation date." %}</span>
+    <a href="#" class="ms-auto text-link d-inline-flex align-items-center gap-1">{% trans "Documentation" %}{% tabler_icon "external-link" css_class="icon-sm ms-1" %}</a>
+</div>

@@ -1,0 +1,50 @@
+{% extends "admin/base_site.html" %}
+{% load i18n tabler %}
+
+{% block content %}
+    {% for section in sections %}
+        <div class="card p-0 mb-3">
+            <div class="card-body">
+                <h2 class="card-title mb-0">{{ section.title }}</h2>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-vcenter card-table mb-0">
+                    <thead>
+                        <tr>
+                            <th>{% trans "Style" %}</th>
+
+                            {% for size in sizes %}
+                                <th>{{ size.title }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for variant in section.variants %}
+                            <tr>
+                                <td class="fw-medium">{{ variant.title }}</td>
+
+                                {% for size in sizes %}
+                                    <td>
+                                        {% if size.disabled %}
+                                            {% if section.href %}
+                                                {% component "tabler/components/button.html" with href="#" variant=variant.variant size=size.size class="disabled" attrs=disabled_attrs %}{{ variant.title }}{% endcomponent %}
+                                            {% else %}
+                                                {% component "tabler/components/button.html" with type="button" variant=variant.variant size=size.size attrs=button_disabled_attrs %}{{ variant.title }}{% endcomponent %}
+                                            {% endif %}
+                                        {% elif section.href %}
+                                            {% component "tabler/components/button.html" with href="#" variant=variant.variant size=size.size %}{{ variant.title }}{% endcomponent %}
+                                        {% else %}
+                                            {% component "tabler/components/button.html" with type="button" variant=variant.variant size=size.size %}{{ variant.title }}{% endcomponent %}
+                                        {% endif %}
+                                    </td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% endfor %}
+{% endblock %}
