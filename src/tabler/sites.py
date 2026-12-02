@@ -13,7 +13,14 @@ from django.core.paginator import Paginator
 from django.core.validators import EMPTY_VALUES
 from django.http import HttpRequest, HttpResponse
 from django.template.response import TemplateResponse
-from django.urls import URLPattern, URLResolver, path, reverse, reverse_lazy
+from django.urls import (
+    NoReverseMatch,
+    URLPattern,
+    URLResolver,
+    path,
+    reverse,
+    reverse_lazy,
+)
 from django.utils.encoding import force_bytes
 from django.utils.functional import lazy
 from django.utils.module_loading import import_string
@@ -120,6 +127,7 @@ class TablerAdminSite(AdminSite):
             "language_flags": self._get_config("LANGUAGE_FLAGS", request),
             "show_back_button": self._get_config("SHOW_BACK_BUTTON", request),
             "theme": self._get_config("THEME", request),
+            "navbar_theme": self._get_config("NAVBAR_THEME", request),
             "border_radius": self._get_config("BORDER_RADIUS", request),
             "colors": self._get_colors("COLORS", request),
             # Whether COLORS is present in settings: Tabler defaults are kept otherwise
@@ -410,19 +418,20 @@ class TablerAdminSite(AdminSite):
             if not link:
                 continue
 
+            if isinstance(link, Callable):
+                # Link callback
+                item["link_callback"] = lazy(link)(request)
+                link = item["link_callback"]
+            else:
+                item["link"] = link = self._resolve_link(link)
+
             if "active" in item:
                 item["active"] = self._get_value(item["active"], request)
             elif tabs and self._get_is_tab_active(request, tabs, link):
                 # Checks if any tab item is active and then marks the sidebar link as active
                 item["active"] = True
             else:
-                item["active"] = self._get_is_active(
-                    request, item.get("link_callback") or link
-                )
-
-            # Link callback
-            if isinstance(link, Callable):
-                item["link_callback"] = lazy(link)(request)
+                item["active"] = self._get_is_active(request, link)
 
             # Permission callback
             item["has_permission"] = self._call_permission_callback(
@@ -456,11 +465,27 @@ class TablerAdminSite(AdminSite):
             links.append(
                 {
                     "title": self._get_value(item["title"], request),
-                    "link": self._get_value(item["link"], request),
+                    "link": self._resolve_link(self._get_value(item["link"], request)),
                 }
             )
 
         return links
+
+    def _resolve_link(self, link: Any) -> Any:
+        """A link given as URL name (``admin:index``) is reversed, anything else is kept as is."""
+
+        if (
+            isinstance(link, str)
+            and ":" in link
+            and "://" not in link
+            and not link.startswith(("/", "#"))
+        ):
+            try:
+                return reverse(link, current_app=self.name)
+            except NoReverseMatch:
+                return link
+
+        return link
 
     def get_tabs_list(self, request: HttpRequest) -> list[dict[str, Any]]:
         tabs = copy.deepcopy(self._get_config("TABS", request))
@@ -475,9 +500,10 @@ class TablerAdminSite(AdminSite):
                 item["has_permission"] = self._call_permission_callback(
                     item.get("permission"), request
                 )
-
                 if isinstance(item["link"], Callable):
                     item["link_callback"] = lazy(item["link"])(request)
+                else:
+                    item["link"] = self._resolve_link(item["link"])
 
                 if "active" not in item:
                     item["active"] = self._get_is_active(
@@ -635,7 +661,7 @@ class TablerAdminSite(AdminSite):
         return [
             DropdownItem(
                 title=item.get("title"),
-                link=self._get_value(item["link"], *args),
+                link=self._resolve_link(self._get_value(item["link"], *args)),
                 icon=item.get("icon"),
                 attrs=item.get("attrs"),
             )

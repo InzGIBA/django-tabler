@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 from django.template import Context, RequestContext, Template
+from django.template.base import Lexer, TokenType
 from django.test import override_settings
 
 from tabler.enums import ActionVariant
@@ -261,7 +262,8 @@ def test_login_page_renders_with_tabler(client):
     assert response.status_code == HTTPStatus.OK
     assert 'data-bs-navbar-position="combined"' in content
     assert "tabler/css/tabler.min.css" in content
-    assert "Welcome back to" in content
+    assert 'data-bs-toggle="sidebar-folded"' not in content
+    assert "Return to site" in content
     assert 'id="login-form"' in content
 
 
@@ -316,3 +318,181 @@ def test_colors_setting_marks_palette_as_customized(rf, user_factory):
     assert (
         context["colors"]["primary"]["600"] == "rgb(18, 52, 86)"
     )  # converted by tabler.utils.convert_color
+
+
+# Regression tests for the issues found while checking the package against the
+# unfoldadmin/turbo reference site.
+
+
+TEMPLATE_ROOT = Path(__file__).resolve().parent.parent / "src" / "tabler" / "templates"
+ALL_TEMPLATES = sorted(
+    path
+    for directory in (
+        TEMPLATES_DIR,
+        CONTRIB_DIR,
+        TEMPLATE_ROOT / "admin",
+        TEMPLATE_ROOT / "registration",
+        TEMPLATE_ROOT / "auth",
+    )
+    for path in directory.rglob("*.html")
+)
+
+
+@pytest.mark.parametrize("path", ALL_TEMPLATES, ids=lambda path: path.name)
+def test_templates_have_no_malformed_tags(path):
+    """A typo like `{{ header.url_remove}` is rendered literally by Django, so every
+    template is tokenized with Django's own lexer: stray delimiters end up in TEXT tokens."""
+    verbatim = False
+    leftovers = []
+
+    for token in Lexer(path.read_text()).tokenize():
+        if token.token_type == TokenType.BLOCK and token.contents.strip() in (
+            "verbatim",
+            "endverbatim",
+        ):
+            verbatim = not verbatim
+        elif (
+            token.token_type == TokenType.TEXT
+            and not verbatim
+            and re.search(r"\{\{|\{%|\}\}|%\}", token.contents)
+        ):
+            leftovers.append(token.contents.strip()[:80])
+
+    assert not leftovers, f"{path.name}: {leftovers}"
+
+
+def test_changelist_sort_remove_link_is_valid(admin_client):
+    response = admin_client.get("/admin/example/user/?o=1")
+
+    content = response.content.decode()
+
+    assert 'class="sortremove' in content
+    assert 'href="?o="' in content
+    assert "{{" not in content
+
+
+def test_change_form_renders_field_errors_as_markup(admin_client, user_factory):
+    user = user_factory(username="errors@example.com")
+
+    response = admin_client.post(
+        f"/admin/example/user/{user.pk}/change/", {"username": ""}
+    )
+
+    content = response.content.decode()
+    assert response.status_code == HTTPStatus.OK
+    assert "This field is required" in content
+    assert 'class="errorlist"' in content
+    # AdminField.errors is already rendered HTML: it must not be iterated as text
+    assert "&lt;ul" not in content
+    assert 'aria-invalid="true"' in content
+    assert 'class="invalid-feedback d-block"><ul class="errorlist"' in content
+
+
+def test_read_only_password_widget_is_an_input_group(admin_client, user_factory):
+    user = user_factory(username="hash@example.com")
+
+    response = admin_client.get(f"/admin/example/user/{user.pk}/change/")
+
+    content = response.content.decode()
+    assert 'class="form-widget input-group"' in content
+    # "Set password" when the account has no usable password, "Reset password" otherwise
+    assert re.search(
+        r'<a role="button" class="btn" href="[^"]*password/">\s*(Reset|Set) password\s*</a>',
+        content,
+    )
+
+
+def test_boolean_widget_markup():
+    response = render("{% include 'tabler/helpers/boolean.html' with value=True %}")
+
+    assert 'shape-boolean shape-green" role="img" aria-label="True"' in response
+    assert "visually-hidden" not in response
+
+
+def test_selector_has_responsive_layout():
+    css = (
+        Path(__file__).resolve().parent.parent / "src" / "tabler" / "styles.css"
+    ).read_text()
+
+    assert re.search(
+        r"@media \(min-width: 768px\) \{\s*\.selector \{\s*flex-direction: row;", css
+    )
+
+
+def test_skeleton_ships_tabler_theme_script_and_no_flash(client):
+    content = client.get("/admin/login/").content.decode()
+
+    assert "tabler/js/tabler-theme.min.js" in content
+    # `x-cloak` on <html> hides the whole page until Alpine loads
+    assert not re.search(r"<html[^>]*x-cloak", content)
+    assert "visually-hidden-focusable skip-link" in content
+    assert 'data-bs-navbar-position="combined"' in content
+
+
+@override_settings(TABLER={**CONFIG_DEFAULTS, "NAVBAR_THEME": "dark", "THEME": "dark"})
+def test_layout_attributes_follow_settings(admin_client):
+    response = admin_client.get("/admin/")
+
+    html = re.search(r"<html[^>]*>", response.content.decode()).group(0)
+
+    assert 'data-bs-navbar-theme="dark"' in html
+    assert 'data-bs-theme="dark"' in html
+    # a locked theme is forced after Tabler's theme script runs
+    assert 'setAttribute("data-bs-theme", "dark")' in response.content.decode()
+
+
+def test_sidebar_uses_tabler_fold_toggle_and_footer(admin_client):
+    content = admin_client.get("/admin/").content.decode()
+
+    assert 'data-bs-toggle="sidebar-folded"' in content
+    assert 'class="navbar-footer"' in content
+    assert "navbar-brand-mark" in content
+    # the brand link must not nest the site name link (browsers split nested <a>)
+    brand = re.search(r'<div class="navbar-brand[^"]*">(.*?)</a>', content, re.S).group(
+        1
+    )
+    assert brand.count("<a ") == 1
+
+
+def test_changelist_bars_are_outside_the_results_card(admin_client):
+    content = admin_client.get("/admin/example/user/").content.decode()
+
+    assert 'class="bottom-bar bottom-bar-pagination' in content
+    assert 'class="bottom-bar bottom-bar-floating bottom-bar-actions' in content
+    assert content.index('class="card result-list-wrapper') < content.index(
+        "bottom-bar-pagination"
+    )
+    assert content.index('class="card result-list-wrapper') < content.index(
+        "bottom-bar-actions"
+    )
+
+
+def test_submit_row_is_a_sticky_bottom_bar(admin_client, user_factory):
+    user = user_factory(username="submit@example.com")
+
+    content = admin_client.get(
+        f"/admin/example/user/{user.pk}/change/"
+    ).content.decode()
+
+    assert 'id="submit-row" class="bottom-bar"' in content
+    assert content.index('<main id="content"') < content.index('id="submit-row"')
+
+
+def test_no_tailwind_and_no_dark_sidebar_leftovers():
+    css = (
+        Path(__file__).resolve().parent.parent / "src" / "tabler" / "styles.css"
+    ).read_text()
+
+    for leftover in (
+        "sidebar-fold-toggle",
+        "nav-group-title",
+        "changelist-actions-bar",
+    ):
+        assert leftover not in css, leftover
+
+
+def test_dashboard_components_render_inside_tabler_cards(admin_client):
+    content = admin_client.get("/admin/example/user/").content.decode()
+
+    assert "table table-vcenter" in content
+    assert "card-table" in content

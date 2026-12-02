@@ -13,7 +13,7 @@ def test_crispy_forms_anonymous_user(client):
     assert response.status_code == HTTPStatus.OK
     assert response.wsgi_request.path == "/admin/login/"
     assert "Log in" in response.content.decode()
-    assert "Welcome back to" in response.content.decode()
+    assert 'id="login-form"' in response.content.decode()
 
 
 @pytest.mark.django_db

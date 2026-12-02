@@ -5,8 +5,6 @@
 {% block extrastyle %}
     {{ block.super }}
 
-    <script src="{% url 'admin:jsi18n' %}"></script>
-
     {{ media.css }}
 {% endblock %}
 
@@ -72,15 +70,11 @@
                         {% endif %}
 
                         {% block result_list %}
-                            {% include "tabler/helpers/change_list_actions.html" %}
-
                             {% tabler_result_list cl %}
+
+                            {% include "tabler/helpers/change_list_actions.html" %}
                         {% endblock %}
                     </form>
-
-                    {% block pagination %}
-                        {% include "tabler/helpers/pagination.html" %}
-                    {% endblock %}
                 </div>
 
                 {% if cl.model_admin.list_after_template and not is_popup %}
@@ -94,5 +88,7 @@
 {% endblock %}
 
 {% block footer %}
-    {% block submit_buttons_bottom %}{% endblock %}
+    {% block pagination %}
+        {% include "tabler/helpers/pagination.html" %}
+    {% endblock %}
 {% endblock %}

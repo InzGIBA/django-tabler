@@ -9,7 +9,14 @@
 
         <div class="col-lg-9 py-2">
             <div class="d-flex flex-column flex-lg-row align-items-lg-start gap-1 gap-lg-2">
-                {% crispy_field field 'class' 'form-check-input' %}
+                {# A switch (the switch widget or the delete control of a formset) needs the form-switch wrapper. #}
+                {% if field.field.widget|class_name == "TablerBooleanSwitchWidget" or field.name == "DELETE" %}
+                    <span class="form-switch">
+                        {% crispy_field field 'class' 'form-check-input' %}
+                    </span>
+                {% else %}
+                    {% crispy_field field 'class' 'form-check-input' %}
+                {% endif %}
 
                 {% include 'tabler_crispy/layout/help_text.html' %}
             </div>
@@ -18,7 +25,7 @@
         </div>
     {% else %}
         {# Same structure as tabler/widgets/radio_option.html: the input is floated into the form-check padding. #}
-        <div class="form-check{% if field.field.widget|class_name == "TablerBooleanSwitchWidget" %} form-switch{% endif %} mb-0">
+        <div class="form-check{% if field.field.widget|class_name == "TablerBooleanSwitchWidget" or field.name == "DELETE" %} form-switch{% endif %} mb-0">
             <label for="{{ field.id_for_label }}" class="form-check-label d-flex align-items-center gap-2 mb-0">
                 {% crispy_field field 'class' 'form-check-input' %}
 
@@ -30,18 +37,12 @@
     {% endif %}
 {% else %}
     {# Without labels the control is still rendered inside a form-check, so it lines up with the other inputs. #}
-    <div class="form-check{% if field.field.widget|class_name == "TablerBooleanSwitchWidget" %} form-switch{% endif %} mb-0{% if 'form-horizontal' in form_class %} col-12{% endif %}">
+    <div class="form-check{% if field.field.widget|class_name == "TablerBooleanSwitchWidget" or field.name == "DELETE" %} form-switch{% endif %} mb-0{% if 'form-horizontal' in form_class %} col-12{% endif %}">
         {% if tag == "td" %}
             <span class="d-flex align-items-center">
         {% endif %}
 
-        {% with field=field %}
-            {% if field.name == "DELETE" %}
-                {% crispy_field field 'class' form_classes.switch %}
-            {% else %}
-                {% crispy_field field 'class' 'form-check-input' %}
-            {% endif %}
-        {% endwith %}
+        {% crispy_field field 'class' 'form-check-input' %}
 
         {% if tag == "td" %}
             </span>

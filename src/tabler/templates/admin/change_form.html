@@ -3,7 +3,6 @@
 {% load i18n admin_urls static admin_modify tabler %}
 
 {% block extrahead %}{{ block.super }}
-    <script src="{% url 'admin:jsi18n' %}"></script>
     {{ form_classes|json_script:"formClasses" }}
     {{ media }}
 {% endblock %}

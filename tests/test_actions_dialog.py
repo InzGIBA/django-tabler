@@ -244,3 +244,54 @@ def test_dialog_actions_with_permissions_returning_false(admin_client):
     )
     assert response.status_code == HTTPStatus.FORBIDDEN
     assert "HX-Redirect" not in response.headers
+
+
+@pytest.mark.django_db
+def test_dialog_action_with_redirect_submitted_by_htmx(admin_client):
+    """A server redirect is turned into the client side redirect htmx understands."""
+
+    response = admin_client.post(
+        reverse_lazy(
+            "admin:example_dialogactionuser_changelist_dialog_action_with_redirect"
+        ),
+        {"_form_submitted": True},
+        HTTP_HX_REQUEST="true",
+    )
+
+    assert response.status_code == HTTPStatus.OK
+    assert response.headers["HX-Redirect"] == reverse_lazy(
+        "admin:example_dialogactionuser_changelist"
+    )
+    assert "Action successfully executed" not in response.content.decode()
+
+
+@pytest.mark.django_db
+def test_dialog_action_with_redirect_submitted_without_htmx(admin_client):
+    """Without htmx the redirect stays a regular redirect, the message is kept for the next page."""
+
+    url = reverse_lazy(
+        "admin:example_dialogactionuser_changelist_dialog_action_with_redirect"
+    )
+    response = admin_client.post(url, {"_form_submitted": True})
+
+    assert response.status_code == HTTPStatus.FOUND
+    assert response.headers["Location"] == reverse_lazy(
+        "admin:example_dialogactionuser_changelist"
+    )
+    assert "HX-Redirect" not in response.headers
+
+
+@pytest.mark.django_db
+def test_dialog_action_with_redirect_opened_by_htmx(admin_client):
+    """Loading the dialog into the page returns the form, not a redirect."""
+
+    response = admin_client.get(
+        reverse_lazy(
+            "admin:example_dialogactionuser_changelist_dialog_action_with_redirect"
+        ),
+        HTTP_HX_REQUEST="true",
+    )
+
+    assert response.status_code == HTTPStatus.OK
+    assert "HX-Redirect" not in response.headers
+    assert "Dialog action" in response.content.decode()

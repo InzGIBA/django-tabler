@@ -1,5 +1,6 @@
 from collections.abc import Callable, Iterable
 from functools import wraps
+from http import HTTPStatus
 from typing import TYPE_CHECKING, Any
 
 from django.core.exceptions import PermissionDenied
@@ -16,6 +17,15 @@ from tabler.admin import ModelAdmin
 from tabler.dataclasses import ActionDialog
 from tabler.enums import ActionVariant
 from tabler.forms import BaseDialogForm
+
+
+def _is_htmx_redirect(request: HttpRequest, response: HttpResponse | None) -> bool:
+    return (
+        response is not None
+        and HTTPStatus.MULTIPLE_CHOICES <= response.status_code < HTTPStatus.BAD_REQUEST
+        and bool(response.get("Location"))
+        and request.headers.get("HX-Request") == "true"
+    )
 
 
 def action(
@@ -90,7 +100,18 @@ def action(
                 )
 
                 if form.is_valid():
-                    return func(model_admin, request, form, *args, **kwargs)
+                    response = func(model_admin, request, form, *args, **kwargs)
+
+                    if _is_htmx_redirect(request, response):
+                        # The dialog is submitted by htmx: a server redirect would be followed behind the scenes and
+                        # the destination page swapped into the dialog. A client side redirect loads it in the browser,
+                        # so the messages of the action are displayed on the page the redirect leads to.
+                        redirect_response = HttpResponse()
+                        redirect_response["HX-Redirect"] = response["Location"]
+
+                        return redirect_response
+
+                    return response
 
                 return render(
                     request,

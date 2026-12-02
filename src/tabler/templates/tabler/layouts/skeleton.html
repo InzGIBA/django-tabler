@@ -15,23 +15,10 @@
 {% capture as is_fullwidth silent %}{% block is_fullwidth %}{{ is_fullwidth|default:'' }}{% endblock %}{% endcapture %}
 
 <!DOCTYPE html>
-<html lang="{{ LANGUAGE_CODE|default:"en-us" }}" dir="{{ LANGUAGE_BIDI|yesno:"rtl,ltr,auto" }}" data-bs-navbar-position="combined" data-bs-theme="{{ theme|default:'light' }}" x-data="theme({% if theme %}'{{ theme }}'{% endif %})" x-bind="themeBindings" x-cloak>
+<html lang="{{ LANGUAGE_CODE|default:"en-us" }}" dir="{{ LANGUAGE_BIDI|yesno:"rtl,ltr,auto" }}" data-bs-navbar-position="combined"{% if navbar_theme %} data-bs-navbar-theme="{{ navbar_theme }}"{% endif %}{% if theme %} data-bs-theme="{{ theme }}"{% endif %}{% if sidebar_rail %} data-bs-sidebar="folded-hover"{% endif %} x-data="theme({% if theme %}'{{ theme }}'{% else %}'auto'{% endif %})" x-bind="themeBindings">
     <head>
         <meta charset="utf-8">
         <title>{{ environment_title_prefix|default:"" }} {% block title %}{% endblock %}</title>
-
-        <script>
-            (function () {
-                var configured = "{{ theme|default:'auto' }}";
-                var stored = null;
-                try { stored = localStorage.getItem("adminTheme"); } catch (e) {}
-                var theme = configured !== "auto" ? configured : (stored || configured);
-                if (theme === "auto") {
-                    theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-                }
-                document.documentElement.setAttribute("data-bs-theme", theme);
-            })();
-        </script>
 
         {% if site_favicons %}
             {% for favicon in site_favicons %}
@@ -66,6 +53,11 @@
             <script src="{{ script }}"></script>
         {% endfor %}
 
+        {% comment %}Django's widget scripts (calendar, shortcuts) call gettext() as they load, so the catalog comes first. The view needs a staff member: for anybody else it redirects to the login page, which the browser reports as a script with the wrong MIME type.{% endcomment %}
+        {% if request.user.is_authenticated and request.user.is_staff %}
+            <script src="{% url 'admin:jsi18n' %}"></script>
+        {% endif %}
+
         {% block extrastyle %}{% endblock %}
 
         {% block extrahead %}{% endblock %}
@@ -81,7 +73,18 @@
         {% endblock %}
     </head>
 
-    <body class="antialiased{% if is_popup %} popup{% endif %}{% block bodyclass %}{% endblock %}" data-admin-utc-offset="{% now "Z" %}" x-data="{ {% if opts %}activeTab: '{% tabs_primary_active inline_admin_formsets %}',{% endif %} }" x-init="activeTab = {% if opts %}getCurrentTab() || '{% tabs_primary_active inline_admin_formsets %}'{% else %}''{% endif %};">
+    <body class="{% if is_popup %}popup{% endif %}{% block bodyclass %}{% endblock %}" data-admin-utc-offset="{% now "Z" %}" x-data="{ {% if opts %}activeTab: '{% tabs_primary_active inline_admin_formsets %}',{% endif %} }" x-init="activeTab = {% if opts %}getCurrentTab() || '{% tabs_primary_active inline_admin_formsets %}'{% else %}''{% endif %};">
+        {# Tabler's theme script applies the stored layout choices (color mode, sidebar fold) before the first paint #}
+        <script src="{% static 'tabler/js/tabler-theme.min.js' %}"></script>
+        {% if theme %}
+            <script>document.documentElement.setAttribute("data-bs-theme", "{{ theme }}");</script>
+        {% endif %}
+        {% if sidebar_rail %}
+            <script>document.documentElement.setAttribute("data-bs-sidebar", "folded-hover");</script>
+        {% endif %}
+
+        <a href="#content" class="visually-hidden-focusable skip-link">{% translate "Skip to main content" %}</a>
+
         {% theme_variables %}
 
         {% block base %}{% endblock %}

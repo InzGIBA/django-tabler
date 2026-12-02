@@ -1,55 +1,60 @@
 {% load i18n tabler %}
 
 {% if sidebar_navigation %}
-    <div id="nav-sidebar-apps" class="nav-sidebar-apps">
-        <ul class="navbar-nav pt-lg-3 {% element_classes 'navigation_list' %}">
-            {% for group in sidebar_navigation %}
-                {% if group.items %}
-                    {% has_nav_item_active group.items as has_active %}
+    <ul id="nav-sidebar-apps" class="navbar-nav pt-lg-3 {% element_classes 'navigation_list' %}">
+        {% for group in sidebar_navigation %}
+            {% if group.items %}
+                {% has_nav_item_active group.items as has_active %}
 
-                    {% if group.separator %}
-                        <li class="nav-item nav-divider" aria-hidden="true">
-                            <hr class="dropdown-divider">
-                        </li>
-                    {% endif %}
-
-                    {% if group.title %}
-                        {% if group.collapsible %}
-                            <li class="nav-item nav-group-title" x-data="{ navigationOpen: {% if has_active %}true{% else %}false{% endif %} }">
-                                <a href="#" class="nav-link" x-on:click.prevent="navigationOpen = !navigationOpen" x-bind:aria-expanded="navigationOpen ? 'true' : 'false'">
-                                    <span class="nav-link-title">{{ group.title }}</span>
-
-                                    {% include "tabler/helpers/app_list_badge.html" with item=group %}
-
-                                    <span class="nav-link-chevron ms-auto">{% tabler_icon "chevron-right" css_class="icon-rotate-90-transition" %}</span>
-                                </a>
-                            </li>
-                        {% else %}
-                            <li class="nav-section-title">
-                                <span>{{ group.title }}</span>
-
-                                {% include "tabler/helpers/app_list_badge.html" with item=group %}
-                            </li>
-                        {% endif %}
-                    {% endif %}
-
-                    {% if group.collapsible %}
-                        <li class="nav-group-items" x-show="navigationOpen">
-                            <ul class="navbar-nav">
-                                {% for item in group.items %}
-                                    {% include "tabler/helpers/app_list_item.html" with item=item %}
-                                {% endfor %}
-                            </ul>
-                        </li>
-                    {% else %}
-                        {% for item in group.items %}
-                            {% include "tabler/helpers/app_list_item.html" with item=item %}
-                        {% endfor %}
-                    {% endif %}
+                {% if group.separator %}
+                    <li class="nav-divider" aria-hidden="true">
+                        <hr class="dropdown-divider">
+                    </li>
                 {% endif %}
-            {% endfor %}
-        </ul>
-    </div>
+
+                {% if group.title and not group.collapsible %}
+                    <li class="nav-section-title">
+                        <span class="nav-section-title-text">{{ group.title }}</span>
+
+                        {% include "tabler/helpers/app_list_badge.html" with item=group %}
+                    </li>
+                {% endif %}
+
+                {% if group.collapsible %}
+                    {# A collapsible group is a Tabler navbar dropdown: it expands inline, or as a flyout in the folded sidebar #}
+                    <li class="nav-item dropdown{% if has_active %} active{% endif %}">
+                        <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" data-bs-auto-close="false" aria-haspopup="true" aria-expanded="{% if has_active %}true{% else %}false{% endif %}">
+                            <span class="nav-link-title">{{ group.title }}</span>
+
+                            {% include "tabler/helpers/app_list_badge.html" with item=group %}
+                        </a>
+
+                        <div class="dropdown-menu{% if has_active %} show{% endif %}">
+                            {% for item in group.items %}
+                                {% if item.has_permission %}
+                                    <a href="{% if item.link_callback %}{{ item.link_callback }}{% else %}{{ item.link }}{% endif %}" class="dropdown-item{% if item.active %} active{% endif %}"{% if item.active %} aria-current="page"{% endif %} {% if item.link_attrs %}{% include "tabler/helpers/attrs.html" with attrs=item.link_attrs %}{% endif %}>
+                                        {% if item.icon_template %}
+                                            <span class="dropdown-item-icon">{% include item.icon_template with item=item %}</span>
+                                        {% elif item.icon %}
+                                            <span class="dropdown-item-icon">{% app_icon item.icon %}</span>
+                                        {% endif %}
+
+                                        {{ item.title|safe }}
+
+                                        {% include "tabler/helpers/app_list_badge.html" with item=item %}
+                                    </a>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </li>
+                {% else %}
+                    {% for item in group.items %}
+                        {% include "tabler/helpers/app_list_item.html" with item=item %}
+                    {% endfor %}
+                {% endif %}
+            {% endif %}
+        {% endfor %}
+    </ul>
 {% else %}
     <p class="px-3">
         {% trans "You don’t have permission to view or edit anything." as error_message %}

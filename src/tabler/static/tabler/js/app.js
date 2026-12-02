@@ -184,6 +184,7 @@ function resolveCssColor(variable, fallback = "#999999") {
 function theme(defaultTheme = "auto") {
 	const themeLocked = defaultTheme !== "auto";
 	const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+	const documentElement = document.documentElement;
 	const storage = {
 		get(key) {
 			try {
@@ -200,14 +201,15 @@ function theme(defaultTheme = "auto") {
 			}
 		},
 	};
+	// Tabler keeps the color mode choice as `auto` | `light` | `dark` and the
+	// layout state in the `tabler-*` localStorage keys (see tabler-theme.js).
+	const sidebarFolded = () =>
+		(documentElement.getAttribute("data-bs-sidebar") ?? "").startsWith(
+			"folded",
+		);
 
 	return {
 		sidebarWidth: Number(storage.get("sidebarWidth")) || 288,
-		sidebarOpen: true,
-		sidebarToggle() {
-			this.sidebarOpen = !this.sidebarOpen;
-			storage.set("sidebarOpen", this.sidebarOpen ? "1" : "0");
-		},
 		shortcutsOpen: false,
 		openCommandResults: false,
 		openModal: false,
@@ -216,7 +218,7 @@ function theme(defaultTheme = "auto") {
 		filterModalOpen: false,
 		adminTheme: themeLocked
 			? defaultTheme
-			: storage.get("adminTheme") || defaultTheme,
+			: storage.get("tabler-theme") || defaultTheme,
 		init() {
 			this.$watch("filterOpen", (value) => {
 				if (isFilterModalOpen()) {
@@ -224,15 +226,24 @@ function theme(defaultTheme = "auto") {
 				}
 			});
 
-			if (window.innerWidth >= 992 && storage.get("sidebarOpen") === "0") {
-				this.sidebarOpen = false;
+			this.$watch("sidebarWidth", () => this.applySidebarWidth());
+			this.applySidebarWidth();
+			document.addEventListener("tabler:sidebar-folded", () =>
+				this.applySidebarWidth(),
+			);
+
+			if (themeLocked) {
+				documentElement.setAttribute("data-bs-theme", defaultTheme);
 			}
 
-			this.applySidebarState();
-
 			prefersDark.addEventListener("change", () => {
-				if (this.adminTheme === "auto") {
-					this.applyTheme();
+				if (themeLocked) {
+					documentElement.setAttribute("data-bs-theme", defaultTheme);
+				} else if (this.adminTheme === "auto") {
+					documentElement.setAttribute(
+						"data-bs-theme",
+						prefersDark.matches ? "dark" : "light",
+					);
 				}
 			});
 		},
@@ -243,26 +254,16 @@ function theme(defaultTheme = "auto") {
 
 			return this.adminTheme === "dark" ? "dark" : "light";
 		},
-		applyTheme() {
-			document.documentElement.setAttribute(
-				"data-bs-theme",
-				this.resolvedTheme(),
-			);
-		},
-		// Folded sidebar (Tabler `data-bs-sidebar`) and the custom width: an inline
-		// width would beat the folded width, so it is only set while expanded.
-		applySidebarState() {
-			const documentElement = document.documentElement;
-
-			if (this.sidebarOpen) {
-				documentElement.removeAttribute("data-bs-sidebar");
+		// The custom (resized) sidebar width is an inline variable that would
+		// beat the folded rail width, so it is only set while the sidebar is expanded.
+		applySidebarWidth() {
+			if (sidebarFolded()) {
+				documentElement.style.removeProperty("--tblr-sidebar-width");
+			} else {
 				documentElement.style.setProperty(
 					"--tblr-sidebar-width",
 					`${this.sidebarWidth}px`,
 				);
-			} else {
-				documentElement.setAttribute("data-bs-sidebar", "folded-hover");
-				documentElement.style.removeProperty("--tblr-sidebar-width");
 			}
 		},
 		switchTheme(theme) {
@@ -271,23 +272,29 @@ function theme(defaultTheme = "auto") {
 			}
 
 			this.adminTheme = theme;
-			storage.set("adminTheme", theme);
-			this.applyTheme();
+			storage.set("tabler-theme", theme);
+			documentElement.setAttribute("data-bs-theme", this.resolvedTheme());
+		},
+		toggleSidebar() {
+			// Same as the pin button in the sidebar brand. Keyboard focus inside
+			// the rail keeps it expanded in Tabler, so the focused control is
+			// released first (a key press would otherwise turn its focus visible).
+			if (document.activeElement instanceof HTMLElement) {
+				document.activeElement.blur();
+			}
+
+			document
+				.querySelector('[data-bs-toggle="sidebar-folded"]')
+				?.click();
 		},
 		themeBindings: {
-			["x-resize.window"]() {
-				// Below the lg breakpoint the sidebar is a Bootstrap collapse.
-				if (window.innerWidth < 992) {
-					document.documentElement.removeAttribute("data-bs-sidebar");
-				} else {
-					this.applySidebarState();
-				}
-			},
 			["x-on:keydown.window"](event) {
+				const active = document.activeElement;
 				const isInput =
-					document.activeElement.tagName.toLowerCase() === "input" ||
-					document.activeElement.tagName.toLowerCase() === "textarea" ||
-					document.activeElement.isContentEditable;
+					active &&
+					(active.tagName.toLowerCase() === "input" ||
+						active.tagName.toLowerCase() === "textarea" ||
+						active.isContentEditable);
 
 				if (isInput) {
 					return;
@@ -304,10 +311,9 @@ function theme(defaultTheme = "auto") {
 				}
 
 				if (!event.metaKey && !event.ctrlKey && event.key === "[") {
-					event.preventDefault();
 					if (window.innerWidth >= 992) {
-						this.sidebarToggle();
-						this.applySidebarState();
+						event.preventDefault();
+						this.toggleSidebar();
 					}
 				}
 
@@ -350,29 +356,26 @@ function theme(defaultTheme = "auto") {
  *************************************************************/
 function scrollSidebarNav() {
 	const sidebarNav = document.getElementById("nav-sidebar-apps");
+	const scrollArea = sidebarNav?.closest(".navbar-collapse");
 
-	if (!sidebarNav) {
+	if (!sidebarNav || !scrollArea) {
 		return;
 	}
 
-	const activeItem = sidebarNav.querySelector("a.active");
+	const activeItem = sidebarNav.querySelector(
+		".nav-link.active, .dropdown-item.active",
+	);
 
 	if (!activeItem) {
 		return;
 	}
 
-	function isActiveItemVisible() {
-		const sidebarRect = sidebarNav.getBoundingClientRect();
-		const itemRect = activeItem.getBoundingClientRect();
+	const scrollRect = scrollArea.getBoundingClientRect();
+	const itemRect = activeItem.getBoundingClientRect();
 
-		return (
-			itemRect.top >= sidebarRect.top && itemRect.bottom <= sidebarRect.bottom
-		);
-	}
-
-	if (!isActiveItemVisible()) {
-		sidebarNav.scrollTo({
-			top: activeItem.offsetTop,
+	if (itemRect.top < scrollRect.top || itemRect.bottom > scrollRect.bottom) {
+		scrollArea.scrollTo({
+			top: activeItem.offsetTop - scrollRect.height / 2,
 		});
 	}
 }

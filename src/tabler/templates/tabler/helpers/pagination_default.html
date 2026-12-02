@@ -1,19 +1,19 @@
 {% load tabler_list %}
 
 {% if pagination_required %}
-    <ul class="pagination pagination-sm m-0 ms-auto">
+    <ul class="pagination m-0">
         {% for i in page_range %}
             {% paginator_number cl i %}
         {% endfor %}
     </ul>
 {% endif %}
 
-<p class="m-0 text-secondary{% if pagination_required %} me-3{% endif %}">
-    {% if pagination_required %}- {% endif %}{{ cl.result_count }}
+<span class="text-secondary{% if pagination_required %} ms-2{% endif %}">
+    {% if pagination_required %}&ndash;{% endif %} {{ cl.result_count }}
 
     {% if cl.result_count == 1 %}
         {{ cl.opts.verbose_name }}
     {% else %}
         {{ cl.opts.verbose_name_plural }}
     {% endif %}
-</p>
+</span>

@@ -14,7 +14,7 @@
 {% block content %}
     <div class="card card-md">
         <div class="card-body">
-            {% include "tabler/helpers/unauthenticated_title.html" with title=site_title|default:_('Django site admin') subtitle=_('Welcome back to') %}
+            <h1 class="h2 text-center mb-4">{% trans "Log in" %}</h1>
 
             {% include "tabler/helpers/messages.html" %}
 

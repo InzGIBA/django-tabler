@@ -132,8 +132,8 @@ def test_tabler_admin_readonly_field_boolean(user_factory):
         is_first=True,
         model_admin=UserAdmin(get_user_model(), TablerAdminSite()),
     )
-    assert "status-dot" in readonly_field.contents()
-    assert "status-green" in readonly_field.contents()
+    assert 'role="img" aria-label="True"' in readonly_field.contents()
+    assert "shape-boolean shape-green" in readonly_field.contents()
 
 
 @pytest.mark.django_db

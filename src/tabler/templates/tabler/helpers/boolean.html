@@ -1,13 +1,19 @@
 {% load i18n tabler %}
 
-<span class="status status-lite {% if value == '' or value == None %}status-azure{% elif value %}status-green{% else %}status-red{% endif %}" title="{% if value == '' or value == None %}{% trans "Unknown" %}{% elif value %}{% trans "True" %}{% else %}{% trans "False" %}{% endif %}">
-    <span class="status-dot{% if value != '' and value != None %} status-dot-animated{% endif %}"></span>
+{% if value == '' or value == None %}
+    {% translate "Unknown" as label %}
+{% elif value %}
+    {% translate "True" as label %}
+{% else %}
+    {% translate "False" as label %}
+{% endif %}
 
+<span class="shape shape-xs shape-boolean {% if value == '' or value == None %}bg-secondary-lt text-secondary{% elif value %}shape-green{% else %}shape-red{% endif %}" role="img" aria-label="{{ label }}" title="{{ label }}">
     {% if value == '' or value == None %}
-        {% trans "Unknown" %}
+        {% tabler_icon "minus" %}
     {% elif value %}
-        {% trans "True" %}
+        {% tabler_icon "check" %}
     {% else %}
-        {% trans "False" %}
+        {% tabler_icon "x" %}
     {% endif %}
 </span>

@@ -563,3 +563,77 @@ def test_navigation_subnavigation_rendered(admin_client):
     assert "Hidden Subitem" not in content
     assert 'data-bs-toggle="dropdown"' in content
     assert "nav-link-title" in content
+
+
+@override_settings(
+    TABLER={
+        **CONFIG_DEFAULTS,
+        **{
+            "SIDEBAR": {
+                "navigation": [
+                    {
+                        "items": [
+                            {"title": "URL name", "link": "admin:index"},
+                            {"title": "Unknown name", "link": "admin:unknown"},
+                            {
+                                "title": "External",
+                                "link": "https://example.com/admin:index",
+                            },
+                            {"title": "Path", "link": "/custom/path/"},
+                            {
+                                "title": "Callback",
+                                "link": lambda request: reverse("admin:index"),
+                            },
+                        ],
+                    }
+                ]
+            },
+        },
+    }
+)
+@pytest.mark.django_db
+def test_navigation_links_given_as_url_names(admin_user):
+    admin_site = TablerAdminSite()
+    request = RequestFactory().get(reverse("admin:index"))
+    request.user = admin_user
+    sidebar = admin_site.get_sidebar_list(request)
+    items = sidebar[0]["items"]
+
+    assert [item["link"] for item in items[:4]] == [
+        reverse("admin:index"),
+        "admin:unknown",
+        "https://example.com/admin:index",
+        "/custom/path/",
+    ]
+    assert isinstance(items[4]["link"], Callable)
+    assert items[4]["link_callback"] == reverse("admin:index")
+    assert [item["active"] for item in items] == [True, False, False, False, True]
+
+
+@override_settings(
+    TABLER={
+        **CONFIG_DEFAULTS,
+        **{
+            "SIDEBAR": {
+                "navigation": [
+                    {
+                        "items": [
+                            {
+                                "title": "URL name link",
+                                "icon": "dashboard",
+                                "link": "admin:index",
+                            },
+                        ],
+                    }
+                ]
+            },
+        },
+    }
+)
+def test_navigation_url_name_link_rendered(admin_client):
+    response = admin_client.get(reverse("admin:index"))
+
+    content = response.content.decode()
+    assert response.status_code == HTTPStatus.OK
+    assert f'href="{reverse("admin:index")}"' in content
+    assert 'href="admin:index"' not in content

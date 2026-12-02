@@ -2,18 +2,20 @@
 
 {% if sidebar_show_search %}
     <div class="nav-item d-none d-md-flex align-items-center me-3">
-        <button type="button" class="form-control search-trigger d-flex align-items-center gap-2 text-start" x-on:click="$dispatch('opencommand')" aria-label="{% trans 'Search apps and models' %}">
-            {% tabler_icon "search" css_class="text-secondary" %}
+        <div class="input-icon">
+            <span class="input-icon-addon">{% tabler_icon "search" %}</span>
 
-            <span class="text-secondary text-truncate">{% trans 'Search apps and models...' %}</span>
+            <button type="button" class="form-control search-trigger text-start" x-on:click="$dispatch('opencommand')" aria-label="{% trans 'Search apps and models' %}">
+                <span class="text-secondary text-truncate">{% trans "Search apps and models..." %}</span>
 
-            <span class="ms-auto">
-                {% if 'Macintosh' in request.META.HTTP_USER_AGENT %}
-                    {% include "tabler/helpers/shortcut.html" with icon="keyboard_command_key" shortcut="k" %}
-                {% else %}
-                    {% include "tabler/helpers/shortcut.html" with icon="keyboard_control_key" shortcut="k" %}
-                {% endif %}
-            </span>
-        </button>
+                <span class="search-trigger-hint ms-auto">
+                    {% if 'Macintosh' in request.META.HTTP_USER_AGENT %}
+                        {% include "tabler/helpers/shortcut.html" with icon="keyboard_command_key" shortcut="k" %}
+                    {% else %}
+                        {% include "tabler/helpers/shortcut.html" with icon="keyboard_control_key" shortcut="k" %}
+                    {% endif %}
+                </span>
+            </button>
+        </div>
     </div>
 {% endif %}

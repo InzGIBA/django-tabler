@@ -1,13 +1,10 @@
 {% load i18n tabler %}
 
 {% if sidebar_show_all_applications and app_list|length > 0 %}
-    <ul class="navbar-nav">
-        <li class="nav-item">
-            <a href="#" class="nav-link" data-bs-toggle="offcanvas" data-bs-target="#offcanvas-apps" aria-controls="offcanvas-apps">
-                <span class="nav-link-icon">{% tabler_icon "layout-grid" %}</span>
-                <span class="nav-link-title">{% trans "All applications" %}</span>
-            </a>
-        </li>
-    </ul>
-
+    <li class="nav-item">
+        <a href="#" class="nav-link" data-bs-toggle="offcanvas" data-bs-target="#offcanvas-apps" aria-controls="offcanvas-apps">
+            <span class="nav-link-icon">{% tabler_icon "layout-grid" %}</span>
+            <span class="nav-link-title">{% trans "All applications" %}</span>
+        </a>
+    </li>
 {% endif %}

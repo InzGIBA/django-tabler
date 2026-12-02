@@ -25,25 +25,25 @@
                 {% include "tabler/helpers/page_header.html" %}
             {% endblock %}
 
-            <div class="page-body">
-                <div id="content" class="{% container_class %}">
-                    {% block messages %}
-                        {% include "tabler/helpers/messages.html" %}
-                    {% endblock %}
+            <main id="content" class="d-flex flex-column flex-fill">
+                <div class="page-body">
+                    <div class="{% container_class %}">
+                        {% block messages %}
+                            {% include "tabler/helpers/messages.html" %}
+                        {% endblock %}
 
-                    {% block content %}
-                        {% block object-tools %}{% endblock %}
+                        {% block content %}
+                            {% block object-tools %}{% endblock %}
 
-                        {{ content }}
-                    {% endblock %}
+                            {{ content }}
+                        {% endblock %}
 
-                    {% block sidebar %}{% endblock %}
+                        {% block sidebar %}{% endblock %}
+                    </div>
                 </div>
-            </div>
+            </main>
 
-            <div class="{% container_class %}">
-                {% block footer %}{% endblock %}
-            </div>
+            {% block footer %}{% endblock %}
         </div>
     </div>
 {% endblock %}

@@ -2,10 +2,11 @@
 
 {% if actions_on_top %}
     {% if cl.search_fields or action_form or cl.has_filters %}
-        <div class="changelist-actions-bar" {% if not is_popup %}x-data x-bind:style="{'inset-inline-start': sidebarOpen ? 'calc(var(--tblr-sidebar-width) + 1.5rem)' : 'calc(var(--tblr-sidebar-folded-width) + 1.5rem)'}"{% endif %}>
+        {# Floating bar pinned to the bottom of the viewport while rows are selected #}
+        <div class="bottom-bar bottom-bar-floating bottom-bar-actions {% element_classes 'actions' %}">
             <div class="card shadow-lg">
                 <div class="card-body py-2">
-                    <div id="changelist-actions-wrapper" class="group changelist-actions">
+                    <div id="changelist-actions-wrapper" class="changelist-actions">
                         {% if action_form %}
                             {% admin_actions %}
                         {% endif %}

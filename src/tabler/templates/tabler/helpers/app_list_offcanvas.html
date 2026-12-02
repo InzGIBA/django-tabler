@@ -18,18 +18,18 @@
                         {% endif %}
                     </h3>
 
-                    <div class="list-group list-group-flush">
+                    <div class="list-group list-group-flush list-group-hoverable">
                         {% for model in app.models %}
-                            <div class="list-group-item d-flex align-items-center">
+                            <div class="list-group-item d-flex align-items-center gap-2 py-2">
                                 {% if model.admin_url %}
-                                    <a href="{{ model.admin_url }}" class="text-truncate flex-fill">{{ model.name }}</a>
+                                    <a href="{{ model.admin_url }}" class="text-reset text-truncate flex-fill">{{ model.name }}</a>
                                 {% else %}
                                     <span class="text-truncate flex-fill">{{ model.name }}</span>
                                 {% endif %}
 
                                 {% if model.add_url %}
-                                    <a href="{{ model.add_url }}" class="link-secondary ps-3" title="{% trans 'Add' %}" aria-label="{% trans 'Add' %}">
-                                        {% tabler_icon "plus" css_class="icon-inline" %}
+                                    <a href="{{ model.add_url }}" class="btn btn-icon btn-ghost btn-sm" title="{% trans 'Add' %}" aria-label="{% trans 'Add' %}">
+                                        {% tabler_icon "plus" %}
                                     </a>
                                 {% endif %}
                             </div>

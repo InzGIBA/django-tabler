@@ -1,6 +1,7 @@
 import pytest
 from django.template import Context, Template
 from django.test import RequestFactory, override_settings
+from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
 from tabler.settings import CONFIG_DEFAULTS
@@ -281,3 +282,30 @@ def test_tabs_custom_page_templatetag(admin_user):
     )
     assert "Your custom title" in rendered
     assert "https://example.com" in rendered
+
+
+@override_settings(
+    TABLER={
+        **CONFIG_DEFAULTS,
+        **{
+            "TABS": [
+                {
+                    "items": [
+                        {"title": _("URL name"), "link": "admin:index"},
+                        {"title": _("Unknown name"), "link": "admin:unknown"},
+                    ],
+                },
+            ],
+        },
+    }
+)
+def test_tabs_link_given_as_url_name():
+    admin_site = TablerAdminSite()
+    request = RequestFactory().get(reverse("admin:index"))
+    tabs = admin_site.get_tabs_list(request)
+    items = tabs[0]["items"]
+
+    assert items[0]["link"] == reverse("admin:index")
+    assert items[0]["active"] is True
+    assert items[1]["link"] == "admin:unknown"
+    assert items[1]["active"] is False

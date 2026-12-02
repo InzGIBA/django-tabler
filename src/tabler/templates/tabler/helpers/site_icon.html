@@ -3,13 +3,19 @@
 {% if site_icon %}
     <span class="navbar-brand-mark flex-shrink-0">
         {% if site_icon.light and site_icon.dark %}
-            <img src="{{ site_icon.dark }}" alt="{% trans 'Home' %}" height="36">
+            {# One icon per color mode, the same utilities as the theme toggle in userlinks.html. #}
+            <img src="{{ site_icon.light }}" alt="{% trans 'Home' %}" class="hide-theme-dark" height="36">
+            <img src="{{ site_icon.dark }}" alt="{% trans 'Home' %}" class="hide-theme-light" height="36">
         {% else %}
             <img src="{{ site_icon }}" height="36" alt="{% trans 'Home' %}">
         {% endif %}
     </span>
 {% else %}
-    <span class="navbar-brand-mark bg-primary text-primary-fg">
-        {% app_icon site_symbol|default:"settings" %}
+    <span class="navbar-brand-mark bg-primary text-primary-fg flex-shrink-0">
+        {% if site_symbol %}
+            {% app_icon site_symbol %}
+        {% else %}
+            {% tabler_icon "settings" %}
+        {% endif %}
     </span>
 {% endif %}

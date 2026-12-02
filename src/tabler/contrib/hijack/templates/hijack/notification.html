@@ -14,7 +14,7 @@
             <input type="hidden" name="next" value="{{ request.path }}">
 
             <button type="submit" class="btn btn-sm btn-icon hijack-notification-button" title="{% trans 'stop impersonating' %}" aria-label="{% trans 'stop impersonating' %}">
-                <span class="material-symbols-outlined">back_hand</span>
+                {% tabler_icon "logout" %}
             </button>
 
             <button onclick="document.getElementById('djhj').style.display = 'none';" type="button" class="btn btn-sm btn-icon hijack-notification-button" title="{% trans 'hide warning' %}" aria-label="{% trans 'hide warning' %}">

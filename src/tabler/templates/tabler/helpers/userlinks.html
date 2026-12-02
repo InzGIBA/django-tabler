@@ -1,7 +1,7 @@
 {% load i18n static tabler %}
 
 {% if not is_popup %}
-    <div class="navbar-nav flex-row order-md-last">
+    <div class="navbar-nav flex-row order-md-last ms-auto">
         {% block search %}
             {% if sidebar_show_search %}
                 {% include "tabler/helpers/search.html" %}
@@ -15,7 +15,7 @@
         {% endif %}
 
         {% if not theme %}
-            <div class="nav-item d-none d-md-flex me-3">
+            <div class="nav-item d-none d-md-flex">
                 <a href="#" class="nav-link px-0 hide-theme-dark" title="{% trans 'Enable dark mode' %}" data-bs-toggle="tooltip" data-bs-placement="bottom" x-on:click.prevent="switchTheme('dark')">
                     {% tabler_icon "moon" %}
                 </a>

@@ -1,5 +1,6 @@
 {% if parts|length > 1 %}
-    <ol class="breadcrumb breadcrumb-arrows m-0">
+    {# Everything but the current page is the Tabler page pretitle #}
+    <ol class="breadcrumb page-pretitle m-0">
         {% for part in parts %}
             {% if not forloop.last %}
                 <li class="breadcrumb-item">
@@ -14,7 +15,7 @@
     </ol>
 {% endif %}
 
-<h1 class="page-title mb-0">
+<h2 class="page-title mb-0">
     {% for part in parts %}
         {% if forloop.last %}
             {% if part.link and part.link != "" %}
@@ -24,4 +25,4 @@
             {% endif %}
         {% endif %}
     {% endfor %}
-</h1>
+</h2>

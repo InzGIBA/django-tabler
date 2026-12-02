@@ -2,8 +2,8 @@
 
 {% if item.has_permission %}
     {% if item.items|is_list and item.items|length > 0 %}
-        <li class="nav-item dropdown{% if item.active %} active{% endif %}" x-data="{ subnavigationOpen: {% if item.items|has_active_item %}true{% else %}false{% endif %} }">
-            <a href="#navbar-sub-{{ item.title|slugify }}" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" data-bs-auto-close="false" aria-expanded="{% if item.items|has_active_item %}true{% else %}false{% endif %}" {% if item.link_attrs %}{% include "tabler/helpers/attrs.html" with attrs=item.link_attrs %}{% endif %}>
+        <li class="nav-item dropdown{% if item.active %} active{% endif %}"{% if item.items|has_active_item %} data-tabler-auto-open{% endif %}>
+            <a href="#navbar-sub-{{ item.title|slugify }}" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" data-bs-auto-close="false" aria-haspopup="true" aria-expanded="{% if item.items|has_active_item %}true{% else %}false{% endif %}" {% if item.link_attrs %}{% include "tabler/helpers/attrs.html" with attrs=item.link_attrs %}{% endif %}>
                 <span class="nav-link-icon">
                     {% if item.icon_template %}
                         {% include item.icon_template with item=item %}
@@ -22,8 +22,10 @@
             <div class="dropdown-menu{% if item.items|has_active_item %} show{% endif %}" id="navbar-sub-{{ item.title|slugify }}">
                 {% for subitem in item.items %}
                     {% if subitem.has_permission %}
-                        <a href="{% if subitem.link_callback %}{{ subitem.link_callback }}{% else %}{{ subitem.link }}{% endif %}" class="dropdown-item{% if subitem.active %} active{% endif %}">
-                            {{ subitem.title }}
+                        <a href="{% if subitem.link_callback %}{{ subitem.link_callback }}{% else %}{{ subitem.link }}{% endif %}" class="dropdown-item{% if subitem.active %} active{% endif %}"{% if subitem.active %} aria-current="page"{% endif %}>
+                            {{ subitem.title|safe }}
+
+                            {% include "tabler/helpers/app_list_badge.html" with item=subitem %}
                         </a>
                     {% endif %}
                 {% endfor %}

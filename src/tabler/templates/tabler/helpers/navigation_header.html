@@ -1,15 +1,23 @@
 {% load i18n tabler %}
 
-<div class="navbar-brand navbar-brand-autodark{% if site_dropdown %} dropdown{% endif %} {% element_classes "navigation_header" %}">
-    <a {% if site_dropdown %}href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"{% else %}href="{% url 'admin:index' %}"{% endif %} class="d-flex align-items-center gap-2 text-decoration-none">
+{# Tabler inverts the brand image in dark mode (`.navbar-brand-autodark`) unless a logo per color mode is configured. #}
+<div class="navbar-brand{% if not site_logo.light %} navbar-brand-autodark{% endif %}{% if site_dropdown %} dropdown{% endif %} {% element_classes "navigation_header" %}">
+    {# The brand is a single link: the site name never nests another link inside it #}
+    <a {% if site_dropdown %}href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"{% else %}href="{% url 'admin:index' %}"{% endif %} class="d-flex align-items-center gap-2 text-decoration-none" aria-label="{{ site_header|default:_('Django site admin') }}">
         {% if site_logo %}
             {% include "tabler/helpers/site_logo.html" %}
-        {% elif site_icon %}
+        {% else %}
             {% include "tabler/helpers/site_icon.html" %}
         {% endif %}
 
         <span class="navbar-brand-text d-flex flex-column lh-1 text-truncate">
-            <span class="navbar-brand-title">{% include "tabler/helpers/site_branding.html" %}</span>
+            <span id="site-name" class="navbar-brand-title d-inline-flex align-items-center gap-1">
+                {{ site_header|default:_('Django site admin') }}
+
+                {% if site_version %}
+                    <span class="small opacity-75">{{ site_version }}</span>
+                {% endif %}
+            </span>
 
             {% if site_subheader %}
                 <span class="navbar-brand-subtitle text-secondary mt-1">{{ site_subheader }}</span>
@@ -24,9 +32,9 @@
     {% include "tabler/helpers/site_dropdown.html" %}
 
     {% if not sidebar_rail %}
-        <button type="button" class="btn btn-action btn-sm d-none d-lg-inline-flex sidebar-fold-toggle" x-on:click="sidebarToggle(); applySidebarState()" x-bind:class="{'is-folded': !sidebarOpen}" x-bind:aria-pressed="sidebarOpen ? 'false' : 'true'" data-bs-toggle="tooltip" data-bs-placement="bottom" title="{% trans 'Toggle sidebar' %}" aria-label="{% trans 'Toggle sidebar' %}">
-            {% tabler_icon "layout-sidebar-left-collapse" css_class="sidebar-fold-icon-collapse" %}
-            {% tabler_icon "layout-sidebar-left-expand" css_class="sidebar-fold-icon-expand" %}
+        {# Tabler's own toggle: folds the sidebar to an icon rail that expands on hover, state kept in `tabler-sidebar` #}
+        <button type="button" class="btn btn-action btn-sm d-none d-lg-inline-flex" data-bs-toggle="sidebar-folded" aria-pressed="false" title="{% trans 'Toggle sidebar' %}" aria-label="{% trans 'Toggle sidebar' %}">
+            {% tabler_icon "layout-sidebar-left-collapse" %}
         </button>
     {% endif %}
 </div>

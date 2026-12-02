@@ -1,61 +1,67 @@
 {% load i18n admin_urls tabler %}
 
-<div {% if not is_popup %}id="submit-row"{% endif %} class="submit-row {% if not is_popup %}submit-row-sticky{% endif %}">
-    <div class="submit-row-card card shadow-lg{% if is_popup %} mt-3{% endif %}">
-        <div class="card-body py-2 d-flex flex-wrap align-items-center gap-2">
-            {% block submit-row %}
-                {% if show_save %}
-                    <button type="submit" form="{{ opts.model_name }}_form" name="_save" class="btn btn-primary">{% trans "Save" %}</button>
-                {% endif %}
+<div {% if not is_popup %}id="submit-row"{% endif %} class="bottom-bar{% if is_popup %} mt-3{% endif %}">
+    <div class="bottom-bar-surface">
+        <div class="{% container_class %}">
+            <div class="bottom-bar-content d-flex flex-wrap align-items-center gap-2">
+                {% block submit-row %}
+                    <div class="btn-list flex-nowrap">
+                        {% if show_close or adminform.model_admin.change_form_show_cancel_button %}
+                            {% url opts|admin_urlname:'changelist' as changelist_url %}
+                            {% add_preserved_filters changelist_url as link %}
 
-                {% for action in actions_submit_line %}
-                    <button type="submit" form="{{ opts.model_name }}_form" name="{{ action.attrs.name|default:action.action_name }}" class="btn {% if action.variant|variant_name == "primary" %}btn-primary{% elif action.variant|variant_name == "danger" %}btn-danger{% elif action.variant|variant_name == "success" %}btn-success{% elif action.variant|variant_name == "warning" %}btn-warning{% elif action.variant|variant_name == "info" %}btn-info{% endif %}"{% if action.attrs %} {% include "tabler/helpers/attrs.html" with attrs=action.attrs %}{% endif %}>
-                        {% if action.icon %}
-                            {% app_icon action.icon css_class="me-1" %}
+                            <a href="{{ link }}" class="btn">{% trans "Close" %}</a>
                         {% endif %}
 
-                        {{ action.description }}
-                    </button>
-                {% endfor %}
+                        {% if show_delete_link and original %}
+                            {% url opts|admin_urlname:'delete' original.pk|admin_urlquote as delete_url %}
+                            {% add_preserved_filters delete_url as link %}
 
-                {% if show_save_and_continue %}
-                    <button type="submit" form="{{ opts.model_name }}_form" name="_continue" class="btn">
-                        {% if can_change %}
-                            {% trans "Save and continue editing" %}
-                        {% else %}
-                            {% trans "Save and view" %}
+                            <a href="{{ link }}" class="btn btn-danger">
+                                {% tabler_icon "trash" %} {% trans "Delete" %} {{ opts.verbose_name }}
+                            </a>
                         {% endif %}
-                    </button>
-                {% endif %}
+                    </div>
 
-                {% if show_save_and_add_another %}
-                    <button type="submit" form="{{ opts.model_name }}_form" name="_addanother" class="btn">
-                        {% trans "Save and add another" %}
-                    </button>
-                {% endif %}
+                    <div class="btn-list flex-nowrap ms-auto">
+                        {% if show_save_and_add_another %}
+                            <button type="submit" form="{{ opts.model_name }}_form" name="_addanother" class="btn">
+                                {% trans "Save and add another" %}
+                            </button>
+                        {% endif %}
 
-                {% if show_save_as_new %}
-                    <button type="submit" form="{{ opts.model_name }}_form" name="_saveasnew" class="btn">
-                        {% trans "Save as new" %}
-                    </button>
-                {% endif %}
+                        {% if show_save_and_continue %}
+                            <button type="submit" form="{{ opts.model_name }}_form" name="_continue" class="btn">
+                                {% if can_change %}
+                                    {% trans "Save and continue editing" %}
+                                {% else %}
+                                    {% trans "Save and view" %}
+                                {% endif %}
+                            </button>
+                        {% endif %}
 
-                <div class="btn-list flex-nowrap ms-auto">
-                    {% if show_close or adminform.model_admin.change_form_show_cancel_button %}
-                        {% url opts|admin_urlname:'changelist' as changelist_url %}
-                        {% add_preserved_filters changelist_url as link %}
+                        {% if show_save_as_new %}
+                            <button type="submit" form="{{ opts.model_name }}_form" name="_saveasnew" class="btn">
+                                {% trans "Save as new" %}
+                            </button>
+                        {% endif %}
 
-                        <a href="{{ link }}" class="btn">{% trans "Close" %}</a>
-                    {% endif %}
+                        {% for action in actions_submit_line %}
+                            <button type="submit" form="{{ opts.model_name }}_form" name="{{ action.attrs.name|default:action.action_name }}" class="btn {% if action.variant|variant_name == "primary" %}btn-primary{% elif action.variant|variant_name == "danger" %}btn-danger{% elif action.variant|variant_name == "success" %}btn-success{% elif action.variant|variant_name == "warning" %}btn-warning{% elif action.variant|variant_name == "info" %}btn-info{% endif %}"{% if action.attrs %} {% include "tabler/helpers/attrs.html" with attrs=action.attrs %}{% endif %}>
+                                {% if action.icon %}
+                                    {% app_icon action.icon css_class="me-1" %}
+                                {% endif %}
 
-                    {% if show_delete_link and original %}
-                        {% url opts|admin_urlname:'delete' original.pk|admin_urlquote as delete_url %}
-                        {% add_preserved_filters delete_url as link %}
+                                {{ action.description }}
+                            </button>
+                        {% endfor %}
 
-                        <a href="{{ link }}" class="btn btn-ghost-danger">{% tabler_icon "trash" %} {% trans "Delete" %} {{ opts.verbose_name }}</a>
-                    {% endif %}
-                </div>
-            {% endblock %}
+                        {% if show_save %}
+                            <button type="submit" form="{{ opts.model_name }}_form" name="_save" class="btn btn-primary">{% trans "Save" %}</button>
+                        {% endif %}
+                    </div>
+                {% endblock %}
+            </div>
         </div>
     </div>
 </div>

@@ -1,44 +1,42 @@
 {% load i18n tabler %}
 
 {% if app_list %}
-    <div id="nav-sidebar-apps" class="nav-sidebar-apps">
-        <ul class="navbar-nav pt-lg-3">
-            {% for app in app_list %}
-                {% if app.models and not app.hidden %}
-                    {% if app.name %}
-                        <li class="nav-section-title">
-                            {% if app.app_url %}
-                                <a href="{{ app.app_url }}" title="{% blocktranslate with name=app.name %}Models in the {{ name }} application{% endblocktranslate %}">{{ app.name }}</a>
+    <ul id="nav-sidebar-apps" class="navbar-nav pt-lg-3">
+        {% for app in app_list %}
+            {% if app.models and not app.hidden %}
+                {% if app.name %}
+                    <li class="nav-section-title">
+                        {% if app.app_url %}
+                            <a class="nav-section-title-text" href="{{ app.app_url }}" title="{% blocktranslate with name=app.name %}Models in the {{ name }} application{% endblocktranslate %}">{{ app.name }}</a>
+                        {% else %}
+                            <span class="nav-section-title-text">{{ app.name }}</span>
+                        {% endif %}
+                    </li>
+                {% endif %}
+
+                {% for model in app.models %}
+                    {% if not model.hidden %}
+                        {% if model.header %}
+                            <li class="nav-item nav-subheader">
+                                <span class="nav-link disabled">{{ model.header }}</span>
+                            </li>
+                        {% endif %}
+
+                        <li class="nav-item model-{{ model.object_name|lower }}{% if model.admin_url in request.path|urlencode %} current-model{% endif %}">
+                            {% if model.admin_url %}
+                                <a href="{{ model.admin_url }}" id="link-{{ app.app_label }}-{{ model.object_name|lower }}" class="nav-link{% if model.admin_url in request.path|urlencode %} active{% endif %}"{% if model.admin_url in request.path|urlencode %} aria-current="page"{% endif %}>
+                                    <span class="nav-link-icon"><span class="nav-link-icon-fallback">{% tabler_icon "circle" %}</span></span>
+                                    <span class="nav-link-title">{{ model.name }}</span>
+                                </a>
                             {% else %}
-                                {{ app.name }}
+                                <span class="nav-link disabled">{{ model.name }}</span>
                             {% endif %}
                         </li>
                     {% endif %}
-
-                    {% for model in app.models %}
-                        {% if not model.hidden %}
-                            {% if model.header %}
-                                <li class="nav-item nav-subheader">
-                                    <span class="nav-link disabled">{{ model.header }}</span>
-                                </li>
-                            {% endif %}
-
-                            <li class="nav-item model-{{ model.object_name|lower }}{% if model.admin_url in request.path|urlencode %} current-model{% endif %}">
-                                {% if model.admin_url %}
-                                    <a href="{{ model.admin_url }}" id="link-{{ app.app_label }}-{{ model.object_name|lower }}" class="nav-link{% if model.admin_url in request.path|urlencode %} active{% endif %}"{% if model.admin_url in request.path|urlencode %} aria-current="page"{% endif %}>
-                                        <span class="nav-link-icon"><span class="nav-link-icon-fallback">{% tabler_icon "circle" %}</span></span>
-                                        <span class="nav-link-title">{{ model.name }}</span>
-                                    </a>
-                                {% else %}
-                                    <span class="nav-link disabled">{{ model.name }}</span>
-                                {% endif %}
-                            </li>
-                        {% endif %}
-                    {% endfor %}
-                {% endif %}
-            {% endfor %}
-        </ul>
-    </div>
+                {% endfor %}
+            {% endif %}
+        {% endfor %}
+    </ul>
 {% else %}
     <p class="px-3">
         {% trans "You don’t have permission to view or edit anything." as error_message %}

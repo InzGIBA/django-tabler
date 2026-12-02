@@ -56,12 +56,44 @@ def display_for_dropdown(
     )
 
 
+# A ``(key, text)`` pair carries the key of its label variant
+LABEL_PAIR_LENGTH = 2
+
+
+def _is_label_pair(item: Any) -> bool:
+    return (
+        isinstance(item, tuple | list)
+        and len(item) == LABEL_PAIR_LENGTH
+        and not isinstance(item[1], tuple | list)
+    )
+
+
 def display_for_label(value: Any, empty_value_display: str, label: Any) -> SafeText:
+    """Render one badge, or several when ``value`` is a list or a tuple of items.
+
+    With a dict ``label`` every badge looks up its own variant: an item is either
+    a ``(key, text)`` pair or a plain value that is used as the key. A single
+    ``(key, text)`` tuple keeps rendering one badge.
+    """
     label_type = None
     multiple = False
 
-    if isinstance(label, dict):
-        if isinstance(value, tuple):
+    if isinstance(value, tuple | list) and not (
+        isinstance(value, tuple) and _is_label_pair(value)
+    ):
+        multiple = True
+
+        value = [
+            {
+                "text": item[1] if _is_label_pair(item) else item,
+                "type": label.get(item[0] if _is_label_pair(item) else item)
+                if isinstance(label, dict)
+                else None,
+            }
+            for item in value
+        ]
+    elif isinstance(label, dict):
+        if _is_label_pair(value):
             try:
                 label_type = label[value[0]]
                 value = value[1]
@@ -69,9 +101,6 @@ def display_for_label(value: Any, empty_value_display: str, label: Any) -> SafeT
                 value = value[0]
         elif value in label:
             label_type = label[value]
-
-    if isinstance(value, tuple) or isinstance(value, list):
-        multiple = True
 
     return mark_safe(
         render_to_string(

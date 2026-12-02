@@ -1,13 +1,30 @@
 {% load i18n tabler %}
 
-<div class="d-flex align-items-center justify-content-between mb-4">
-    {% if site_url %}
-        <a href="{{ site_url }}" class="link-secondary d-inline-flex align-items-center gap-1">
-            {% tabler_icon "arrow-left" css_class="icon-inline" %} {% trans 'Return to site' %}
-        </a>
-    {% else %}
-        <span></span>
-    {% endif %}
+{# Slim top bar: link back to the site and the color mode switch #}
+<header class="navbar navbar-expand-md d-print-none">
+    <div class="container-xl">
+        {% if site_url %}
+            <a href="{{ site_url }}" class="nav-link px-0 text-secondary">
+                {% tabler_icon "arrow-left" %} {% trans 'Return to site' %}
+            </a>
+        {% endif %}
 
-    {% include "tabler/helpers/theme_switch_dropdown.html" %}
-</div>
+        {% if not theme %}
+            <div class="navbar-nav flex-row order-md-last ms-auto">
+                <div class="nav-item d-none d-md-flex">
+                    <a href="#" class="nav-link px-0 hide-theme-dark" title="{% trans 'Enable dark mode' %}" data-bs-toggle="tooltip" data-bs-placement="bottom" x-on:click.prevent="switchTheme('dark')">
+                        {% tabler_icon "moon" %}
+                    </a>
+
+                    <a href="#" class="nav-link px-0 hide-theme-light" title="{% trans 'Enable light mode' %}" data-bs-toggle="tooltip" data-bs-placement="bottom" x-on:click.prevent="switchTheme('light')">
+                        {% tabler_icon "sun" %}
+                    </a>
+                </div>
+
+                <div class="nav-item d-flex d-md-none">
+                    {% include "tabler/helpers/theme_switch_dropdown.html" %}
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</header>

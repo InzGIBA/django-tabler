@@ -1,7 +1,9 @@
 {% load i18n %}
 
 {% if site_logo.light and site_logo.dark %}
-    <img src="{{ site_logo.dark }}" alt="{% trans 'Home' %}" class="navbar-brand-image" height="32">
+    {# One logo per color mode. The brand is not inverted in dark mode then, see navigation_header.html. #}
+    <img src="{{ site_logo.light }}" alt="{% trans 'Home' %}" class="navbar-brand-image hide-theme-dark" height="32">
+    <img src="{{ site_logo.dark }}" alt="{% trans 'Home' %}" class="navbar-brand-image hide-theme-light" height="32">
 {% else %}
     <img src="{{ site_logo }}" class="navbar-brand-image" alt="{% trans 'Home' %}" height="32">
 {% endif %}

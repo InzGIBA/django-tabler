@@ -20,7 +20,7 @@ def test_site_extra_url_view_anonymous_user(client):
     response = client.get(reverse("admin:extra_url_name"), follow=True)
 
     assert response.wsgi_request.path == "/admin/login/"
-    assert "Welcome back to" in response.content.decode()
+    assert 'id="login-form"' in response.content.decode()
     assert "Log in" in response.content.decode()
     assert response.status_code == HTTPStatus.OK
 
@@ -49,7 +49,7 @@ def test_model_extra_url_view_anonymous_user(client):
     response = client.get(reverse("admin:custom_url_name"), follow=True)
 
     assert response.wsgi_request.path == "/admin/login/"
-    assert "Welcome back to" in response.content.decode()
+    assert 'id="login-form"' in response.content.decode()
     assert "Log in" in response.content.decode()
     assert response.status_code == HTTPStatus.OK
 
@@ -66,7 +66,7 @@ def test_changelist_view_anonymous_user(client):
     response = client.get(reverse("admin:example_project_changelist"), follow=True)
 
     assert response.wsgi_request.path == "/admin/login/"
-    assert "Welcome back to" in response.content.decode()
+    assert 'id="login-form"' in response.content.decode()
     assert "Log in" in response.content.decode()
     assert response.status_code == HTTPStatus.OK
 
@@ -77,7 +77,7 @@ def test_changelist_view_regular_user(client, regular_user):
     response = client.get(reverse("admin:example_project_changelist"), follow=True)
 
     assert response.wsgi_request.path == "/admin/login/"
-    assert "Welcome back to" in response.content.decode()
+    assert 'id="login-form"' in response.content.decode()
     assert "Log in" in response.content.decode()
     assert response.status_code == HTTPStatus.OK
 
@@ -118,7 +118,7 @@ def test_changeform_view_anonymous_user(client, project_factory):
     )
 
     assert response.wsgi_request.path == "/admin/login/"
-    assert "Welcome back to" in response.content.decode()
+    assert 'id="login-form"' in response.content.decode()
     assert "Log in" in response.content.decode()
     assert response.status_code == HTTPStatus.OK
 
@@ -132,7 +132,7 @@ def test_changeform_view_regular_user(client, regular_user, project_factory):
     )
 
     assert response.wsgi_request.path == "/admin/login/"
-    assert "Welcome back to" in response.content.decode()
+    assert 'id="login-form"' in response.content.decode()
     assert "Log in" in response.content.decode()
     assert response.status_code == HTTPStatus.OK
 

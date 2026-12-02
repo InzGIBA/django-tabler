@@ -1,7 +1,14 @@
 {% load admin_list tabler %}
 
 {% if cl %}
-    <div class="card-footer d-flex align-items-center {% element_classes 'pagination' %}">
-        {% pagination cl %}
+    {# Sticky bottom bar, outside of the results card #}
+    <div class="bottom-bar bottom-bar-pagination {% element_classes 'pagination' %}">
+        <div class="bottom-bar-surface">
+            <div class="{% if not cl.model_admin.list_fullwidth and not is_popup %}container-xl{% else %}container-fluid{% endif %}">
+                <div class="bottom-bar-content d-flex flex-wrap align-items-center gap-3">
+                    {% pagination cl %}
+                </div>
+            </div>
+        </div>
     </div>
 {% endif %}

@@ -526,6 +526,7 @@ class DialogActionsUserAdmin(BaseUserAdmin, ModelAdmin):
     actions_list = [
         "changelist_dialog_action_without_custom_form",
         "changelist_dialog_action_with_custom_form",
+        "changelist_dialog_action_with_redirect",
         "changelist_dialog_action_with_permissions_true",
         "changelist_dialog_action_with_permissions_false",
     ]
@@ -592,6 +593,18 @@ class DialogActionsUserAdmin(BaseUserAdmin, ModelAdmin):
                 ),
             }
         )
+
+    @action(
+        description="Dialog action returning a redirect",
+        dialog={
+            "title": "Dialog action",
+            "description": "This is a dialog action",
+        },
+    )
+    def changelist_dialog_action_with_redirect(self, request, form):
+        messages.success(request, "Action successfully executed")
+
+        return redirect(reverse_lazy("admin:example_dialogactionuser_changelist"))
 
     @action(
         description="Dialog action with permissions true",

@@ -1,24 +1,22 @@
 {% load i18n tabler %}
 
-<div id="nav-sidebar-inner" class="d-flex flex-column flex-grow-1 {% element_classes 'navigation_inner' %}">
-    {% if sidebar_navigation|length > 0 %}
-        {% include "tabler/helpers/app_list.html" with app_list=available_apps %}
-    {% else %}
-        {% include "admin/app_list.html" with app_list=available_apps show_changelinks=False %}
-    {% endif %}
+{% if sidebar_navigation|length > 0 %}
+    {% include "tabler/helpers/app_list.html" with app_list=available_apps %}
+{% else %}
+    {% include "admin/app_list.html" with app_list=available_apps show_changelinks=False %}
+{% endif %}
 
-    {% if sidebar_show_search %}
-        <ul class="navbar-nav d-lg-none">
-            <li class="nav-item">
+<div class="navbar-side">
+    <ul class="navbar-nav">
+        {% if sidebar_show_search %}
+            <li class="nav-item d-lg-none">
                 <a href="#" class="nav-link" x-on:click.prevent="$dispatch('opencommand')">
                     <span class="nav-link-icon">{% tabler_icon "search" %}</span>
                     <span class="nav-link-title">{% trans "Search apps and models..." %}</span>
                 </a>
             </li>
-        </ul>
-    {% endif %}
+        {% endif %}
 
-    <div class="navbar-side">
         {% include "tabler/helpers/app_list_all.html" with app_list=available_apps %}
-    </div>
+    </ul>
 </div>

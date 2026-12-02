@@ -1,8 +1,15 @@
+{% load tabler %}
 {% if label %}
     {% if multiple %}
-        {% for item in label %}
-            {% include "tabler/helpers/label.html" with type=label_type text=item %}
-        {% endfor %}
+        <span class="d-inline-flex flex-wrap gap-1">
+            {% for item in label %}
+                {% if item|is_dict %}
+                    {% include "tabler/helpers/label.html" with type=item.type text=item.text %}
+                {% else %}
+                    {% include "tabler/helpers/label.html" with type=label_type text=item %}
+                {% endif %}
+            {% endfor %}
+        </span>
     {% else %}
         {% include "tabler/helpers/label.html" with type=label_type text=label %}
     {% endif %}

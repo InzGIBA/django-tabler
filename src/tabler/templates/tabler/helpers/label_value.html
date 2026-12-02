@@ -1,9 +1,9 @@
 {% load tabler %}
 
 <{% if href %}a href="{{ href }}"{% else %}span{% endif %} class="badge {{ color_classes }}{% if size == "md" %} badge-sm{% endif %}{% if class %} {{ class }}{% endif %}"{% if label_title %} title="{{ label_title }}"{% endif %}>
-    {% if icon %}
-        {% app_icon icon css_class="me-1" %}
-    {% endif %}
+{% if icon %}
+    {% app_icon icon css_class="me-1" %}
+{% endif %}
 
-    {{ text }}
+{{ text }}
 </{% if href %}a{% else %}span{% endif %}>

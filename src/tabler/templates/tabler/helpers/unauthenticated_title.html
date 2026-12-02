@@ -1,31 +1,22 @@
 {% load i18n tabler %}
 
-{% if site_logo or site_icon %}
-    <div class="text-center mb-4">
-        <a href="{% url 'admin:index' %}" class="navbar-brand navbar-brand-autodark justify-content-center">
-            {% if site_logo %}
-                {% if site_logo.light and site_logo.dark %}
-                    <img src="{{ site_logo.light }}" alt="{{ title }}" class="navbar-brand-image hide-theme-dark" height="40">
-                    <img src="{{ site_logo.dark }}" alt="{{ title }}" class="navbar-brand-image hide-theme-light" height="40">
+{# Brand above the card: the configured logo / icon, or the default mark with the site title #}
+<div class="text-center mb-4">
+    <a href="{% url 'admin:index' %}" class="navbar-brand{% if not site_logo.light %} navbar-brand-autodark{% endif %} justify-content-center" aria-label="{{ site_title|default:_('Django site admin') }}">
+        {% if site_logo %}
+            {% include "tabler/helpers/site_logo.html" %}
+        {% elif site_icon %}
+            {% include "tabler/helpers/site_icon.html" %}
+        {% else %}
+            <span class="navbar-brand-mark bg-primary text-primary-fg flex-shrink-0">
+                {% if site_symbol %}
+                    {% app_icon site_symbol %}
                 {% else %}
-                    <img src="{{ site_logo }}" class="navbar-brand-image" alt="{{ title }}" height="40">
+                    {% tabler_icon "settings" %}
                 {% endif %}
-            {% elif site_icon %}
-                {% if site_icon.light and site_icon.dark %}
-                    <img src="{{ site_icon.light }}" alt="{{ title }}" class="navbar-brand-image hide-theme-dark">
-                    <img src="{{ site_icon.dark }}" alt="{{ title }}" class="navbar-brand-image hide-theme-light">
-                {% else %}
-                    <img src="{{ site_icon }}" class="navbar-brand-image" alt="{{ title }}">
-                {% endif %}
-            {% endif %}
-        </a>
-    </div>
-{% endif %}
+            </span>
 
-<h1 class="h2 text-center mb-4">
-    {% if subtitle %}
-        {{ subtitle }} {{ title }}
-    {% else %}
-        {{ title }}
-    {% endif %}
-</h1>
+            <span class="navbar-brand-title">{{ site_title|default:_('Django site admin') }}</span>
+        {% endif %}
+    </a>
+</div>

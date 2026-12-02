@@ -32,6 +32,8 @@ CONFIG_DEFAULTS = {
     "SHOW_LANGUAGES": False,
     "SHOW_BACK_BUTTON": False,
     "SHOW_UI_WARNINGS": False,
+    # Tabler navigation palette on light pages: None follows the color mode, "dark" or "primary"
+    "NAVBAR_THEME": None,
     "LANGUAGE_FLAGS": {},
     "FORMS": {
         "classes": {

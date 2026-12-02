@@ -1,6 +1,6 @@
 {% load i18n tabler %}
 
-<aside id="nav-sidebar" class="navbar navbar-vertical navbar-expand-lg{% if sidebar_rail %} navbar-folded-hover{% endif %} {% element_classes "navigation" %}" data-bs-theme="dark" aria-label="{% trans 'Sidebar' %}"
+<aside id="nav-sidebar" class="navbar navbar-vertical navbar-expand-lg{% if sidebar_rail %} navbar-folded-hover{% endif %} {% element_classes "navigation" %}" aria-label="{% trans 'Sidebar' %}"
        x-data="{ min: 220, max: 360, resizing: false }" x-bind:class="{'select-none': resizing}"
        x-on:mousemove.window="if (resizing) { sidebarWidth = Math.min(max, Math.max(min, getComputedStyle($el).direction === 'rtl' ? document.getElementById('nav-sidebar').getBoundingClientRect().right - $event.clientX : $event.clientX)); localStorage.setItem('sidebarWidth', sidebarWidth); }"
        x-on:mouseup.window="resizing = false">
@@ -11,15 +11,17 @@
 
         {% include "tabler/helpers/navigation_header.html" %}
 
-        {% include "tabler/helpers/navigation_user.html" %}
-
-        <nav class="collapse navbar-collapse" id="navbar-menu">
-            {% if templates.navigation %}
-                {% include templates.navigation %}
-            {% else %}
-                {% include "tabler/helpers/navigation.html" %}
-            {% endif %}
+        <nav class="collapse navbar-collapse" id="navbar-menu" aria-label="{% trans 'Sidebar' %}">
+            <div id="nav-sidebar-inner" class="d-flex flex-column flex-grow-1 {% element_classes 'navigation_inner' %}">
+                {% if templates.navigation %}
+                    {% include templates.navigation %}
+                {% else %}
+                    {% include "tabler/helpers/navigation.html" %}
+                {% endif %}
+            </div>
         </nav>
+
+        {% include "tabler/helpers/navigation_user.html" %}
 
         {% if not sidebar_rail %}
             <div class="sidebar-resizer d-none d-lg-block" x-on:mousedown="resizing = true" aria-hidden="true"></div>

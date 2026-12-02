@@ -45,16 +45,19 @@ TABLER_CONSTANCE_ADDITIONAL_FIELDS = {
             "widget": "tabler.widgets.TablerAdminTimeWidget",
         },
     ],
+    # Uploads stay optional: the form is saved as a whole, a required field would block every save without a new file.
     "file_field": [
         "django.forms.fields.FileField",
         {
             "widget": "tabler.widgets.TablerAdminFileFieldWidget",
+            "required": False,
         },
     ],
     "image_field": [
         "django.forms.fields.ImageField",
         {
             "widget": "tabler.widgets.TablerAdminImageFieldWidget",
+            "required": False,
         },
     ],
 }
